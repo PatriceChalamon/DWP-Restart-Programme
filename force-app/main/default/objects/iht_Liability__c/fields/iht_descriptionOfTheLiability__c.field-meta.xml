@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_descriptionOfTheLiability__c</fullName>
+    <description>The long text Description of the Liability.</description>
+    <inlineHelpText>The long text Description of the Liability.</inlineHelpText>
+    <label>Description of the Liability</label>
+    <length>131072</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

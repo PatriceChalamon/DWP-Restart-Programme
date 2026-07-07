@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_exemptionOrReliefDeductionValue__c</fullName>
+    <description>The total amount of exemption or relief against this Gift.</description>
+    <inlineHelpText>The total amount of exemption or relief against this Gift.</inlineHelpText>
+    <label>Exemption or Relief Deduction Value</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

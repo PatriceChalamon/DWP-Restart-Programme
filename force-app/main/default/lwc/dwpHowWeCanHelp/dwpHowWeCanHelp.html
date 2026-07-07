@@ -1,0 +1,68 @@
+<template>
+    <div class="dwp-hwch-wrapper">
+        <div class="dwp-hwch-inner">
+            <p class="dwp-hwch__heading">{sectionTitle}</p>
+
+            <ul class="dwp-hwch__list">
+                <template if:true={showLink1}>
+                    <li class="dwp-hwch__item">
+                        <button class="dwp-hwch__link-btn" onclick={handleLink1}>
+                            <span class="dwp-hwch__arrow-circle" aria-hidden="true">
+                                <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+                                    <rect x="6.74903e-07" y="8.97539" width="2.6619" height="22.6261" rx="1.33095" transform="rotate(-90 6.74903e-07 8.97539)" fill="#0B0C0C"/>
+                                    <rect x="13.6897" y="1.88225" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-45 13.6897 1.88225)" fill="#0B0C0C"/>
+                                    <rect x="15.5911" y="15.44" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-135 15.5911 15.44)" fill="#0B0C0C"/>
+                                </svg>
+                            </span>
+                            <span class="govuk-link govuk-link-bold govuk-link--no-visited-state dwp-hwch__link-text">{link1Label}</span>
+                        </button>
+                    </li>
+                </template>
+                <template if:true={showLink2}>
+                    <li class="dwp-hwch__item">
+                        <button class="dwp-hwch__link-btn" onclick={handleLink2}>
+                            <span class="dwp-hwch__arrow-circle" aria-hidden="true">
+                                <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+                                    <rect x="6.74903e-07" y="8.97539" width="2.6619" height="22.6261" rx="1.33095" transform="rotate(-90 6.74903e-07 8.97539)" fill="#0B0C0C"/>
+                                    <rect x="13.6897" y="1.88225" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-45 13.6897 1.88225)" fill="#0B0C0C"/>
+                                    <rect x="15.5911" y="15.44" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-135 15.5911 15.44)" fill="#0B0C0C"/>
+                                </svg>
+                            </span>
+                            <span class="govuk-link govuk-link-bold govuk-link--no-visited-state dwp-hwch__link-text">{link2Label}</span>
+                        </button>
+                    </li>
+                </template>
+                <template if:true={showLink3}>
+                    <li class="dwp-hwch__item">
+                        <button class="dwp-hwch__link-btn" onclick={handleLink3}>
+                            <span class="dwp-hwch__arrow-circle" aria-hidden="true">
+                                <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+                                    <rect x="6.74903e-07" y="8.97539" width="2.6619" height="22.6261" rx="1.33095" transform="rotate(-90 6.74903e-07 8.97539)" fill="#0B0C0C"/>
+                                    <rect x="13.6897" y="1.88225" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-45 13.6897 1.88225)" fill="#0B0C0C"/>
+                                    <rect x="15.5911" y="15.44" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-135 15.5911 15.44)" fill="#0B0C0C"/>
+                                </svg>
+                            </span>
+                            <span class="govuk-link govuk-link-bold govuk-link--no-visited-state dwp-hwch__link-text">{link3Label}</span>
+                        </button>
+                    </li>
+                </template>
+                <template if:true={showLink4}>
+                    <li class="dwp-hwch__item">
+                        <button class="dwp-hwch__link-btn" onclick={handleLink4}>
+                            <span class="dwp-hwch__arrow-circle" aria-hidden="true">
+                                <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+                                    <rect x="6.74903e-07" y="8.97539" width="2.6619" height="22.6261" rx="1.33095" transform="rotate(-90 6.74903e-07 8.97539)" fill="#0B0C0C"/>
+                                    <rect x="13.6897" y="1.88225" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-45 13.6897 1.88225)" fill="#0B0C0C"/>
+                                    <rect x="15.5911" y="15.44" width="2.6619" height="10.8377" rx="1.33095" transform="rotate(-135 15.5911 15.44)" fill="#0B0C0C"/>
+                                </svg>
+                            </span>
+                            <span class="govuk-link govuk-link-bold govuk-link--no-visited-state dwp-hwch__link-text">{link4Label}</span>
+                        </button>
+                    </li>
+                </template>
+            </ul>
+
+            <hr class="dwp-hwch__divider" />
+        </div>
+    </div>
+</template>

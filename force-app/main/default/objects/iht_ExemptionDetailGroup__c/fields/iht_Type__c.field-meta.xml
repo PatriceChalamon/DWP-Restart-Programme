@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Funeral Expenses</fullName>
+                <default>false</default>
+                <label>Funeral Expenses</label>
+            </value>
+            <value>
+                <fullName>Mortgages</fullName>
+                <default>false</default>
+                <label>Mortgages</label>
+            </value>
+            <value>
+                <fullName>Charity Donations</fullName>
+                <default>false</default>
+                <label>Charity Donations</label>
+            </value>
+            <value>
+                <fullName>Loans</fullName>
+                <default>false</default>
+                <label>Loans</label>
+            </value>
+            <value>
+                <fullName>Held in Trust</fullName>
+                <default>false</default>
+                <label>Held in Trust</label>
+            </value>
+            <value>
+                <fullName>Gift or other transfer of value</fullName>
+                <default>false</default>
+                <label>Gift or other transfer of value</label>
+            </value>
+            <value>
+                <fullName>Gifts with reservation</fullName>
+                <default>false</default>
+                <label>Gifts with reservation</label>
+            </value>
+            <value>
+                <fullName>Legacy or asset</fullName>
+                <default>false</default>
+                <label>Legacy or asset</label>
+            </value>
+            <value>
+                <fullName>Exemptions and Reliefs Predeceased Estate</fullName>
+                <default>false</default>
+                <label>Exemptions and Reliefs Predeceased Estate</label>
+            </value>
+            <value>
+                <fullName>Exemptions for qualifying transfers on death</fullName>
+                <default>false</default>
+                <label>Exemptions for qualifying transfers on death</label>
+            </value>
+            <value>
+                <fullName>Reliefs against assets which meet qualifying conditions</fullName>
+                <default>false</default>
+                <label>Reliefs against assets which meet qualifying conditions</label>
+            </value>
+            <value>
+                <fullName>Other Reliefs</fullName>
+                <default>false</default>
+                <label>Other Reliefs</label>
+            </value>
+            <value>
+                <fullName>Liabilities against jointly owned assets</fullName>
+                <default>false</default>
+                <label>Liabilities against jointly owned assets</label>
+            </value>
+            <value>
+                <fullName>Relief and exemptions against jointly owned assets</fullName>
+                <default>false</default>
+                <label>Relief and exemptions against jointly owned assets</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

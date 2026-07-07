@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Default</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="sectionTitle" type="String" label="Section Title"   default="Give us feedback" />
+            <property name="sectionBody"  type="String" label="Section Body"    default="This is a new service. Your feedback will help us improve it." />
+            <property name="buttonLabel"  type="String" label="Button Label"    default="Give feedback" />
+            <property name="pageApiName"  type="String" label="Page API name"   default="feedback__c" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,137 @@
+.services-container {
+    width: 100%;
+    padding: 60px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header Section */
+.services-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.services-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+}
+
+.services-subheading {
+    font-size: 1.125rem;
+    color: #6b7280;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Loading State */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+/* Error State */
+.error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    padding: 40px 20px;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Grid Layout */
+.services-grid {
+    display: grid;
+    gap: 32px;
+    width: 100%;
+}
+
+.services-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.services-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.services-grid.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-item {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .services-grid.cols-4 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 968px) {
+    .services-container {
+        padding: 48px 20px;
+    }
+    
+    .services-heading {
+        font-size: 2rem;
+    }
+    
+    .services-subheading {
+        font-size: 1rem;
+    }
+    
+    .services-grid.cols-3,
+    .services-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .services-grid {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .services-container {
+        padding: 40px 16px;
+    }
+    
+    .services-header {
+        margin-bottom: 32px;
+    }
+    
+    .services-heading {
+        font-size: 1.75rem;
+    }
+    
+    .services-subheading {
+        font-size: 0.95rem;
+    }
+    
+    .services-grid.cols-2,
+    .services-grid.cols-3,
+    .services-grid.cols-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .services-grid {
+        gap: 20px;
+    }
+    
+    .loading-container {
+        min-height: 300px;
+    }
+}

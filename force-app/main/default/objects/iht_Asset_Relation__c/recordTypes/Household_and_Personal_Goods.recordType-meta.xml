@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Household_and_Personal_Goods</fullName>
+    <active>true</active>
+    <description>Assets to be recorded that are Household and Personal Goods</description>
+    <label>Household and Personal Goods</label>
+    <picklistValues>
+        <picklist>iht_role__c</picklist>
+        <values>
+            <fullName>Joint Owner</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

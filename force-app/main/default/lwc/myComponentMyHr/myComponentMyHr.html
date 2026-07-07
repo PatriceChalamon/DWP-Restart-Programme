@@ -1,0 +1,44 @@
+<template>
+     
+  <div class="govuk-notification-banner" role="region" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+  <div class="govuk-notification-banner__header">
+    <h3 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+      Important
+    </h3>
+  </div>
+  <div class="govuk-notification-banner__content">
+    <p class="govuk-notification-banner__heading">
+      Please see below the list of available vacancies. Click on a Vacancy Role to view and find out more before applying.
+Job postings may be added or removed without notice, so check back regularly.
+    </p>
+  </div>
+</div>
+    <!-- Filter section -->
+  <div class="filter-section">
+        <label>Filter by Role Type: </label>
+        <select onchange={handleFilterChange}>
+            <option value="">All</option>
+<option value="Police Officer">Police Officer</option>
+<option value="Police Staff">Police Staff</option>
+<option value="Volunteers">Volunteers</option>
+            <!-- Add other categories as needed -->
+        </select>
+    
+    </div>
+
+<!-- Search section -->
+    <div class="search-section">
+        <label>Search by Role Profile: </label>
+        <input type="text" placeholder="Search..." oninput={handleSearchChange} id="searchInput">
+    </div>
+    <!-- Card section -->
+    <div class="card-section">
+        <template for:each={filteredCards} for:item="card">
+            <div key={card.id} class="card" data-category={card.category}>
+                <div class="card-header">{card.header}</div>
+                <div class="card-description">{card.description}</div>
+                <button class="gds-button"> <a href="https://policeuk.my.site.com/recruitment/s/news/police-officer-MC7K7QY4425JCYHJX5RIJ3UKKS7Q"> Apply</a> </button>
+            </div>
+        </template>
+    </div>
+</template>

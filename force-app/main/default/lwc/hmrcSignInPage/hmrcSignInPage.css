@@ -1,0 +1,54 @@
+/* Reusing essential styles from the previous component for consistent styling */
+.reg-wrap { padding-left: 16px; padding-right: 16px; }
+.govuk-main-wrapper { max-width: 960px; margin: 0 auto; }
+.govuk-heading-xl { font-size: 48px; line-height: 1.1; font-weight: 800; margin: 24px 0; }
+.govuk-heading-m { font-size: 24px; line-height: 1.2; font-weight: 700; margin: 16px 0 8px; }
+.govuk-body { font-size: 19px; color: #0b0c0c; }
+.govuk-link { color: #1d70b8; text-decoration: underline; }
+.govuk-list { margin: 0; padding-left: 0; list-style: none; }
+.govuk-list li { margin-bottom: 8px; font-size: 19px; }
+.govuk-\!-margin-top-4 { margin-top: 16px; }
+
+/* Custom styles for this page's layout */
+.contents-section { margin-bottom: 40px; }
+
+.govuk-inset-text {
+    padding: 15px;
+    margin: 20px 0;
+    background: #f3f2f1;
+    font-size: 19px;
+}
+.callout-border {
+    border-left: 5px solid #b1b4b6; /* Added border to match image style */
+    padding-left: 10px;
+}
+
+/* Primary Sign In button style (Large/Start button) */
+.govuk-button { 
+    display: inline-block; 
+    font-size: 19px; 
+    padding: 10px 16px; 
+    border: 0; 
+    color: #fff; 
+    background: #00703c; 
+    cursor: pointer; 
+    font-weight: 400;
+    border-radius: 0;
+    box-shadow: 0 2px 0 #002d18;
+}
+.govuk-button:hover { background: #005a30; }
+
+.sign-in-button {
+    font-size: 24px;
+    line-height: 1.25;
+    padding: 13px 17px 13px 25px; /* Adjust padding for the icon */
+    margin: 24px 0 40px;
+    position: relative;
+}
+
+.govuk-button__start-icon {
+    margin-left: 10px;
+    vertical-align: middle;
+    width: 17.5px;
+    height: 19px;
+}

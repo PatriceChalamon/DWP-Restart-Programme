@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_TotalHeldinTrust__c</fullName>
+    <label>Total Held in Trust</label>
+    <summarizedField>iht_exemptionAndRelief__c.iht_exemptionOrReliefValue__c</summarizedField>
+    <summaryFilterItems>
+        <field>iht_exemptionAndRelief__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Held in Trust</value>
+    </summaryFilterItems>
+    <summaryForeignKey>iht_exemptionAndRelief__c.iht_ExemptionDetailGroup__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

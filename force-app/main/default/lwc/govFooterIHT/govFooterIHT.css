@@ -1,0 +1,10 @@
+.govuk-footer__link {
+    font-family: "GDS Transport",arial,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-decoration: underline;
+}
+
+.govuk-footer__link:hover {
+    text-decoration: underline 3.5px;
+}

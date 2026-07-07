@@ -1,0 +1,50 @@
+<template>
+    <div class={cardClass} onclick={handleCardClick} role="article" tabindex="0">
+        <!-- Badge -->
+        <div if:true={hasBadge} class={badgeVariant} data-badge>
+            <span class="badge-text">{badgeText}</span>
+        </div>
+        
+        <!-- Image/Icon Section -->
+        <div if:true={displayImage} class="card-media">
+            <img if:true={hasImage} 
+                 src={imageUrl} 
+                 alt={title}
+                 class="card-image"
+                 loading="lazy" />
+            
+            <div if:true={hasIcon} class="card-icon-container">
+                <lightning-icon icon-name={iconName} 
+                              alternative-text={title}
+                              size="large"
+                              class="card-icon"></lightning-icon>
+            </div>
+        </div>
+        
+        <!-- Content Section -->
+        <div class="card-content">
+            <!-- Category -->
+            <div if:true={category} class="card-category">
+                {category}
+            </div>
+            
+            <!-- Title -->
+            <h3 class="card-title">{title}</h3>
+            
+            <!-- Description -->
+            <p class="card-description">{description}</p>
+            
+            <!-- CTA Button -->
+            <div class="card-footer">
+                <button class="cta-button" 
+                        onclick={handleCtaClick}
+                        aria-label={ctaLabel}>
+                    <span class="cta-text">{ctaLabel}</span>
+                    <svg class="cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>

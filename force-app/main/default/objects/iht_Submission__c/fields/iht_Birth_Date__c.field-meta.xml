@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Birth_Date__c</fullName>
+    <description>The Date of Birth of the deceased</description>
+    <inlineHelpText>The Date of Birth of the deceased</inlineHelpText>
+    <label>Birth Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

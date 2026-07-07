@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_totalJointAssetsDeceasedValue__c</fullName>
+    <description>Jointly held assets: Total value of the deceased’s share</description>
+    <label>Total:JointAssets:DeceasedValue</label>
+    <summarizedField>iht_Asset__c.iht_AssetValue__c</summarizedField>
+    <summaryFilterItems>
+        <field>iht_Asset__c.iht_isJointlyOwnedAsset__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>iht_Asset__c.iht_submissionDetailGroup__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

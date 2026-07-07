@@ -1,0 +1,108 @@
+/* Full-width blue banner */
+.dwp-results-banner {
+    background-color: #1d70b8;
+    width: 100%;
+    font-family: "GDS Transport", arial, sans-serif;
+}
+
+/* Inner: full width up to page edge — horizontal flex row */
+.dwp-results-banner__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 30px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Each label+input pair */
+.dwp-results-banner__field-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 220px;
+}
+
+.dwp-results-banner__label {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.31579;
+    color: #ffffff;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.dwp-results-banner__input {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1.1875rem;
+    color: #0b0c0c;
+    height: 45px;
+    padding: 8px 10px;
+    border: 2px solid #0b0c0c;
+    border-radius: 0;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #ffffff;
+    width: 100%;
+}
+
+.dwp-results-banner__input:focus {
+    outline: 3px solid #fd0;
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 2px #0b0c0c;
+}
+
+/* Button — aligns flush to bottom of inputs */
+.dwp-results-banner__btn-wrapper {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+}
+
+.dwp-results-banner__btn {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 400;
+    color: #ffffff;
+    background-color: #00703c;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 0 #002d18;
+    padding: 0 20px;
+    height: 45px;
+    cursor: pointer;
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.dwp-results-banner__btn:hover {
+    background-color: #005a30;
+}
+
+.dwp-results-banner__btn:focus {
+    background-color: #fd0;
+    color: #0b0c0c;
+    box-shadow: 0 2px 0 #0b0c0c;
+    outline: 3px solid #fd0;
+    outline-offset: 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .dwp-results-banner__inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dwp-results-banner__btn-wrapper {
+        align-items: stretch;
+    }
+
+    .dwp-results-banner__btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

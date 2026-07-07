@@ -1,0 +1,45 @@
+<template>
+    <div class="dwp-3col-outer">
+        <div class="dwp-3col-inner">
+        <div class="dwp-3col-grid">
+
+            <!-- Card 1 -->
+            <div class="dwp-3col-card">
+                <h2 class="dwp-3col__heading">{card1Title}</h2>
+                <div class="dwp-3col__image-wrapper">
+                    <img class="dwp-3col__image" src={card1Img} alt="" aria-hidden="true" />
+                </div>
+                <p class="dwp-3col__body">{card1Body}</p>
+                <button class="dwp-3col__link-btn" onclick={handleCard1} aria-label={card1AriaLabel}>
+                    {card1LinkLabel}
+                </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="dwp-3col-card">
+                <h2 class="dwp-3col__heading">{card2Title}</h2>
+                <div class="dwp-3col__image-wrapper">
+                    <img class="dwp-3col__image" src={card2Img} alt="" aria-hidden="true" />
+                </div>
+                <p class="dwp-3col__body">{card2Body}</p>
+                <button class="dwp-3col__link-btn" onclick={handleCard2} aria-label={card2AriaLabel}>
+                    {card2LinkLabel}
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="dwp-3col-card">
+                <h2 class="dwp-3col__heading">{card3Title}</h2>
+                <div class="dwp-3col__image-wrapper">
+                    <img class="dwp-3col__image" src={card3Img} alt="" aria-hidden="true" />
+                </div>
+                <p class="dwp-3col__body">{card3Body}</p>
+                <button class="dwp-3col__link-btn" onclick={handleCard3} aria-label={card3AriaLabel}>
+                    {card3LinkLabel}
+                </button>
+            </div>
+
+        </div>
+        </div>
+    </div>
+</template>

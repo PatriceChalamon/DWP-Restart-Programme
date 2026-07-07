@@ -1,0 +1,3333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>Assign_Formula_Vars</name>
+        <label>Assign Formula Vars</label>
+        <locationX>1077</locationX>
+        <locationY>3794</locationY>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>SimpleIHTValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>SimpleIHTValueWithExemptions</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>fValueChargeableToTax</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>fValueChargeableToTaxWithExemptions</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ChargeableEstate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ChargeableEstateWithExemptions</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>NetEstateTotalUK</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>NetEstateTotalUKWithExemptions</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Deductions</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>placeHolderNumber</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Exemptions</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>IHT_Payable</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Assets_in_more_than_1_trust</name>
+        <label>Assets in more than 1 trust?</label>
+        <locationX>890</locationX>
+        <locationY>2570</locationY>
+        <defaultConnector>
+            <targetReference>Q13_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Assets_More_Than_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RadioBtn_Q12_Express_Lanes.selectedValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IHT_Submission_Redirect_Page</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assets_left_to_surviving_spouse_or_civil_partner</name>
+        <label>Assets left to surviving spouse or civil partner?</label>
+        <locationX>1363</locationX>
+        <locationY>3218</locationY>
+        <defaultConnector>
+            <targetReference>Q15_1_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_assets_left</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RadioBtn_Q15_Express_Lanes.selectedValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Q16_Express_Lanes</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Did_they_benefit_from_any_gifts_given</name>
+        <label>Did they benefit from any gifts given?</label>
+        <locationX>530</locationX>
+        <locationY>2138</locationY>
+        <defaultConnector>
+            <targetReference>Q11_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Benefit_From_Gifts</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RadioBtn_Q10_Express_Lanes.selectedValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IHT_Submission_Redirect_Page</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Direct_Descendants</name>
+        <label>Direct Descendants?</label>
+        <locationX>330</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>Q2_2_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>None</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Direct_Descendants</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RadioBtn_Q2_1_Express_Lanes.selectedValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Q2_1_1_Express_Lanes</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Do_you_want_to_calculate_estate_for_probate</name>
+        <label>Do you want to calculate estate for probate?</label>
+        <locationX>1275</locationX>
+        <locationY>4118</locationY>
+        <defaultConnector>
+            <targetReference>IHT_Submission_Assurance_Page</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RadioBtn_Q17_Express_Lanes.selectedValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Q18_Express_Lanes</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Estate_325_000</name>
+        <label>Estate &lt; £325,000?</label>
+        <locationX>1077</locationX>
+        <locationY>2786</locationY>
+        <defaultConnector>
+            <targetReference>Q14_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Less_Than</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NetEstateTotalUK</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <numberValue>325000.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Formula_Vars</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Estate_Including_Tax_Free_Allowance_325_000</name>
+        <label>Estate Including Tax Free Allowance &lt; £325,000?</label>
+        <locationX>1231</locationX>
+        <locationY>3002</locationY>
+        <defaultConnector>
+            <targetReference>Q15_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Copy_1_of_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NetEstateTotalValueIncludingTaxFreeAllowance</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <numberValue>325000.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Formula_Vars</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Foreign_Assets_100_000</name>
+        <label>Foreign Assets &gt; £100,000 ?</label>
+        <locationX>176</locationX>
+        <locationY>1382</locationY>
+        <defaultConnector>
+            <targetReference>Q6_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Foreign_Assets_Greater</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fForeignAssets</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>100000.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IHT_Submission_Redirect_Page</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IHT_Payable</name>
+        <label>IHT Payable?</label>
+        <locationX>1077</locationX>
+        <locationY>3902</locationY>
+        <defaultConnector>
+            <targetReference>Q17_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_IHT_Payable</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>SimpleIHTValueWithExemptions</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>SimpleIHTValue</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>IHT_Submission_Redirect_Page</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Total_Value_All_Property_0</name>
+        <label>Total Value All Property &gt; 0 ?</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Q2_1_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Yes</defaultConnectorLabel>
+        <rules>
+            <name>No_Property_Val_Less</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>TotalValueAllProperty_Q2_Express_Lanes.value</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>0</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Q3_Express_Lanes</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Value_of_Assets_in_Trust_Greater_than_250_000</name>
+        <label>Value of Assets in Trust Greater than £250,000?</label>
+        <locationX>708</locationX>
+        <locationY>2354</locationY>
+        <defaultConnector>
+            <targetReference>Q12_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Assets_Trust_Greater</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fValueOfAssetsInTrust</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>250000.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IHT_Submission_Redirect_Page</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Value_of_Gifts_Greater_than_250_000</name>
+        <label>Value of Gifts Greater than £250,000?</label>
+        <locationX>352</locationX>
+        <locationY>1922</locationY>
+        <defaultConnector>
+            <targetReference>Q10_Express_Lanes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Gifts_Greater</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fGiftsValue</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>250000.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IHT_Submission_Redirect_Page</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>ChargeableEstate</name>
+        <dataType>Number</dataType>
+        <expression>{!NetEstateTotalUK} + VALUE({!TextInput_Q5_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>ChargeableEstateWithExemptions</name>
+        <dataType>Number</dataType>
+        <expression>{!NetEstateTotalUKWithExemptions} + VALUE({!TextInput_Q5_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Deductions</name>
+        <dataType>Number</dataType>
+        <expression>VALUE({!TextInput_Q2_2_Express_Lanes.value}) + VALUE({!TextInput_Q8_Express_Lanes.value}) + VALUE({!TextInput_Q13_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Exemptions</name>
+        <dataType>Number</dataType>
+        <expression>VALUE(IF(ISBLANK({!TextInput_Q16_Express_Lanes.value}), &apos;0&apos;, {!TextInput_Q16_Express_Lanes.value})) + VALUE(IF(ISBLANK({!TextInput_Q15_1_Express_Lanes.value}), &apos;0&apos;, {!TextInput_Q15_1_Express_Lanes.value}))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fForeignAssets</name>
+        <dataType>Number</dataType>
+        <expression>VALUE({!TextInput_Q5_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fGiftsValue</name>
+        <dataType>Number</dataType>
+        <expression>VALUE({!TextInput_Q9_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fNilRateBand</name>
+        <dataType>Number</dataType>
+        <expression>325000+VALUE({!TextInput_Q14_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fNilRateBandAvailable</name>
+        <dataType>Number</dataType>
+        <expression>{!fNilRateBand} - VALUE({!TextInput_Q9_Express_Lanes.value}) - VALUE({!TextInput_Q11_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fResidenceNilRateBand</name>
+        <dataType>Number</dataType>
+        <expression>MIN(175000,VALUE({!TextInput_Q2_1_1_Express_Lanes.value}))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fValueChargeableToTax</name>
+        <dataType>Number</dataType>
+        <expression>{!ChargeableEstate} - {!fResidenceNilRateBand} - {!fNilRateBandAvailable}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fValueChargeableToTaxWithExemptions</name>
+        <dataType>Number</dataType>
+        <expression>{!ChargeableEstateWithExemptions} - {!fResidenceNilRateBand} - {!fNilRateBandAvailable}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fValueOfAssetsInTrust</name>
+        <dataType>Number</dataType>
+        <expression>VALUE({!TextInput_Q11_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>GrossEstateTotalValue</name>
+        <dataType>Number</dataType>
+        <expression>VALUE({!TotalValueAllProperty_Q2_Express_Lanes.value}) + VALUE({!TextInput_Q3_Express_Lanes.value}) + VALUE({!TextInput_Q4_Express_Lanes.value}) + VALUE({!TextInput_Q6_Express_Lanes.value}) + VALUE({!TextInput_Q7_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>GrossValueForProbate</name>
+        <dataType>Number</dataType>
+        <expression>{!GrossEstateTotalValue} - VALUE({!TextInput_Q18_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Excluding the exemptions</description>
+        <name>NetEstateTotalUK</name>
+        <dataType>Number</dataType>
+        <expression>{!GrossEstateTotalValue} - {!Deductions}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>NetEstateTotalUKWithExemptions</name>
+        <dataType>Number</dataType>
+        <expression>{!GrossEstateTotalValue} - {!Deductions} - {!Exemptions}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>NetEstateTotalValueIncludingTaxFreeAllowance</name>
+        <dataType>Number</dataType>
+        <expression>{!NetEstateTotalUK} - VALUE({!TextInput_Q13_Express_Lanes.value})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>NetValueForProbate</name>
+        <dataType>Number</dataType>
+        <expression>{!GrossValueForProbate} - {!Deductions}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>SimpleIHTValue</name>
+        <dataType>Number</dataType>
+        <expression>0.4 * {!fValueChargeableToTax}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>SimpleIHTValueWithExemptions</name>
+        <dataType>Number</dataType>
+        <expression>0.4 * {!fValueChargeableToTaxWithExemptions}</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>IHT - Express Lanes {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>IHT - Express Lanes</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>IHT_Submission_Assurance_Page</name>
+        <label>IHT Submission Assurance Page</label>
+        <locationX>1407</locationX>
+        <locationY>4226</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>BackLink_IHT_Submission_Assurance_Page</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Panel_IHT_Submission_Assurance_Page</name>
+            <extensionName>uxgovuk:govPanel</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>titleText</name>
+                <value>
+                    <stringValue>You do NOT need to pay Inheritance Tax</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_IHT_Submission_Assurance_Page</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;IHT Estate Submission not required&lt;/h1&gt;
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_IHT_Submission_Assurance_Page</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Finish</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>IHT_Submission_Probate_Page</name>
+        <label>IHT Submission Probate Page</label>
+        <locationX>1143</locationX>
+        <locationY>4334</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>BackLink_IHT_Submission_Probate_Page</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Panel_IHT_Submission_Probate_Page</name>
+            <extensionName>uxgovuk:govPanel</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>titleText</name>
+                <value>
+                    <stringValue>You do NOT need to pay Inheritance Tax</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_IHT_Submission_Probate_Page</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;IHT Estate Submission not required&lt;/h1&gt;
+&lt;h2 class=&apos;govuk-heading-m&apos;&gt;Your Probate Values&lt;/h2&gt;
+&lt;p class=&apos;govuk-body&apos;&gt;Gross value for probate: £{!GrossValueForProbate}&lt;/p&gt;
+&lt;p class=&apos;govuk-body&apos;&gt;Net value for probate: £{!NetValueForProbate}&lt;/p&gt;
+
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_IHT_Submission_Probate_Page</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Finish</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>IHT_Submission_Redirect_Page</name>
+        <label>IHT Submission Redirect Page</label>
+        <locationX>176</locationX>
+        <locationY>5138</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>BackLink_IHT_Submission_Redirect_Page</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Panel_IHT_Submission_Redirect_Page</name>
+            <extensionName>uxgovuk:govPanel</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>titleText</name>
+                <value>
+                    <stringValue>You DO need to pay Inheritance Tax</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_IHT_Submission_Redirect_Page</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;Estate submission will be needed&lt;/h1&gt;
+&lt;p class=&apos;govuk-body&apos;&gt;After having done a quick assessment on your estate we have concluded that an IHT Estate Submission is required. Please sign up and register to our IHT service &lt;a href=&quot;https://hmrc7--ihtdev1.sandbox.my.site.com/iht400/s&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_IHT_Submission_Redirect_Page</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Finish</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q10_Express_Lanes</name>
+        <label>Q10_Express_Lanes</label>
+        <locationX>530</locationX>
+        <locationY>2030</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Did_they_benefit_from_any_gifts_given</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q10_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q10_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;Did they benefit from any gift they had given (since 1986)?&lt;/h1&gt;
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>RadioBtn_Q10_Express_Lanes</name>
+            <extensionName>uxgovuk:govRadios</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>uniqueFieldId</name>
+                <value>
+                    <stringValue>RadioBtn_Q10_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioLabels</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioValues</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>requiredQuestion</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q10_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q11_Express_Lanes</name>
+        <label>Q11_Express_Lanes</label>
+        <locationX>708</locationX>
+        <locationY>2246</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Value_of_Assets_in_Trust_Greater_than_250_000</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q11_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q11_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of assets held in Trust which the deceased was able to benefit from?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;A trust is a legal arrangement to manage assets (money, investments, land or buildings) on behalf of beneficiaries, including relatives.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Assets can include:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;a property they had a right to live in
+
+&lt;/li&gt;
+  
+    &lt;li&gt;shares that provided regular payments or dividends
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q11_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q11_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q11_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q12_Express_Lanes</name>
+        <label>Q12_Express_Lanes</label>
+        <locationX>890</locationX>
+        <locationY>2462</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Assets_in_more_than_1_trust</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q12_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q12_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;Were there assets in more than one trust?&lt;/h1&gt;
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>RadioBtn_Q12_Express_Lanes</name>
+            <extensionName>uxgovuk:govRadios</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>uniqueFieldId</name>
+                <value>
+                    <stringValue>RadioBtn_Q12_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioLabels</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioValues</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>requiredQuestion</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q12_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q13_Express_Lanes</name>
+        <label>Q13_Express_Lanes</label>
+        <locationX>1077</locationX>
+        <locationY>2678</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Estate_325_000</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q13_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q13_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the cost of funeral expenses?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include costs for headstones or plaques, flowers, and refreshments for mourners.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Do not include costs paid through a funeral plan.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q13_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q13_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q13_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q14_Express_Lanes</name>
+        <label>Q14_Express_Lanes</label>
+        <locationX>1231</locationX>
+        <locationY>2894</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Estate_Including_Tax_Free_Allowance_325_000</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q14_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q14_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of the tax free allowance the person who died inherited?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Everyone has the same tax-free allowance before they must pay Inheritance Tax. This allowance is called the ‘nil rate band’. The current threshold is £325,000.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;On top of the deceased person’s own allowance, they could inherit unused tax-free allowance from one previous partner, but only if they were:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;married to them when they died
+
+&lt;/li&gt;
+  
+    &lt;li&gt;in a civil partnership with them when they died
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q14_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q14_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q14_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q15_1_Express_Lanes</name>
+        <label>Q15_1_Express_Lanes</label>
+        <locationX>1451</locationX>
+        <locationY>3326</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q16_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q15_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q15_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;The value of the estate is £{!NetEstateTotalUK}. What was the value of assets left to a surviving spouse or civil partner?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Assets passed on to their surviving husband, wife or civil partner do not count towards the value of their estate.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For jointly owned assets, only include their share.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Enter an amount that is not more than the total assets you’ve already listed.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q15_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q15_1_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q15_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q15_Express_Lanes</name>
+        <label>Q15_Express_Lanes</label>
+        <locationX>1363</locationX>
+        <locationY>3110</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Assets_left_to_surviving_spouse_or_civil_partner</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q15_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q15_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;Have they left all their assets to a surviving spouse or civil partner?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Assets passed on to the surviving husband, wife or civil partner do not count towards the value of their estate.
+
+&lt;/p&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>RadioBtn_Q15_Express_Lanes</name>
+            <extensionName>uxgovuk:govRadios</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>uniqueFieldId</name>
+                <value>
+                    <stringValue>RadioBtn_Q15_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioLabels</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioValues</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>requiredQuestion</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Copy_1_of_Nav_Q10_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q16_Express_Lanes</name>
+        <label>Q16_Express_Lanes</label>
+        <locationX>1363</locationX>
+        <locationY>3518</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Assign_Formula_Vars</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q16_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q16_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of any money left to a qualifying charity or UK national organisation?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;The organisation must qualify as a charity under English and Welsh law.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include money given to charities and:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;national organisations such as The National Trust or The National Gallery
+
+&lt;/li&gt;
+  
+    &lt;li&gt;clubs registered as community amateur sports clubs
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q16_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q16_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q16_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q17_Express_Lanes</name>
+        <label>Q17_Express_Lanes</label>
+        <locationX>1275</locationX>
+        <locationY>4010</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Do_you_want_to_calculate_estate_for_probate</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q17_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q17_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;Do you want to calculate the value of the estate for probate?&lt;/h1&gt;
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>RadioBtn_Q17_Express_Lanes</name>
+            <extensionName>uxgovuk:govRadios</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>uniqueFieldId</name>
+                <value>
+                    <stringValue>RadioBtn_Q17_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioLabels</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioValues</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>requiredQuestion</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q17_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q18_Express_Lanes</name>
+        <label>Q18_Express_Lanes</label>
+        <locationX>1143</locationX>
+        <locationY>4226</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>IHT_Submission_Probate_Page</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q18_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q18_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What is the value of the deceased’s share of any jointly owned assets passing automatically to the surviving owner?&lt;/h1&gt;
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q18_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q18_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q18_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q1_Express_Lanes</name>
+        <label>Q1_Express_Lanes</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q2_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>MarkUp_Q1_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What is the date of death of the deceased person?&lt;/h1&gt;
+&lt;p class=&apos;govuk-hint&apos;&gt;For example, 27 03 2007
+&lt;/p&gt;
+</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>DateOfDeath_Q1_Express_Lanes</name>
+            <extensionName>uxgovuk:govDate</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>DateOfDeath_Q1_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>fontSize</name>
+                <value>
+                    <stringValue>Medium</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q1_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q2_1_1_Express_Lanes</name>
+        <label>Q2.1.1_Express_Lanes</label>
+        <locationX>198</locationX>
+        <locationY>674</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q2_2_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q2_1_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q2_1_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of the home left to the direct descendant?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Only include the amount left to direct descendants, such as a child or grandchild.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;You should include:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;the value of their home
+
+&lt;/li&gt;
+  
+    &lt;li&gt;their share in it, if they owned the property jointly
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Do not include mortgages.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q2_1_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q2_1_1_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q2_1_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q2_1_Express_Lanes</name>
+        <label>Q2.1_Express_Lanes</label>
+        <locationX>330</locationX>
+        <locationY>458</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Direct_Descendants</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q2_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q2_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;Did they leave a home to a direct descendant?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;The person who died must have lived in the property at some point. Direct descendants include:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;children (including adopted, foster or stepchildren)
+
+&lt;/li&gt;
+  
+    &lt;li&gt;grandchildren
+
+&lt;/li&gt;
+  
+    &lt;li&gt;their children’s or grandchildren’s surviving spouse or civil partner
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Direct descendants do not include:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;nephews
+
+&lt;/li&gt;
+  
+    &lt;li&gt;nieces
+
+&lt;/li&gt;
+  
+    &lt;li&gt;brothers
+
+&lt;/li&gt;
+  
+    &lt;li&gt;sisters
+
+&lt;/li&gt;
+  
+    &lt;li&gt;a surviving husband, wife or civil partner
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>RadioBtn_Q2_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govRadios</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>uniqueFieldId</name>
+                <value>
+                    <stringValue>RadioBtn_Q2_1_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioLabels</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>radioValues</name>
+                <value>
+                    <stringValue>Yes,No</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>requiredQuestion</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q2_1_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q2_2_Express_Lanes</name>
+        <label>Q2.2_Express_Lanes</label>
+        <locationX>330</locationX>
+        <locationY>866</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q3_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q2_2_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q2_2_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;How much was left to pay on mortgages they had?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For joint mortgages, only include their share.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q2_2_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q2_2_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q2_2_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q2_Express_Lanes</name>
+        <label>Q2_Express_Lanes</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Total_Value_All_Property_0</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q2_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q2_Expres_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the total value of all property owned in the UK?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Use a realistic estimate of property, buildings or land. This should be the price it would make if sold by an estate agent on the open market.&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;You should include:&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;the value of their home and any business property they owned
+
+&lt;/li&gt;
+  
+    &lt;li&gt;their share in it, if they owned the property jointly
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+
+&lt;p class=&quot;govuk-body&quot;&gt;Do not include mortgages.
+
+&lt;/p&gt;
+
+&lt;p class=&quot;govuk-body&quot;&gt;If the deceased person:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;jointly owned property, only include their share
+
+&lt;/li&gt;
+  
+    &lt;li&gt;lived in rented accommodation or a care home and had sold their former home, enter £0
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TotalValueAllProperty_Q2_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TotalValueAllProperty_Q2_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q2_Expres_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q3_Express_Lanes</name>
+        <label>Q3_Express_Lanes</label>
+        <locationX>176</locationX>
+        <locationY>1058</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q4_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q3_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q3_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of money they had?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;You should include:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;money in banks, building societies, National Savings
+
+&lt;/li&gt;
+  
+    &lt;li&gt;cash in their home and in safety deposit boxes
+
+&lt;/li&gt;
+  
+    &lt;li&gt;cash ISAs
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For joint accounts, only include their share of the money.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Do not include investments like stocks and shares ISAs.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q3_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q3_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q3_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q4_Express_Lanes</name>
+        <label>Q4_Express_Lanes</label>
+        <locationX>176</locationX>
+        <locationY>1166</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q5_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q4_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q4_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of UK stocks and shares they owned?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include all stocks and shares, including ones not listed on a stock exchange (like private company shares).
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;This also includes any stocks and shares ISAs.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For shares not listed give an estimate of the open market value.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;If they owned them jointly, only include their share.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q4_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q4_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q4_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q5_Express_Lanes</name>
+        <label>Q5_Express_Lanes</label>
+        <locationX>176</locationX>
+        <locationY>1274</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Foreign_Assets_100_000</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q5_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q5_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of any foreign assets they owned?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;If their permanent home was in the UK, include assets they owned outside the UK. For example, any property, vehicles or personal items.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For jointly owned assets, only include their share.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include assets owned in the Isle of Man and the Channel Islands.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Change the value into British pounds.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q5_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q5_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q5_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q6_Express_Lanes</name>
+        <label>Q6_Express_Lanes</label>
+        <locationX>352</locationX>
+        <locationY>1490</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q7_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q6_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q6_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of household, personal items, and motor vehicles they owned?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Use an estimate of the open market value. Do not use an insurance or replacement value.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include these items:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;electrical goods, like TVs, audio equipment and cameras
+
+&lt;/li&gt;
+  
+    &lt;li&gt;furniture
+
+&lt;/li&gt;
+  
+    &lt;li&gt;jewellery
+
+&lt;/li&gt;
+  
+    &lt;li&gt;china, antiques and paintings
+
+&lt;/li&gt;
+  
+    &lt;li&gt;motor vehicles, caravans or boats
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For items that were jointly owned, only include their share.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q6_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q6_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q6_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q7_Express_Lanes</name>
+        <label>Q7_Express_Lanes</label>
+        <locationX>352</locationX>
+        <locationY>1598</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q8_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q7_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q7_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of other assets they owned?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include any assets you have not told us about in previous answers.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include for example:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;arrears of unclaimed benefits
+
+&lt;/li&gt;
+  
+    &lt;li&gt;money owed to them
+
+&lt;/li&gt;
+  
+    &lt;li&gt;refunds from private health schemes
+
+&lt;/li&gt;
+  
+    &lt;li&gt;Income Tax or Capital Gains Tax repayments
+
+&lt;/li&gt;
+  
+    &lt;li&gt;money or assets that are due from the estate of someone else who died before them
+
+&lt;/li&gt;
+  
+    &lt;li&gt;refunds from gas or electricity, insurance or licences
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include any income from rents or trusts that was due before they died.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For assets that were jointly owned, only include their share.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q7_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q7_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q7_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q8_Express_Lanes</name>
+        <label>Q8_Express_Lanes</label>
+        <locationX>352</locationX>
+        <locationY>1706</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Q9_Express_Lanes</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q8_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q8_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of other debts they owed?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Include debts from loans, credit cards, overdrafts and unpaid bills.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For joint debts, only include their share.
+
+&lt;/p&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q8_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q8_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q8_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Q9_Express_Lanes</name>
+        <label>Q9_Express_Lanes</label>
+        <locationX>352</locationX>
+        <locationY>1814</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Value_of_Gifts_Greater_than_250_000</targetReference>
+        </connector>
+        <fields>
+            <name>BackLink_Q9_Express_Lanes</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>MarkUp_Q9_Express_Lanes</name>
+            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>markupText</name>
+                <value>
+                    <stringValue>&lt;h1 class=&quot;govuk-heading-l&quot;&gt;What was the value of gifts made in the last 7 years?&lt;/h1&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;The 7 years are counted backwards from the date of death. Gifts can be money or any other items of value such as a car.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;You can give away a total of £3,000 worth of gifts each tax year, which do not count towards the value of your estate.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;For example, if you give gifts worth £10,000 in the tax year and deduct the annual gift exemption, you only need to declare gifts of £7,000.
+
+&lt;/p&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Do not include gifts for a wedding or civil ceremony of:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;up to £5,000 to a child
+
+&lt;/li&gt;
+  
+    &lt;li&gt;£2,500 or less to a grandchild or great grandchildren
+
+&lt;/li&gt;
+  
+    &lt;li&gt;£1,000 or less to a relative or friend
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;p class=&quot;govuk-body&quot;&gt;Do not include:
+
+&lt;/p&gt;
+&lt;ul class=&quot;govuk-list--bullet govuk-list&quot;&gt;
+  
+    &lt;li&gt;gifts given to individuals in any one tax year worth £250 or less
+
+&lt;/li&gt;
+  
+    &lt;li&gt;gifts given to qualifying charities and political parties
+
+&lt;/li&gt;
+  
+    &lt;li&gt;regular small gifts from their income that did not affect their usual standard of living (such as paying into a grandchild’s saving account)
+
+&lt;/li&gt;
+  
+&lt;/ul&gt;
+&lt;div id=&quot;input-hint&quot; class=&quot;govuk-hint&quot;&gt;Enter the amount to the nearest pound. Do not use decimal points. For example £0 or £160,000.
+
+&lt;/div&gt;</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>TextInput_Q9_Express_Lanes</name>
+            <extensionName>uxgovuk:govTextInput</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldId</name>
+                <value>
+                    <stringValue>TextInput_Q9_Express_Lanes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>prefix</name>
+                <value>
+                    <stringValue>£</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Nav_Q9_Express_Lanes</name>
+            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>buttonActionsString</name>
+                <value>
+                    <stringValue>Next</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonLabelsString</name>
+                <value>
+                    <stringValue>Continue</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonAlignmentsString</name>
+                <value>
+                    <stringValue>left</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>buttonVariantsString</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Q1_Express_Lanes</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>placeHolder</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>placeHolderNumber</name>
+        <dataType>Number</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+</Flow>

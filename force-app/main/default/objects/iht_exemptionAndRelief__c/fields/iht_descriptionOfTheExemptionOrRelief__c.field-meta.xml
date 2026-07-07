@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_descriptionOfTheExemptionOrRelief__c</fullName>
+    <description>Long text description of the Exemption of Relief.</description>
+    <inlineHelpText>Long text description of the Exemption of Relief.</inlineHelpText>
+    <label>Description of the Exemption or Relief</label>
+    <length>131072</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

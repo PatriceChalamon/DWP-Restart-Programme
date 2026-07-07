@@ -1,0 +1,206 @@
+<template>
+    <div class="dwp-results">
+        <div class="dwp-results__inner">
+
+            <!-- Result count heading -->
+            <template if:true={hasResults}>
+                <h1 class="dwp-results__count">{resultHeading}</h1>
+            </template>
+            <template if:false={hasResults}>
+                <template if:true={isLoaded}>
+                    <h1 class="dwp-results__count">No results found for {searchSummary}</h1>
+                </template>
+            </template>
+
+            <!-- Top bar: hide/show button only -->
+            <div class="dwp-results__topbar">
+                <button class="dwp-results__hide-filters" onclick={toggleFilters}>{hideFiltersLabel}</button>
+            </div>
+
+            <div class="dwp-results__layout">
+
+                <!-- ── LEFT: Filters — only rendered when visible ── -->
+                <template if:true={filtersVisible}>
+                    <aside class="dwp-results__filters">
+
+                        <!-- Working pattern -->
+                        <div class="dwp-filter-group">
+                            <button class="dwp-filter-group__header" onclick={toggleWorkingPattern} aria-expanded={workingPatternOpen}>
+                                <span>Working pattern</span>
+                                <span class="dwp-filter-group__chevron">{workingPatternChevron}</span>
+                            </button>
+                            <template if:true={workingPatternOpen}>
+                                <div class="dwp-filter-group__body">
+                                    <template for:each={workingPatternOptions} for:item="opt">
+                                        <div key={opt.value} class="dwp-filter-checkbox">
+                                            <input type="checkbox" id={opt.id} value={opt.value} checked={opt.checked} onchange={handleWorkingPatternChange} class="dwp-filter-checkbox__input" />
+                                            <label for={opt.id} class="dwp-filter-checkbox__label">{opt.label}</label>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Posting date -->
+                        <div class="dwp-filter-group">
+                            <button class="dwp-filter-group__header" onclick={togglePostingDate} aria-expanded={postingDateOpen}>
+                                <span>Posting date</span>
+                                <span class="dwp-filter-group__chevron">{postingDateChevron}</span>
+                            </button>
+                            <template if:true={postingDateOpen}>
+                                <div class="dwp-filter-group__body">
+                                    <template for:each={postingDateOptions} for:item="opt">
+                                        <div key={opt.value} class="dwp-filter-radio">
+                                            <input type="radio" id={opt.id} name="postingDate" value={opt.value} checked={opt.checked} onchange={handlePostingDateChange} class="dwp-filter-radio__input" />
+                                            <label for={opt.id} class="dwp-filter-radio__label">{opt.label}</label>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Salary range -->
+                        <div class="dwp-filter-group">
+                            <button class="dwp-filter-group__header" onclick={toggleSalaryRange} aria-expanded={salaryRangeOpen}>
+                                <span>Salary range</span>
+                                <span class="dwp-filter-group__chevron">{salaryRangeChevron}</span>
+                            </button>
+                            <template if:true={salaryRangeOpen}>
+                                <div class="dwp-filter-group__body">
+                                    <template for:each={salaryRangeOptions} for:item="opt">
+                                        <div key={opt.value} class="dwp-filter-checkbox">
+                                            <input type="checkbox" id={opt.id} value={opt.value} checked={opt.checked} onchange={handleSalaryRangeChange} class="dwp-filter-checkbox__input" />
+                                            <label for={opt.id} class="dwp-filter-checkbox__label">{opt.label}</label>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Contract type -->
+                        <div class="dwp-filter-group">
+                            <button class="dwp-filter-group__header" onclick={toggleContractType} aria-expanded={contractTypeOpen}>
+                                <span>Contract type</span>
+                                <span class="dwp-filter-group__chevron">{contractTypeChevron}</span>
+                            </button>
+                            <template if:true={contractTypeOpen}>
+                                <div class="dwp-filter-group__body">
+                                    <template for:each={contractTypeOptions} for:item="opt">
+                                        <div key={opt.value} class="dwp-filter-checkbox">
+                                            <input type="checkbox" id={opt.id} value={opt.value} checked={opt.checked} onchange={handleContractTypeChange} class="dwp-filter-checkbox__input" />
+                                            <label for={opt.id} class="dwp-filter-checkbox__label">{opt.label}</label>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Disability Confident -->
+                        <div class="dwp-filter-group">
+                            <button class="dwp-filter-group__header" onclick={toggleDisability} aria-expanded={disabilityOpen}>
+                                <span>Disability Confident</span>
+                                <span class="dwp-filter-group__chevron">{disabilityChevron}</span>
+                            </button>
+                            <template if:true={disabilityOpen}>
+                                <div class="dwp-filter-group__body">
+                                    <div class="dwp-filter-checkbox">
+                                        <input type="checkbox" id="disabilityConfident" checked={disabilityConfidentOnly} onchange={handleDisabilityChange} class="dwp-filter-checkbox__input" />
+                                        <label for="disabilityConfident" class="dwp-filter-checkbox__label">Disability Confident</label>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <button class="dwp-results__apply-btn" onclick={handleApplyFilters}>Apply filters</button>
+
+                    </aside>
+                </template>
+
+                <!-- ── RIGHT: Results ── -->
+                <section class="dwp-results__jobs">
+
+                    <template if:true={isLoading}>
+                        <p class="dwp-results__loading">Loading...</p>
+                    </template>
+
+                    <template if:false={isLoading}>
+
+                        <!-- Showing results + controls -->
+                        <template if:true={isLoaded}>
+                            <template if:true={hasResults}>
+                                <p class="dwp-results__showing">Showing results <strong>{showingFrom}</strong> to <strong>{showingTo}</strong> of <strong>{totalCount}</strong></p>
+                            </template>
+                            <template if:false={hasResults}>
+                                <p class="dwp-results__showing">No results found</p>
+                            </template>
+                            <div class="dwp-results__controls">
+                                <div class="dwp-results__per-page">
+                                    <label class="dwp-results__control-label" for="perPage">Show</label>
+                                    <select id="perPage" class="dwp-results__select" onchange={handlePageSizeChange}>
+                                        <option value="10" selected={isPageSize10}>10</option>
+                                        <option value="25" selected={isPageSize25}>25</option>
+                                        <option value="50" selected={isPageSize50}>50</option>
+                                    </select>
+                                    <span class="dwp-results__control-label">jobs per page</span>
+                                </div>
+                                <div class="dwp-results__sort">
+                                    <label class="dwp-results__control-label" for="sortBy">Sort by</label>
+                                    <select id="sortBy" class="dwp-results__select" onchange={handleSortChange}>
+                                        <option value="relevant">Most relevant</option>
+                                        <option value="recent">Most recent</option>
+                                        <option value="salaryHigh">Highest salary</option>
+                                        <option value="salaryLow">Lowest salary</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Job cards -->
+                        <template for:each={jobs} for:item="job">
+                            <div key={job.id} class="dwp-job-card">
+                                <h2 class="dwp-job-card__title">
+                                    <button class="dwp-job-card__title-btn" data-id={job.id} onclick={handleJobClick}>{job.jobTitle}</button>
+                                </h2>
+                                <p class="dwp-job-card__company">{job.companyName} - {job.city}</p>
+                                <template if:true={job.formattedSalary}>
+                                    <p class="dwp-job-card__salary">{job.formattedSalary}</p>
+                                </template>
+                                <div class="dwp-job-card__badges">
+                                    <template if:true={job.workingPattern}>
+                                        <span class="dwp-badge">{job.workingPattern}</span>
+                                    </template>
+                                    <template if:true={job.contractType}>
+                                        <span class="dwp-badge">{job.contractType}</span>
+                                    </template>
+                                </div>
+                                <p class="dwp-job-card__description">{job.descriptionSnippet}</p>
+                                <template if:true={job.isDisabilityConfident}>
+                                    <p class="dwp-job-card__disability">Disability Confident employer</p>
+                                </template>
+                                <div class="dwp-job-card__footer">
+                                    <span class="dwp-job-card__date">Added on {job.formattedDate}</span>
+                                </div>
+                                <hr class="dwp-job-card__divider" />
+                            </div>
+                        </template>
+
+                        <!-- Pagination -->
+                        <template if:true={hasMultiplePages}>
+                            <div class="dwp-results__pagination">
+                                <template if:true={hasPrevPage}>
+                                    <button class="dwp-results__page-btn" onclick={handlePrevPage}>&#8249; Previous</button>
+                                </template>
+                                <span class="dwp-results__page-info">Page {currentPage} of {totalPages}</span>
+                                <template if:true={hasNextPage}>
+                                    <button class="dwp-results__page-btn" onclick={handleNextPage}>Next &#8250;</button>
+                                </template>
+                            </div>
+                        </template>
+
+                    </template>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</template>

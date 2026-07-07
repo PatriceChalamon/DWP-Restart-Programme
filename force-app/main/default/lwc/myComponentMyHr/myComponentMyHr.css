@@ -1,0 +1,156 @@
+h1 {
+    font-size: 2rem;
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: left;
+}
+.govuk-notification-banner {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #3872c3;
+    background-color:white;
+    color: black;
+}
+
+.govuk-notification-banner__header {
+    padding: 4px 15px;
+    background-color: #3872c3;
+    color: #ffffff;
+}
+
+.govuk-notification-banner__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+	font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.25;
+}
+
+.govuk-notification-banner__content {
+    padding: 15px;
+}
+
+.govuk-notification-banner__heading {
+    font-size: 1rem;
+    margin-bottom: 15px;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+
+.filter-section, .search-section {
+    display: flex;
+    align-items: center;
+    padding: 15px 10px;
+    background-color: #f4f4f4; /* light grey background */
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* subtle shadow */
+    margin-bottom: 15px; /* spacing from content below */
+}
+
+.filter-section label, .search-section label {
+    font-weight: 700;
+    margin-right: 10px;
+	font-size: 1rem;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+.filter-section select, .search-section input {
+    flex: 1; /* allows the input/select to take up remaining space in the flex container */
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #d4d4d4;
+    border-radius: 5px;
+    appearance: none; /* Remove default appearance for select */
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* shadow for the dropdown/input */
+    cursor: pointer;
+}
+
+.search-section input {
+    cursor: text; /* Text cursor for the input field */
+    transition: border 0.3s ease; /* Smooth transition for border */
+}
+
+.search-section input:focus {
+    border: 1px solid #00703c; /* GDS green */
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 128, 0, 0.3); /* A subtle green focus shadow for visibility */
+}
+
+.filter-section select:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 128, 0, 0.3); /* A green focus shadow */
+}
+
+
+
+
+.card-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.card {
+    flex: 1;
+    min-width: calc(25% - 16px);
+    border-top: 8px solid black;
+    border: 1px solid #d4d4d4;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: white;
+	position: relative; /* Add this */
+    padding-bottom: 40px; /* Space for the button, adjust as needed */
+}
+
+a {
+  color: white;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-color: #fdba00; /* Change border color on hover */
+}
+
+.card-header {
+    font-weight: bold;
+	font-size: 1.5em;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 700;
+}
+
+.gds-button {
+    display: inline-block;
+    background-color: #1E4FA6; /* GDS green */
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 0px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1.25;
+    vertical-align: top;
+    transition: background-color 0.3s ease, color 0.3s ease;
+	position: absolute;
+    bottom: 10px; /* adjust this value to set the distance from the bottom of the card */
+    left: 10px;  /* adjust this value to set the distance from the left of the card */
+}
+
+.gds-button:hover {
+    background-color: #EE2620; /* Darker GDS green for hover */
+}
+
+@media (max-width: 768px) {
+    .card {
+        min-width: 100%;
+    }
+}
+
+.card-description {
+    font-size: 1rem;
+	margin-bottom: 10px;
+}

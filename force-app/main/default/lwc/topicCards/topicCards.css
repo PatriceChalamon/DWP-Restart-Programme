@@ -1,0 +1,79 @@
+.cards-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 80px 20px;
+    padding: 40px;
+	
+}
+
+.card-container {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.212);
+    padding: 10px 10px 10px 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    padding-top: 40px; /* Making space for the half icon */
+	
+}
+
+.card-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-color: #fdba00; /* Change border color on hover */
+}
+
+.card-icon-wrapper {
+    position: absolute;
+    top: -50px; /* Half the size of the icon */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #0e426e; /* Background color */
+    border: 5px solid white; /* White border */
+    display: flex; /* Added */
+    align-items: center; /* Added */
+    justify-content: center; /* Added */
+}
+
+.card-icon {
+    width: 60%;
+    height: 60%;
+    display: block;
+}
+
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    
+	color: #1f3155;
+    
+    margin-bottom: 5px;
+	text-align: center;
+    font-size: 1.8rem;
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+}
+
+.card-description {
+    font-size: 1rem;
+    color: #00aeb6;
+	text-align: center;
+	font: Gotham Rounded SSm A, Gotham Rounded SSm B;
+	
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .cards-wrapper {
+        grid-template-columns: 1fr;
+    }
+}

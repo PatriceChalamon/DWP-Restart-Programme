@@ -1,0 +1,460 @@
+/* ===== ASSESSMENT QUESTIONNAIRE STYLES ===== */
+
+.assessment-questionnaire {
+    background: #f3f5f7; /* Slightly darker gray for better contrast */
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.assessment-header {
+    background: white;
+    border-bottom: 3px solid #1d70b8;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* New: Inner container for header content to match squeezed width */
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.header-main {
+    flex: 1;
+    min-width: 250px;
+}
+
+.assessment-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0b0c0c;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+}
+
+.application-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.app-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #505a5f;
+}
+
+.separator {
+    color: #b1b4b6;
+}
+
+.classification-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: #ffe5cc;
+    color: #d4351c;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.header-stats {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1d70b8;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #505a5f;
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: #e5e7eb;
+}
+
+.progress-bar {
+    margin-top: 0.5rem;
+}
+
+/* ===== TOOLBAR ===== */
+.assessment-toolbar {
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.toolbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.toolbar-left {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.filter-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #505a5f;
+}
+
+/* ===== LAYOUT CONTAINER (THE SQUEEZE) ===== */
+.content-container {
+    max-width: 1200px; /* Squeezed layout */
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ===== TAB CONTENT STYLES ===== */
+.tab-description-card {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tab-description-card p {
+    margin: 0;
+    font-size: 1rem;
+    color: #374151;
+    max-width: 80%;
+}
+
+.tab-progress {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1d70b8;
+    background: #eff6ff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+}
+
+/* ===== CONTROLS LIST & CARD SPACING ===== */
+.controls-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Explicit gap between questions */
+}
+
+/* ===== CONTROL CARD ===== */
+.control-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 0.5rem; /* Additional bottom spacing safety */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Slight shadow to lift card */
+    transition: all 0.2s ease;
+}
+
+.control-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-color: #b1b4b6;
+}
+
+/* ===== CONTROL HEADER ROW ===== */
+.control-header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.accordion-button {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.accordion-button:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+/* ===== PRIORITY BADGES ===== */
+.priority-badge {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.priority-p1 { background: #ffe5e5; color: #d4351c; border: 1px solid #d4351c; }
+.priority-p2 { background: #fff3cd; color: #f59e0b; border: 1px solid #f59e0b; }
+.priority-p3 { background: #fff9db; color: #f0b429; border: 1px solid #f0b429; }
+.priority-p4 { background: #dbeafe; color: #1d70b8; border: 1px solid #1d70b8; }
+
+/* ===== CONTROL INFO ===== */
+.control-id {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #0b0c0c;
+    font-family: 'Courier New', monospace;
+}
+
+.control-category {
+    font-size: 0.875rem;
+    color: #505a5f;
+    font-weight: 500;
+}
+
+.flex-spacer {
+    flex: 1;
+    min-width: 1rem;
+}
+
+/* ===== STATUS DROPDOWN & BADGE ===== */
+.status-dropdown {
+    min-width: 160px;
+}
+
+/* Updated badges with rounded look */
+[class^="status-badge"] {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+}
+
+.status-badge-not-started { background-color: #f3f4f6; color: #374151; }
+.status-badge-in-progress { background-color: #fff3cd; color: #856404; }
+.status-badge-evidence-submitted { background-color: #cff4fc; color: #055160; }
+.status-badge-under-review { background-color: #e0cffc; color: #43009a; }
+.status-badge-completed { background-color: #d1e7dd; color: #0f5132; }
+.status-badge-escalation { background-color: #f8d7da; color: #842029; }
+.status-badge-not-required { background-color: #e2e3e5; color: #41464b; }
+
+/* ===== CONTROL QUESTION ===== */
+.control-question {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+}
+
+/* ===== ACCORDION CONTENT ===== */
+.accordion-content {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid #1d70b8;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #505a5f;
+    letter-spacing: 0.05em;
+}
+
+.section-body {
+    padding-left: 1.5rem;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+/* ===== CONTROL FORM ===== */
+.control-form {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row-double {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.control-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #e5e7eb;
+}
+
+/* ===== EXPAND ACTION ===== */
+.expand-action {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: flex-end; /* Move button to right */
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #6b7280;
+    background: white;
+    border-radius: 8px;
+    border: 1px dashed #d1d5db;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .header-inner, .toolbar-inner, .content-container {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; align-items: flex-start; }
+    .header-stats { width: 100%; justify-content: space-around; }
+    .toolbar-left { flex-direction: column; align-items: flex-start; }
+    .form-row-double { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+/* ===== LIGHTNING COMPONENT OVERRIDES ===== */
+lightning-progress-bar {
+    --slds-c-progress-bar-color-background: #e5e7eb;
+    --slds-c-progress-bar-color-background-fill: #1d70b8;
+}
+
+/* ===== AI EVIDENCE GENERATOR & ASSESSOR STYLES ===== */
+.evidence-field-wrapper { position: relative; }
+
+.ai-generate-icon {
+    position: absolute;
+    top: 2.1rem;
+    right: 0.375rem;
+    z-index: 10;
+}
+.ai-spinner-overlay {
+    position: absolute;
+    top: 2.1rem;
+    right: 2rem;
+    z-index: 11;
+}
+
+.assessor-section-wrapper { margin-top: 2rem; }
+.assessor-divider { height: 1px; background: #d1d5db; margin-bottom: 1.5rem; }
+.assessor-toggle-action { display: flex; justify-content: center; }
+
+.assessor-review-form {
+    background: #f0f6fc; /* Very light blue background */
+    border: 1px solid #1d70b8;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.assessor-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1d70b8;
+    margin-bottom: 1.5rem;
+}
+
+.user-responses-summary {
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.summary-label { font-size: 0.75rem; color: #6b7280; font-weight: 600; text-transform: uppercase; }
+.summary-value { font-weight: 600; color: #1f2937; }
+.summary-evidence { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #f3f4f6; }
+.summary-evidence-text { font-size: 0.9rem; color: #4b5563; background: #f9fafb; padding: 0.5rem; border-radius: 4px; margin-top: 0.5rem; }
+
+.assessor-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}

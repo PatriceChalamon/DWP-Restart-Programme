@@ -1,0 +1,82 @@
+/* Component wrapper spacing */
+.govgw-wrap { padding-left: 16px; padding-right: 16px; }
+
+/* ---- Lightweight GDS-style fallbacks (scoped, no :root) ---- */
+
+/* Headings & layout */
+.govuk-main-wrapper { max-width: 960px; margin: 0 auto; }
+.govuk-heading-xl { font-size: 48px; line-height: 1.1; font-weight: 800; margin: 24px 0; }
+.govuk-heading-l { font-size: 32px; font-weight: 700; margin: 24px 0 8px; }
+.govuk-heading-m { font-size: 24px; font-weight: 700; margin: 24px 0 8px; }
+.govuk-body { font-size: 19px; color: #0b0c0c; }
+.govuk-link { color: #1d70b8; text-decoration: underline; }
+
+/* Escape the '!' utility class names for the LWC CSS parser */
+.govuk-\!-margin-top-6 { margin-top: 32px; }
+.govuk-\!-margin-top-4 { margin-top: 16px; }
+.govuk-\!-margin-left-2 { margin-left: 8px; }
+.govuk-\!-margin-top-0 { margin-top: 0; }
+
+/* Text hints */
+.govuk-hint { color: #505a5f; margin-top: 4px; margin-bottom: 8px; }
+
+/* Form groups & errors */
+.govuk-form-group { margin-bottom: 24px; }
+.govuk-form-group--error .govuk-label { font-weight: 700; }
+.govuk-error-message { color: #d4351c; margin-top: 4px; margin-bottom: 8px; }
+.govuk-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+/* Inputs */
+.govuk-input {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  padding: 8px;
+  border: 2px solid #b1b4b6;
+  border-radius: 0;
+  font-size: 19px;
+  background: #eef3ff;
+  color: #0b0c0c;
+}
+.govuk-input--error { border-color: #d4351c; }
+
+/* Inline input + button */
+.govuk-input__wrapper { display: flex; align-items: stretch; }
+
+/* Buttons */
+.govuk-button {
+  display: inline-block;
+  font-size: 19px;
+  line-height: 1;
+  padding: 10px 16px;
+  border: 0;
+  cursor: pointer;
+  color: #ffffff;
+  background: #00703c;           /* GOV.UK green */
+}
+.govuk-button:hover { background: #005a30; }
+.govuk-button--secondary {
+  background: #f3f2f2;
+  color: #0b0c0c;
+  border: 1px solid #0b0c0c;
+}
+.govuk-button--secondary:hover { background: #dbdad9; }
+
+/* Error summary */
+.govuk-error-summary {
+  border: 5px solid #d4351c;
+  padding: 16px;
+  background: #ffffff;
+  margin-bottom: 24px;
+}
+.govuk-error-summary__title { margin: 0 0 8px 0; font-size: 24px; font-weight: 700; }
+.govuk-error-summary__list { margin: 0; }
+.govuk-list { padding-left: 20px; }
+
+/* Section break (for the demo next screen) */
+.govuk-section-break { border: 0; border-top: 1px solid #b1b4b6; margin: 24px 0; }
+.govuk-section-break--xl { margin: 40px 0; }
+.govuk-section-break--visible { border-top-color: #b1b4b6; }

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reliefs_against_assets_which_meet_qualifying_conditions</fullName>
+    <active>true</active>
+    <description>Exemptions that can be claimed for qualifying assets - Agricultural, Woordland</description>
+    <label>Reliefs against assets which meet qualifying conditions</label>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_Group__c</picklist>
+        <values>
+            <fullName>A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_Type__c</picklist>
+        <values>
+            <fullName>Charity Donations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exemptions and Reliefs Predeceased Estate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exemptions for qualifying transfers on death</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Funeral Expenses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gift or other transfer of value</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gifts with reservation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Held in Trust</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legacy or asset</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liabilities against jointly owned assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Loans</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mortgages</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Reliefs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relief and exemptions against jointly owned assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reliefs against assets which meet qualifying conditions</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

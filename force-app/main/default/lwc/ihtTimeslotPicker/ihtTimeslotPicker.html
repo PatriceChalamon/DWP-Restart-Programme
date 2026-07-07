@@ -1,0 +1,116 @@
+<template>
+    <div class="govuk-timeslot-picker">
+
+        <!-- Loading spinner -->
+        <template lwc:if={isLoading}>
+            <div class="govuk-timeslot-picker__loading" role="status" aria-live="polite">
+                <div class="govuk-timeslot-picker__spinner" aria-hidden="true"></div>
+                <span class="govuk-body">Loading available appointments&hellip;</span>
+            </div>
+        </template>
+
+        <!-- Error panel -->
+        <template lwc:if={hasError}>
+            <div class="govuk-error-summary" role="alert" aria-labelledby="ts-error-title">
+                <h2 class="govuk-error-summary__title" id="ts-error-title">There is a problem</h2>
+                <div class="govuk-error-summary__body">
+                    <p class="govuk-body">{errorMessage}</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- Calendar -->
+        <template lwc:if={showCalendar}>
+
+            <!-- Calendar header: week range + nav -->
+            <div class="govuk-timeslot-picker__cal-header">
+                <div class="govuk-timeslot-picker__week-label">
+                    <span class="govuk-heading-s govuk-timeslot-picker__week-range">{weekRangeLabel}</span>
+                </div>
+                <div class="govuk-timeslot-picker__nav">
+                    <button
+                        type="button"
+                        class="govuk-timeslot-picker__nav-btn"
+                        onclick={handlePrevWeek}
+                        disabled={isPrevDisabled}
+                        aria-label="Previous week"
+                    >&#8249;</button>
+                    <button
+                        type="button"
+                        class="govuk-timeslot-picker__nav-btn govuk-timeslot-picker__nav-btn--today"
+                        onclick={handleToday}
+                        aria-label="Go to current week"
+                    >Today</button>
+                    <button
+                        type="button"
+                        class="govuk-timeslot-picker__nav-btn"
+                        onclick={handleNextWeek}
+                        disabled={isNextDisabled}
+                        aria-label="Next week"
+                    >&#8250;</button>
+                </div>
+            </div>
+
+            <!-- Day column headers -->
+            <div class="govuk-timeslot-picker__grid" role="grid" aria-label="Available appointment times">
+
+                <div class="govuk-timeslot-picker__col-headers" role="row">
+                    <template for:each={weekDays} for:item="day">
+                        <div
+                            key={day.dateKey}
+                            class={day.headerClass}
+                            role="columnheader"
+                            aria-label={day.ariaLabel}
+                        >
+                            <span class="govuk-timeslot-picker__day-name">{day.dayName}</span>
+                            <span class="govuk-timeslot-picker__day-number">{day.dayNumber}</span>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Slot rows -->
+                <div class="govuk-timeslot-picker__rows" role="rowgroup">
+                    <template for:each={slotRows} for:item="row">
+                        <div key={row.timeLabel} class="govuk-timeslot-picker__row" role="row">
+                            <template for:each={row.cells} for:item="cell">
+                                <div key={cell.dateKey} class="govuk-timeslot-picker__cell" role="gridcell">
+                                    <template lwc:if={cell.hasSlot}>
+                                        <button
+                                            type="button"
+                                            class={cell.buttonClass}
+                                            data-start={cell.startTime}
+                                            data-end={cell.endTime}
+                                            aria-pressed={cell.isSelected}
+                                            aria-label={cell.ariaLabel}
+                                            onclick={handleSlotClick}
+                                        >{cell.displayTime}</button>
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="govuk-timeslot-picker__cell--empty" aria-hidden="true">&mdash;</span>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+
+            <!-- Empty week state -->
+            <template lwc:if={isWeekEmpty}>
+                <p class="govuk-body govuk-timeslot-picker__week-empty">
+                    No appointments available this week. Use the arrows to browse other weeks.
+                </p>
+            </template>
+
+        </template>
+
+        <!-- Global empty (no slots at all in the window) -->
+        <template lwc:if={isEmpty}>
+            <p class="govuk-body govuk-timeslot-picker__empty">
+                No appointments are available for the selected period. Please choose different dates.
+            </p>
+        </template>
+
+    </div>
+</template>

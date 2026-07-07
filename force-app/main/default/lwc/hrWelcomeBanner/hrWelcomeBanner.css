@@ -1,0 +1,63 @@
+/* Main Container */
+.banner-wrapper {
+    background-color: #f5f7fa; /* Light grey/blue background */
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #d8dde6;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* Typography - Left Side */
+.user-info-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #080707; /* Dark text */
+    margin: 0;
+    margin-bottom: 4px;
+}
+
+.user-details {
+    font-size: 0.85rem;
+    color: #5e656f; /* Muted grey text */
+    margin: 0;
+}
+
+/* Buttons - Right Side */
+.actions-container {
+    display: flex;
+    gap: 12px; /* Spacing between buttons */
+}
+
+/* Custom Button Styling to match the 'Card' look */
+.action-btn {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #181818;
+    cursor: default; /* Set to pointer if you add click logic later */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    transition: all 0.2s ease;
+}
+
+/* Hover effect for realism */
+.action-btn:hover {
+    background-color: #f4f6f9;
+    border-color: #c9c7c5;
+}
+
+.btn-icon {
+    margin-right: 8px;
+    --slds-c-icon-color-foreground-default: #5e656f; /* Icon color */
+}

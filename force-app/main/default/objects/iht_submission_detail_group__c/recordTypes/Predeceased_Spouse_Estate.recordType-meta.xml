@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Predeceased_Spouse_Estate</fullName>
+    <active>true</active>
+    <label>Predeceased Spouse Estate</label>
+    <picklistValues>
+        <picklist>iht_Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_Type__c</picklist>
+        <values>
+            <fullName>Assets owned jointly only with spouse or civil partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bank and Building Society Accounts%2C National Savings and Investments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gifts and other transfers to individuals%2C charities or other organisations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Household and Personal Goods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Houses%2C land%2C buildings and interests in land</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jointly owned assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legacies and Assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Life Assurance Policies - Another%27s Life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Life Assurance Policies - Deceased%27s Life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Life Assurance and Annuities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Listed Stocks and Shares</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other UK financial assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other assets owned jointly</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension%3A continuing payments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension%3A contributions in last 2 years</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension%3A death benefit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension%3A transfers%2C disposals or changes in last 2 years of life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pensions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Premiums paid on life assurance policies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased Life Annuities - Continuing Payments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased Life Annuities - Lump Sums Payable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfers to trusts or settlements</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

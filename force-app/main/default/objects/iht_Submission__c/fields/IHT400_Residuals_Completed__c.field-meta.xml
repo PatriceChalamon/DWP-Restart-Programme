@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IHT400_Residuals_Completed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set by the IHT400 residuals flow when the values have been saved for the residual questions</description>
+    <label>IHT400 Residuals Completed</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

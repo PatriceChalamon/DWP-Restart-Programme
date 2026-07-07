@@ -1,0 +1,40 @@
+<template>
+    <div class="cards-grid">
+        <template for:each={cards} for:item="card">
+            <div key={card.id} class={card.wrapperClass} data-id={card.id} onmouseleave={handleMouseLeave}>
+                
+                <div class="card-face" onclick={handleCardClick} data-id={card.id}>
+                    <div class="card-header">
+                        <span class="icon-circle">
+                            <lightning-icon icon-name={card.iconName} size="medium" variant="inverse" class="custom-icon"></lightning-icon>
+                        </span>
+                        <h3 class="card-title">{card.label}</h3>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="card-footer">
+                        <span class="sub-text">{card.subText}</span>
+                        <svg class="action-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <template if:true={card.isOpen}>
+                    <div class="dropdown-menu fade-in-down">
+                        <template for:each={card.items} for:item="item">
+                            <a key={item.label} 
+                               href="#" 
+                               class={item.class} 
+                               onclick={handleItemClick}
+                               data-label={item.label}>
+                               {item.label}
+                            </a>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

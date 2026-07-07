@@ -1,0 +1,117 @@
+<template>
+  <div class="govuk-width-container govgw-wrap">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+      
+      <!-- ERROR SUMMARY -->
+      <template if:true={hasErrors}>
+        <div
+          class="govuk-error-summary"
+          data-module="govuk-error-summary"
+          role="alert"
+          aria-labelledby="error-summary-title"
+          tabindex="-1"
+        >
+          <h2 class="govuk-error-summary__title" id="error-summary-title">
+            There is a problem
+          </h2>
+          <div class="govuk-error-summary__body">
+            <ul class="govuk-list govuk-error-summary__list">
+              <template for:each={errorItems} for:item="item">
+                <li key={item.field}>
+                  <a href={item.href} data-field={item.field} onclick={focusField}>
+                    {item.message}
+                  </a>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </template>
+
+      <!-- HEADING -->
+      <h1 class="govuk-heading-xl">Sign in using <span class="govuk-!-font-weight-bold">GOV.UK One Login</span></h1>
+
+      <!-- USER ID -->
+      <div class={userIdFormGroupClass}>
+        <label class="govuk-label" for="gguid">GOV.UK One Login user ID</label>
+        <div class="govuk-hint">This could be up to 12 characters.</div>
+        <p if:true={userIdError} class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {userIdError}
+        </p>
+        <input
+          class={userIdInputClass}
+          id="gguid"
+          name="gguid"
+          type="text"
+          inputmode="numeric"
+          maxlength="12"
+          value={userId}
+          aria-describedby="gguid-hint"
+          aria-invalid={userIdAriaInvalid}
+          oninput={handleChangeUserId}
+        />
+      </div>
+
+      <!-- PASSWORD -->
+      <div class={passwordFormGroupClass}>
+        <label class="govuk-label" for="ggpwd">Password</label>
+        <p if:true={passwordError} class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {passwordError}
+        </p>
+
+        <div class="govuk-input__wrapper">
+          <input
+            class={passwordInputClass}
+            id="ggpwd"
+            name="ggpwd"
+            type={inputType}
+            value={password}
+            aria-invalid={passwordAriaInvalid}
+            oninput={handleChangePassword}
+          />
+          <button
+            class="govuk-button govuk-button--secondary govuk-!-margin-left-2 govuk-!-margin-top-0"
+            type="button"
+            aria-pressed={showPassword}
+            onclick={toggleShowPassword}
+          >{toggleLabel}</button>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <button
+        type="button"
+        class="govuk-button"
+        data-module="govuk-button"
+        onclick={handleSignIn}
+      >
+        Sign in
+      </button>
+
+      <!-- LINKS (static, mock) -->
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">New users of GOV.UK One Login</h2>
+      <p class="govuk-body"><a class="govuk-link" href="javascript:void(0);" onclick={noop}>Create sign in details</a></p>
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-4">Problems signing in</h2>
+      <ul class="govuk-list">
+        <li><a class="govuk-link" href="javascript:void(0);" onclick={noop}>I have forgotten my password</a></li>
+        <li><a class="govuk-link" href="javascript:void(0);" onclick={noop}>I have forgotten my GOV.UK One Login user ID</a></li>
+        <li><a class="govuk-link" href="javascript:void(0);" onclick={noop}>I have forgotten my GOV.UK One Login user ID and password</a></li>
+      </ul>
+
+      <!-- NEXT SCREEN (demo) -->
+      <template if:true={showNext}>
+        <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible" />
+        <h2 class="govuk-heading-l">You’re signed in (demo)</h2>
+        <p class="govuk-body">
+          Replace this with your next screen. Entered user ID:
+          <strong>{userIdDisplay}</strong>
+        </p>
+        <button class="govuk-button govuk-button--secondary" type="button" onclick={handleBack}>
+          Back to sign in
+        </button>
+      </template>
+
+    </main>
+  </div>
+</template>

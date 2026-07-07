@@ -1,0 +1,44 @@
+/* Outer wrapper: same 960px max-width + 15px side padding as the tiles wrapper */
+.dwp-feedback-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+/* Inner content: fills the 930px available space — grey background now aligns with tile card edges */
+.dwp-feedback-inner {
+    padding: 40px 0;
+    background-color: #f3f2f1;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.dwp-feedback__title {
+    margin-bottom: 10px !important;
+}
+
+.dwp-feedback__body {
+    color: #505a5f;
+    margin-bottom: 25px !important;
+}
+
+/* Dark green button matching the screenshot */
+.dwp-feedback__button.govuk-button {
+    background-color: #00703c;
+    box-shadow: 0 2px 0 #002d18;
+    color: #ffffff;
+    margin-bottom: 0 !important;
+    padding: 8px 20px;
+}
+
+.dwp-feedback__button.govuk-button:hover {
+    background-color: #005a30;
+}
+
+.dwp-feedback__button.govuk-button:focus {
+    background-color: #fd0;
+    color: #0b0c0c;
+    box-shadow: 0 2px 0 #0b0c0c;
+    outline: none;
+}

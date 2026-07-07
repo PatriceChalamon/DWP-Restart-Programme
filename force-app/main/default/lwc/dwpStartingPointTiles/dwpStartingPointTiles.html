@@ -1,0 +1,100 @@
+<template>
+    <div class="dwp-tiles-wrapper">
+        <div class="dwp-tiles-header">
+            <h2 class="govuk-heading-l dwp-tiles__title">{sectionTitle}</h2>
+            <p class="govuk-body dwp-tiles__subtitle">{sectionSubtitle}</p>
+        </div>
+
+        <div class="dwp-tiles-grid">
+
+            <!-- Tile 1 -->
+            <div class="dwp-tile dwp-tile--yellow">
+                <div class="dwp-tile__body">
+                    <p class="govuk-!-font-weight-bold dwp-tile__heading">{tile1Title}</p>
+                    <p class="govuk-body-s dwp-tile__help">We can help you:</p>
+                    <ul class="govuk-list govuk-list--bullet govuk-body-s">
+                        <li>{tile1BulletPoint1}</li>
+                        <li>{tile1BulletPoint2}</li>
+                        <li>{tile1BulletPoint3}</li>
+                    </ul>
+                    <div class="dwp-tile__cta-wrapper">
+                        <button class="govuk-button govuk-button--start govuk-button--inverse" data-module="govuk-button" onclick={handleTile1Navigate} aria-label={tile1AriaLabel}>
+                            Explore
+                            <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <img class="dwp-tile__illustration" src={tile1Img} alt="" aria-hidden="true" />
+            </div>
+
+            <!-- Tile 2 -->
+            <div class="dwp-tile dwp-tile--blue">
+                <div class="dwp-tile__body">
+                    <p class="govuk-!-font-weight-bold dwp-tile__heading">{tile2Title}</p>
+                    <p class="govuk-body-s dwp-tile__help">We can help you:</p>
+                    <ul class="govuk-list govuk-list--bullet govuk-body-s">
+                        <li>{tile2BulletPoint1}</li>
+                        <li>{tile2BulletPoint2}</li>
+                        <li>{tile2BulletPoint3}</li>
+                    </ul>
+                    <div class="dwp-tile__cta-wrapper">
+                        <button class="govuk-button govuk-button--start govuk-button--inverse" data-module="govuk-button" onclick={handleTile2Navigate} aria-label={tile2AriaLabel}>
+                            Explore
+                            <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <img class="dwp-tile__illustration" src={tile2Img} alt="" aria-hidden="true" />
+            </div>
+
+            <!-- Tile 3 -->
+            <div class="dwp-tile dwp-tile--purple">
+                <div class="dwp-tile__body">
+                    <p class="govuk-!-font-weight-bold dwp-tile__heading">{tile3Title}</p>
+                    <p class="govuk-body-s dwp-tile__help">We can help you:</p>
+                    <ul class="govuk-list govuk-list--bullet govuk-body-s">
+                        <li>{tile3BulletPoint1}</li>
+                        <li>{tile3BulletPoint2}</li>
+                        <li>{tile3BulletPoint3}</li>
+                    </ul>
+                    <div class="dwp-tile__cta-wrapper">
+                        <button class="govuk-button govuk-button--start govuk-button--inverse" data-module="govuk-button" onclick={handleTile3Navigate} aria-label={tile3AriaLabel}>
+                            Explore
+                            <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <img class="dwp-tile__illustration" src={tile3Img} alt="" aria-hidden="true" />
+            </div>
+
+            <!-- Tile 4 -->
+            <div class="dwp-tile dwp-tile--green">
+                <div class="dwp-tile__body">
+                    <p class="govuk-!-font-weight-bold dwp-tile__heading">{tile4Title}</p>
+                    <p class="govuk-body-s dwp-tile__help">We can help you:</p>
+                    <ul class="govuk-list govuk-list--bullet govuk-body-s">
+                        <li>{tile4BulletPoint1}</li>
+                        <li>{tile4BulletPoint2}</li>
+                        <li>{tile4BulletPoint3}</li>
+                    </ul>
+                    <div class="dwp-tile__cta-wrapper">
+                        <button class="govuk-button govuk-button--start govuk-button--inverse" data-module="govuk-button" onclick={handleTile4Navigate} aria-label={tile4AriaLabel}>
+                            Explore
+                            <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <img class="dwp-tile__illustration" src={tile4Img} alt="" aria-hidden="true" />
+            </div>
+
+        </div>
+    </div>
+</template>

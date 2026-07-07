@@ -1,0 +1,97 @@
+// Batch 2: Create remaining 20 DWP Restart Scheme Knowledge articles
+List<Knowledge__kav> toInsert = new List<Knowledge__kav>();
+List<String[]> articles = new List<String[]>{
+    new String[]{'Is my personal information secure with DWP?', 'personal-information-security-dwp',
+        'DWP takes the security of your personal data seriously and operates under strict data protection rules.',
+        'Is my personal information secure with DWP?',
+        'DWP takes the protection of your personal data very seriously. All information you provide is held securely and processed in line with UK data protection law (UK GDPR and the Data Protection Act 2018). Your data is only shared with third parties such as Restart Scheme providers where legally permitted and necessary to deliver services to you. You have rights to access, correct, or request deletion of your data.'},
+    new String[]{'How do I message my Work Coach online?', 'message-work-coach-online',
+        'You can send messages to your Work Coach through the journal section of your Universal Credit online account.',
+        'How do I message my Work Coach online?',
+        'Log in to your Universal Credit account on gov.uk and go to the Journal section. From there you can send a message to your Work Coach and view their replies. The journal is the main way to communicate with DWP about your claim. For urgent matters, you can also call the Universal Credit helpline.'},
+    new String[]{'How to register your participation with a Restart provider', 'register-with-restart-provider',
+        'Your Restart provider will register you onto the programme at your initial assessment appointment.',
+        'How do I register with a Restart Scheme provider?',
+        'You do not need to register yourself — your Restart provider will register you when you attend your initial assessment appointment following your referral by a Work Coach. At this appointment you will: confirm your personal details; complete an initial needs assessment; agree an action plan; and be introduced to your dedicated key worker. Bring photo ID and any evidence of previous employment or qualifications if available.'},
+    new String[]{'Does DWP offer support for self-employment through Restart?', 'self-employment-support-restart',
+        'The Restart Scheme can support participants who want to explore self-employment as a route into work.',
+        'Does the Restart Scheme support self-employment?',
+        'Yes. If you are interested in becoming self-employed, your Restart provider can help you explore this option. Support can include business planning guidance, signposting to the New Enterprise Allowance or Start Up Loans scheme, and connecting you with local enterprise partnerships. Self-employment is treated as a legitimate employment outcome under the Restart Scheme.'},
+    new String[]{'When can I start claiming Universal Credit?', 'when-can-i-claim-universal-credit',
+        'You can claim Universal Credit if you are out of work or on a low income and are aged 18 or over.',
+        'When can I start claiming Universal Credit?',
+        'You can claim Universal Credit if you are 18 or over (or in some cases 16 or 17), live in the UK, and are on a low income or out of work. You must also have less than 16,000 pounds in savings. You can start your claim online at gov.uk/universal-credit at any point. Your claim start date will be the date you submit your claim, and your first payment will usually arrive five weeks later.'},
+    new String[]{'How to start your job search with Restart support', 'start-job-search-with-restart',
+        'Your Restart key worker will help you create a targeted job search strategy based on your skills, experience, and local labour market opportunities.',
+        'How do I start my job search with Restart support?',
+        'At your first Restart appointment, your key worker will carry out a detailed assessment of your skills, experience, and employment goals. Together you will create a personalised action plan. Your key worker will help you identify suitable job roles, prepare your CV, set up job alerts on Universal Jobmatch and other job boards, and connect you with employers and training opportunities in your area.'},
+    new String[]{'What payment methods does DWP use for Universal Credit?', 'universal-credit-payment-methods',
+        'Universal Credit is paid monthly directly into your bank, building society, or credit union account.',
+        'How does DWP pay Universal Credit?',
+        'Universal Credit is paid monthly in arrears, directly into your bank, building society, or credit union account. Payments are made on the same date each month, based on your initial assessment date. If you do not have a bank account, DWP can help you open a basic bank account. In exceptional circumstances, payments can be made by Post Office card account or through your local council.'},
+    new String[]{'How do I find out about local employment events near me?', 'local-employment-events',
+        'Your Restart provider and local Jobcentre run regular employer events, job fairs, and recruitment days in your area.',
+        'How do I find out about local employment events?',
+        'Your Restart key worker will notify you of upcoming employer events, job fairs, and sector-specific recruitment days in your area. You can also check the DWP Find a Job website at findajob.dwp.gov.uk for events near you. Local Jobcentres also host employer visits and work academies. Ask your key worker to add you to event mailing lists.'},
+    new String[]{'How do I track progress on my Restart Scheme action plan?', 'track-restart-action-plan-progress',
+        'Your Restart key worker will review your action plan with you at regular appointments to track progress towards employment.',
+        'How do I track progress on my Restart action plan?',
+        'Your Restart key worker will review your action plan with you at every appointment, recording progress against your agreed goals. You will set short-term targets such as submitting a set number of applications per week and longer-term milestones such as completing a training course. Your plan will be updated as your circumstances change. You can also ask your key worker to share a copy of your action plan with you.'},
+    new String[]{'What should I do if I lose access to my Universal Credit account?', 'lost-access-universal-credit-account',
+        'If you lose access to your Universal Credit account, call the helpline or visit your local Jobcentre for assistance.',
+        'What should I do if I lose access to my Universal Credit account?',
+        'If you have lost access to your Universal Credit account for example because you no longer have access to your email address or phone, call the Universal Credit helpline on 0800 328 5644. Alternatively, visit your local Jobcentre and a Work Coach can help you regain access. You will need to verify your identity before access is restored.'},
+    new String[]{'Issues with my Restart Scheme key worker', 'issues-with-restart-key-worker',
+        'If you have concerns about your Restart key worker, speak to the provider\'s manager or raise a formal complaint.',
+        'What should I do if I have issues with my Restart key worker?',
+        'If you have concerns about your Restart key worker such as feeling your needs are not being met or experiencing unprofessional behaviour, you should first speak to the provider\'s duty manager or team leader. All Restart providers have a formal complaints process. If you are not satisfied, you can escalate to DWP by calling the Universal Credit helpline or raising the issue in your journal with your Work Coach.'},
+    new String[]{'What is the difference between Universal Credit and other benefits?', 'difference-universal-credit-other-benefits',
+        'Universal Credit replaces six legacy benefits including Jobseeker\'s Allowance, Housing Benefit, and Tax Credits into a single monthly payment.',
+        'What is the difference between Universal Credit and other benefits?',
+        'Universal Credit (UC) is a single benefit that replaced six legacy benefits: Income-based Jobseeker\'s Allowance (JSA), Income-related Employment and Support Allowance (ESA), Income Support, Child Tax Credit, Working Tax Credit, and Housing Benefit. UC is paid monthly and adjusts automatically based on your earnings and circumstances. If you are still on legacy benefits, you will eventually be moved to UC through managed migration.'},
+    new String[]{'Why is my Universal Credit payment lower than expected?', 'universal-credit-payment-lower-than-expected',
+        'Your Universal Credit payment may be lower if you have had a sanction, advance repayment, or have started earning.',
+        'Why is my Universal Credit payment lower than expected?',
+        'Your Universal Credit payment can be reduced for several reasons: earnings from work under the taper rate; a sanction for non-compliance with conditionality; repayment of an advance payment or overpayment; third-party deductions for example for rent arrears; or a change in your household circumstances. Log in to your online account to view your payment breakdown. If you think there is an error, contact the Universal Credit helpline.'},
+    new String[]{'Restart Scheme provider performance and quality standards', 'restart-provider-performance-standards',
+        'DWP monitors Restart Scheme providers against strict performance and quality standards to ensure participants receive high-quality support.',
+        'How does DWP ensure Restart providers deliver quality support?',
+        'DWP sets and monitors performance standards for all Restart Scheme providers through a rigorous contract management process. Providers are assessed against job outcome rates, participant satisfaction scores, and audit findings. Underperforming providers can face financial penalties or contract termination. Participants can contribute to quality monitoring by completing feedback surveys and raising complaints.'},
+    new String[]{'What are the benefits of completing the Restart Scheme?', 'benefits-of-completing-restart-scheme',
+        'Completing the Restart Scheme can help you find sustainable employment, gain new skills, and build confidence in the job market.',
+        'What are the benefits of completing the Restart Scheme?',
+        'The Restart Scheme offers a range of benefits including: a dedicated key worker who knows your individual circumstances; access to training and qualifications funded by your provider; connections to local employers and hidden job markets; support to overcome barriers such as transport, childcare, or health conditions; and in-work support once you start a job to help you sustain employment long-term.'},
+    new String[]{'Getting started with the Restart Scheme', 'getting-started-restart-scheme',
+        'A guide to what to expect at your first Restart Scheme appointment and how to make the most of the programme.',
+        'What happens at my first Restart Scheme appointment?',
+        'At your first Restart Scheme appointment, your provider will: welcome you and explain how the programme works; carry out a detailed needs assessment covering your employment history, skills, and barriers to work; agree a personalised action plan with short and medium-term employment goals; introduce you to your dedicated key worker; and explain what support and activities are available to you. Bring any relevant documents such as your CV, qualifications certificates, and ID.'},
+    new String[]{'Why is my job search not producing results?', 'job-search-not-producing-results',
+        'If you are not getting interviews or offers, your Restart key worker can help you review and improve your approach.',
+        'Why am I not getting results from my job search?',
+        'If your job search is not producing results, speak to your Restart key worker. They can help you identify what might be holding you back such as a CV that needs updating, roles that are not well matched to your skills, or gaps in your application technique. Your key worker can arrange mock interviews, CV workshops, and employer insight sessions to improve your chances. Persistence and regular review of your approach are key.'},
+    new String[]{'Does the Restart Scheme offer any training or qualifications?', 'restart-scheme-training-qualifications',
+        'Restart providers can fund or arrange access to a range of training and qualifications relevant to your employment goals.',
+        'Does the Restart Scheme offer training and qualifications?',
+        'Yes. Restart providers have access to funding to support participants with training and qualifications that improve their employability. This can include sector-specific qualifications such as a CSCS card for construction or an SIA licence for security, digital skills courses, English and maths support, and professional certificates. Discuss your training needs with your key worker who will help identify the most relevant options for your target sector.'},
+    new String[]{'Universal Credit advance payments — what you need to know', 'universal-credit-advance-payments',
+        'You can request an advance payment on your Universal Credit while waiting for your first payment, which is repaid from future payments.',
+        'What is a Universal Credit advance payment?',
+        'If you need money while waiting for your first Universal Credit payment which usually takes five weeks, you can apply for an advance payment. This is an interest-free loan of up to 100% of your estimated first monthly payment. You repay the advance from future UC payments, typically over 24 months. Apply through your online account or by calling the helpline. For urgent hardship, you may also be entitled to a Budgeting Advance.'},
+    new String[]{'Frequently asked questions about Restart Scheme policy and coverage', 'faq-restart-scheme-policy-coverage',
+        'Common questions about eligibility, coverage, and policy details for the DWP Restart Scheme.',
+        'What are the most frequently asked questions about Restart Scheme policy?',
+        'Q: Who can be referred? A: Universal Credit claimants in the Searching for Work group at 9 months unemployed. Q: Is it mandatory? A: Yes, for eligible claimants who are referred. Q: Which regions does it cover? A: All regions of England, Scotland, and Wales. Q: How long does it last? A: Up to 12 months. Q: What if I find work partway through? A: You will receive in-work support and may exit the programme early if employment is sustained.'}
+};
+
+for (String[] a : articles) {
+    Knowledge__kav kav = new Knowledge__kav();
+    kav.Title = a[0];
+    kav.UrlName = a[1];
+    kav.Summary = a[2];
+    kav.faq_question__c = a[3];
+    kav.faq_answer__c = a[4];
+    toInsert.add(kav);
+}
+
+insert toInsert;
+System.debug('Inserted: ' + toInsert.size() + ' articles');

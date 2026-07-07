@@ -1,0 +1,72 @@
+<template>
+    <div class="police-form-container">
+        <!-- Error message -->
+        <template if:true={errorMessage}>
+            <div class="error-message">
+                {errorMessage}
+            </div>
+        </template>
+        
+        <!-- Title -->
+        <template if:true={showTitle}>
+            <h2 class="form-title">{title}</h2>
+        </template>
+        
+        <!-- Form Fields -->
+        <template if:true={hasFields}>
+            <div class="form-fields">
+                <template for:each={visibleFields} for:item="field">
+                    <div key={field.key} class={field.fieldClass}>
+                        <label class="field-label">
+                            {field.label}
+                            <template if:true={field.required}>
+                                <span class="required-indicator">*</span>
+                            </template>
+                        </label>
+                        
+                        <!-- Select/Dropdown Field -->
+                        <template if:true={field.isSelect}>
+                            <select 
+                                class="field-input"
+                                data-id={field.id}
+                                onchange={handleInputChange}
+                                required={field.required}>
+                                <option value="">Select...</option>
+                                <template for:each={field.optionsList} for:item="option">
+                                    <option key={option.key} value={option.value}>{option.label}</option>
+                                </template>
+                            </select>
+                        </template>
+                        
+                        <!-- Textarea Field -->
+                        <template if:true={field.isTextarea}>
+                            <textarea 
+                                class="field-input field-textarea"
+                                data-id={field.id}
+                                onchange={handleInputChange}
+                                required={field.required}
+                                rows="4"
+                            ></textarea>
+                        </template>
+                        
+                        <!-- Text/Email/Phone Input Field -->
+                        <template if:true={field.isInput}>
+                            <input 
+                                type={field.type}
+                                class="field-input"
+                                data-id={field.id}
+                                onchange={handleInputChange}
+                                required={field.required}
+                            />
+                        </template>
+                    </div>
+                </template>
+            </div>
+            
+            <!-- Submit Button -->
+            <button class="submit-button" onclick={handleSubmit}>
+                {submitText}
+            </button>
+        </template>
+    </div>
+</template>

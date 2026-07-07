@@ -1,0 +1,321 @@
+:host {
+  --govuk-blue: #1d70b8;
+  --govuk-text-on-blue: #fff;
+  display: block;
+}
+
+/* =========================================================
+   HEADER SHELL
+   ========================================================= */
+.govuk-header {
+  background: var(--govuk-blue);
+  color: var(--govuk-text-on-blue);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1) inset;
+}
+
+.govuk-header__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* =========================================================
+   LOGO (LEFT)
+   ========================================================= */
+/* ... (Logo styles are unchanged) ... */
+.govuk-header__logo {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.govuk-header__logo a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--govuk-text-on-blue);
+  text-decoration: none;
+}
+
+.govuk-logo-dot {
+  fill: #16e0a0;
+}
+
+/* =========================================================
+   TITLE (CENTER)
+   ========================================================= */
+/* ... (Title styles are unchanged) ... */
+.govuk-header__title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.govuk-header__title h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--govuk-text-on-blue);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   ACTIONS (RIGHT)
+   ========================================================= */
+.govuk-header__actions {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-right: 32px;
+}
+
+.govuk-header__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: var(--govuk-text-on-blue);
+  font: inherit;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.govuk-header__btn:focus {
+  outline: 2px solid #ffdd00;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.govuk-header__btn .btn-label {
+  font-weight: 600;
+}
+
+.govuk-header__btn .caret {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.govuk-header__btn .icon {
+  fill: currentColor;
+}
+
+/* New: Close icon for search */
+.govuk-header__btn .close-icon {
+    font-size: 1.25rem;
+    font-weight: 400;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+.panel {
+  background: #f3f2f1;
+  color: #0b0c0c;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================
+   MEGA MENU
+   ========================================================= */
+/* ... (Mega Menu styles are unchanged) ... */
+.panel.mega {
+  background: #f3f2f1;
+}
+
+.mega__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 28px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+}
+
+.mega__col--span2 .mega__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 56px;
+}
+
+.mega__heading {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: #0b0c0c;
+}
+
+.mega__grid ul,
+.mega__list--desc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mega__grid li,
+.mega__list--desc li {
+  margin: 8px 0;
+}
+
+.mega__grid a,
+.mega__list--desc a {
+  color: #1d70b8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mega__list--desc p {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: #505a5f;
+}
+
+/* =========================================================
+   NEW/UPDATED: SEARCH PANEL STYLES (Full-width, White background)
+   ========================================================= */
+.panel.search-panel {
+  background: #fff; /* White background for the panel content */
+  border-bottom: 1px solid #dee0e2; /* Subtle divider below the panel */
+}
+
+.search-panel__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 32px 16px; /* Padding to match the new design */
+}
+
+.search-panel__heading {
+  color: #0b0c0c;
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.search-panel__form {
+  display: flex;
+  position: relative;
+}
+
+.search-panel__input {
+  flex-grow: 1;
+  padding: 10px 12px;
+  border: 4px solid #0b0c0c; /* Thick black border */
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1rem;
+  -webkit-appearance: none;
+}
+
+.search-panel__input:focus {
+  outline: 3px solid #ffdd00;
+  outline-offset: 0;
+  border-color: #0b0c0c;
+}
+
+.search-panel__btn {
+  /* Button over the input's right side, replicating the GOV.UK style */
+  background: var(--govuk-blue);
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -4px; /* Compensate for the border width of the input */
+}
+
+.search-panel__btn .icon {
+  fill: #fff;
+  width: 20px;
+  height: 20px;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY HELPERS
+   ========================================================= */
+/* ... (SR-only styles are unchanged) ... */
+.sr-only {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+}
+
+/* =========================================================
+   RESPONSIVE (MOBILE)
+   ========================================================= */
+@media (max-width: 800px) {
+  /* ... (Header and Menu mobile styles are unchanged) ... */
+  .govuk-header__container {
+    flex-direction: column;
+    position: static;
+    gap: 8px;
+    padding: 16px 20px;
+  }
+
+  .govuk-header__title {
+    position: static;
+    transform: none;
+    margin-top: 8px;
+    pointer-events: auto;
+  }
+
+  .govuk-header__title h1 {
+    white-space: normal;
+  }
+
+  .govuk-header__actions {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  /* Responsive Search Panel adjustments */
+  .search-panel__container {
+    padding: 12px 20px 16px;
+  }
+
+  .mega__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .mega__col--span2 .mega__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ensure these rules are present in govHeader.css */
+.govuk-header__title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none; /* Allows clicks to pass through if necessary */
+}
+
+.govuk-header__title h1 {
+  margin: 0;
+  font-size: 1.4rem; /* Adjust if you want it slightly larger/smaller */
+  font-weight: 600;
+  color: var(--govuk-text-on-blue);
+  line-height: 1.2;
+  white-space: nowrap;
+}

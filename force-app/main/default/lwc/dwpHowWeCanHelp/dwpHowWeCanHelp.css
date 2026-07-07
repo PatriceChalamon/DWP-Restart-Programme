@@ -1,0 +1,78 @@
+/* Outer: no padding — inner handles alignment */
+.dwp-hwch-wrapper {
+    box-sizing: border-box;
+}
+
+/* Inner: matches tiles exactly — 960px centred, 15px horizontal padding */
+.dwp-hwch-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 15px 0;
+    box-sizing: border-box;
+}
+
+/* Section heading — govuk-heading-s size */
+.dwp-hwch__heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0b0c0c;
+    margin: 0 0 20px;
+}
+
+/* Link list */
+.dwp-hwch__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dwp-hwch__item {
+    margin-bottom: 20px;
+}
+
+/* Each row — transparent button, no border */
+.dwp-hwch__link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.dwp-hwch__link-btn:focus {
+    outline: 3px solid #fd0;
+    outline-offset: 2px;
+}
+
+/* Grey circle containing the SVG arrow — matches reference size */
+.dwp-hwch__arrow-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #d8d8d8;
+}
+
+/* Link text — explicit overrides needed because button resets inherited font styles */
+.dwp-hwch__link-text {
+    font-size: 1.1875rem;
+    font-weight: 700 !important;
+    line-height: 1.3;
+    color: #1d70b8 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+/* Blue divider line */
+.dwp-hwch__divider {
+    border: none;
+    border-top: 3px solid #1d70b8;
+    margin: 20px 0 0;
+}

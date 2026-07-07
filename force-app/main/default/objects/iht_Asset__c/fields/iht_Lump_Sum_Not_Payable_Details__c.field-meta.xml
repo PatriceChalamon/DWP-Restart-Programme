@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Lump_Sum_Not_Payable_Details__c</fullName>
+    <inlineHelpText>Explain when and how the deceased disposed of the right to receive the lump sum, if not payable to the estate</inlineHelpText>
+    <label>Lump Sum Not Payable Details</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

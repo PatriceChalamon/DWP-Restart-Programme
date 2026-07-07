@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_giftPreLoan__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The Gift given that was subsequently loaned back to the Deceased.</description>
+    <inlineHelpText>The Gift given that was subsequently loaned back to the Deceased.</inlineHelpText>
+    <label>Gift Pre-Loan</label>
+    <referenceTo>iht_Gift__c</referenceTo>
+    <relationshipLabel>Exemptions and Reliefs</relationshipLabel>
+    <relationshipName>Exemptions_and_Reliefs</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

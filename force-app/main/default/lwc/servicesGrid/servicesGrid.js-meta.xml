@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+	<apiVersion>63.0</apiVersion>
+	<isExposed>true</isExposed>
+	<targets>
+		<target>lightningCommunity__Default</target>
+		<target>lightningCommunity__Page</target>
+		<target>lightningCommunity__Page_Layout</target>
+		<target>lightningCommunity__Theme_Layout</target>
+	</targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="heading" type="String" label="Heading" default="How Can We Help You?" description="Main heading text"/>
+            <property name="subheading" type="String" label="Subheading" default="Access our comprehensive range of services designed to assist you quickly and efficiently." description="Subheading text below the main heading"/>
+            <property name="columns" type="String" label="Number of Columns" default="3" description="Number of columns in the grid (2, 3, or 4)" datasource="2,3,4"/>
+            <property name="useApexData" type="Boolean" label="Use Apex Data" default="false" description="Toggle to use data from Apex controller instead of hardcoded data"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

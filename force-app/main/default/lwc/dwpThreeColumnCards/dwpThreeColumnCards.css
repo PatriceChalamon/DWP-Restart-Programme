@@ -1,0 +1,110 @@
+/* Outer: full width, no padding — inner handles alignment */
+.dwp-3col-outer {
+    font-family: "GDS Transport", arial, sans-serif;
+}
+
+/* Inner: 960px centred, 15px horizontal padding — matches all other DWP components */
+.dwp-3col-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 50px 15px 40px;
+}
+
+/* 3-column grid — row-gap creates the spacing between heading/image/body/link rows */
+.dwp-3col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 20px;
+}
+
+/* Each card spans 4 parent rows; subgrid ensures heading/image/body/link
+   align horizontally across all 3 columns regardless of heading line count */
+.dwp-3col-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+}
+
+/* Large bold heading — no bottom margin; row-gap handles spacing */
+.dwp-3col__heading {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0b0c0c;
+    margin: 0;
+    align-self: start;
+}
+
+/* Full-width image block with light blue background */
+.dwp-3col__image-wrapper {
+    background-color: #d5e8f3;
+    width: 100%;
+    overflow: hidden;
+    align-self: start;
+}
+
+.dwp-3col__image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Body copy */
+.dwp-3col__body {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #0b0c0c;
+    margin: 0;
+    align-self: start;
+}
+
+/* Link styled as GOV.UK blue underlined link, rendered as button for navigation */
+.dwp-3col__link-btn {
+    display: inline-block;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    color: #1d70b8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-align: left;
+    align-self: start;
+}
+
+.dwp-3col__link-btn:hover {
+    color: #003078;
+    text-decoration-thickness: 3px;
+}
+
+.dwp-3col__link-btn:focus {
+    outline: 3px solid #fd0;
+    outline-offset: 2px;
+    background-color: #fd0;
+    color: #0b0c0c;
+}
+
+/* Mobile: single column, revert to flex so cards stack cleanly */
+@media (max-width: 640px) {
+    .dwp-3col-grid {
+        grid-template-columns: 1fr;
+        row-gap: 0;
+    }
+
+    .dwp-3col-card {
+        display: flex;
+        flex-direction: column;
+        grid-row: auto;
+        margin-bottom: 40px;
+    }
+
+    .dwp-3col__heading        { margin-bottom: 20px; }
+    .dwp-3col__image-wrapper  { margin-bottom: 20px; }
+    .dwp-3col__body           { margin-bottom: 20px; }
+}

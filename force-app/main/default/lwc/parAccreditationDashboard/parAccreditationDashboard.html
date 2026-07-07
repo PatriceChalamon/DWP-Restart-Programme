@@ -1,0 +1,224 @@
+<template>
+    <!-- Registration Wizard Modal -->
+    <c-parregistrationwizard
+        is-open={showRegistrationWizard}
+        onclose={handleWizardClose}
+        onsuccess={handleRegistrationSuccess}>
+    </c-parregistrationwizard>
+
+    <!-- Assessment Overview Modal -->
+    <template if:true={showAssessmentModal}>
+        <section class="modal-overlay" onclick={handleOverlayClick}>
+            <div class="modal-container" onclick={handleModalContentClick}>
+                <div class="modal-header">
+                    <h2 class="modal-title">Assessment Overview</h2>
+                    <button class="modal-close" onclick={handleCloseModal} aria-label="Close">
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <c-parassessmentoverview 
+                        assessment-id={selectedAssessmentId}
+                        onnavigate={handleOpenQuestionnaire}>
+                    </c-parassessmentoverview>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Full-Screen Questionnaire Modal -->
+    <template if:true={showQuestionnaireModal}>
+        <section class="fullscreen-questionnaire">
+            <div class="questionnaire-header">
+                <button class="back-button" onclick={handleCloseQuestionnaire}>
+                    <lightning-icon icon-name="utility:back" size="small"></lightning-icon>
+                    <span>Back to Dashboard</span>
+                </button>
+            </div>
+            <div class="questionnaire-content">
+                <c-parassessmentquestionnaire 
+                    record-id={selectedAssessmentId}>
+                </c-parassessmentquestionnaire>
+            </div>
+        </section>
+    </template>
+
+    <div class="par-dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="main-title">PAR Accreditation Manager</h1>
+                    <p class="subtitle">Police Application Register · Secure by Design · NIST CSF 2.0</p>
+                </div>
+                <lightning-button 
+                    label="Register New Application" 
+                    onclick={handleNewApplication} 
+                    variant="brand"
+                    icon-name="utility:add">
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Total Applications</div>
+                <div class="stat-value">{totalApplications}</div>
+                <div class="stat-footer">Registered in PAR</div>
+            </div>
+
+            <div class="stat-card stat-compliant">
+                <div class="stat-label">Fully Accredited</div>
+                <div class="stat-value">{compliantApplications}</div>
+                <div class="stat-footer">Gold · Silver · Bronze</div>
+            </div>
+
+            <div class="stat-card stat-progress">
+                <div class="stat-label">In Assessment</div>
+                <div class="stat-value">{inProgressApplications}</div>
+                <div class="stat-footer">Active assessments</div>
+            </div>
+
+            <div class="stat-card stat-actions">
+                <div class="stat-label">Outstanding Actions</div>
+                <div class="stat-value">{outstandingActions}</div>
+                <div class="stat-footer">Require attention</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-section">
+            <h2 class="section-title">Applications Portfolio</h2>
+            <div class="filter-tabs">
+                <button class={allTabClass} onclick={showAll}>
+                    All Applications
+                    <span class="tab-count">{totalApplications}</span>
+                </button>
+                <button class={activeTabClass} onclick={showActive}>
+                    Active
+                    <span class="tab-count">{activeCount}</span>
+                </button>
+                <button class={pendingTabClass} onclick={showPending}>
+                    Pending Review
+                    <span class="tab-count">{pendingCount}</span>
+                </button>
+                <button class={criticalTabClass} onclick={showCritical}>
+                    Critical Actions
+                    <span class="tab-count">{criticalCount}</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Applications Grid -->
+        <template if:true={hasApplications}>
+            <div class="applications-grid">
+                <template for:each={filteredApplications} for:item="app">
+                    <article key={app.id} class="app-card">
+                        
+                        <!-- Card Header -->
+                        <div class="card-header">
+                            <div class="app-header-row">
+                                <span class="app-number">{app.appNumber}</span>
+                                <lightning-badge label={app.parStatus}></lightning-badge>
+                            </div>
+                            <h3 class="app-name">{app.name}</h3>
+                            <p class="app-description">{app.description}</p>
+                        </div>
+
+                        <!-- Meta Info -->
+                        <div class="app-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Data Classification</span>
+                                <span class="meta-value">{app.dataClassification}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Accreditation</span>
+                                <span class="meta-value">{app.accreditationLevel}</span>
+                            </div>
+                        </div>
+
+                        <!-- Compliance -->
+                        <div class="compliance-section">
+                            <div class="compliance-header">
+                                <span class="compliance-title">Compliance Status</span>
+                                <span class="compliance-score">{app.compliancePercentage}%</span>
+                            </div>
+                            <lightning-progress-bar 
+                                value={app.compliancePercentage} 
+                                variant={app.progressVariant}>
+                            </lightning-progress-bar>
+                            <div class="compliance-stats">
+                                <span class="stat-item stat-compliant">{app.fullyCompliant} Compliant</span>
+                                <span class="stat-item stat-partial">{app.partiallyCompliant} Partial</span>
+                                <span class="stat-item stat-noncompliant">{app.nonCompliant} Issues</span>
+                            </div>
+                        </div>
+
+                        <!-- Assessment Details -->
+                        <div class="assessment-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Assessment:</span>
+                                <span class="detail-value">{app.assessmentName}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Lead:</span>
+                                <span class="detail-value">{app.leadAssessor}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Target:</span>
+                                <span class="detail-value">{app.targetDate}</span>
+                            </div>
+                        </div>
+
+                        <!-- Actions Alert -->
+                        <template if:true={app.hasActions}>
+                            <div class="actions-alert">
+                                <div class="alert-header">
+                                    <lightning-icon 
+                                        icon-name="utility:warning" 
+                                        size="x-small" 
+                                        variant="warning"
+                                        alternative-text="Warning">
+                                    </lightning-icon>
+                                    <span class="alert-text">{app.outstandingActions} Outstanding Actions</span>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Card Footer -->
+                        <div class="card-footer">
+                            <span class="footer-text">Updated {app.lastUpdated}</span>
+                            <lightning-button 
+                                label="View Details" 
+                                data-id={app.id} 
+                                onclick={handleViewDetails}
+                                icon-name="utility:forward"
+                                icon-position="right">
+                            </lightning-button>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <!-- Empty State -->
+        <template if:false={hasApplications}>
+            <div class="empty-state">
+                <lightning-icon 
+                    icon-name="utility:file" 
+                    size="large"
+                    alternative-text="No applications">
+                </lightning-icon>
+                <h3 class="empty-title">No Applications Found</h3>
+                <p class="empty-text">Register your first application in the Police Application Register</p>
+                <lightning-button 
+                    label="Register New Application" 
+                    onclick={handleNewApplication} 
+                    variant="brand"
+                    icon-name="utility:add">
+                </lightning-button>
+            </div>
+        </template>
+    </div>
+</template>

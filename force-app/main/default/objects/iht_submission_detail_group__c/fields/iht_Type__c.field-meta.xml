@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Houses, land, buildings and interests in land</fullName>
+                <default>false</default>
+                <label>Houses, land, buildings and interests in land</label>
+            </value>
+            <value>
+                <fullName>Household and Personal Goods</fullName>
+                <default>false</default>
+                <label>Household and Personal Goods</label>
+            </value>
+            <value>
+                <fullName>Bank and Building Society Accounts, National Savings and Investments</fullName>
+                <default>false</default>
+                <label>Bank and Building Society Accounts, National Savings and Investments</label>
+            </value>
+            <value>
+                <fullName>Listed Stocks and Shares</fullName>
+                <default>false</default>
+                <label>Listed Stocks and Shares</label>
+            </value>
+            <value>
+                <fullName>Life Assurance and Annuities</fullName>
+                <default>false</default>
+                <label>Life Assurance and Annuities</label>
+            </value>
+            <value>
+                <fullName>Life Assurance Policies - Deceased&apos;s Life</fullName>
+                <default>false</default>
+                <label>Life Assurance Policies - Deceased&apos;s Life</label>
+            </value>
+            <value>
+                <fullName>Life Assurance Policies - Another&apos;s Life</fullName>
+                <default>false</default>
+                <label>Life Assurance Policies - Another&apos;s Life</label>
+            </value>
+            <value>
+                <fullName>Purchased Life Annuities - Lump Sums Payable</fullName>
+                <default>false</default>
+                <label>Purchased Life Annuities - Lump Sums Payable</label>
+            </value>
+            <value>
+                <fullName>Purchased Life Annuities - Continuing Payments</fullName>
+                <default>false</default>
+                <label>Purchased Life Annuities - Continuing Payments</label>
+            </value>
+            <value>
+                <fullName>Pension: continuing payments</fullName>
+                <default>false</default>
+                <label>Pension: continuing payments</label>
+            </value>
+            <value>
+                <fullName>Pension: death benefit</fullName>
+                <default>false</default>
+                <label>Pension: death benefit</label>
+            </value>
+            <value>
+                <fullName>Pension: transfers, disposals or changes in last 2 years of life</fullName>
+                <default>false</default>
+                <label>Pension: transfers, disposals or changes in last 2 years of life</label>
+            </value>
+            <value>
+                <fullName>Pension: contributions in last 2 years</fullName>
+                <default>false</default>
+                <label>Pension: contributions in last 2 years</label>
+            </value>
+            <value>
+                <fullName>Pensions</fullName>
+                <default>false</default>
+                <label>Pensions</label>
+            </value>
+            <value>
+                <fullName>Other UK financial assets</fullName>
+                <default>false</default>
+                <label>Other UK financial assets</label>
+            </value>
+            <value>
+                <fullName>Legacies and Assets</fullName>
+                <default>false</default>
+                <label>Legacies and Assets</label>
+            </value>
+            <value>
+                <fullName>Assets owned jointly only with spouse or civil partner</fullName>
+                <default>false</default>
+                <label>Assets owned jointly only with spouse or civil partner</label>
+            </value>
+            <value>
+                <fullName>Other assets owned jointly</fullName>
+                <default>false</default>
+                <label>Other assets owned jointly</label>
+            </value>
+            <value>
+                <fullName>Jointly owned assets</fullName>
+                <default>false</default>
+                <label>Jointly owned assets</label>
+            </value>
+            <value>
+                <fullName>Gifts and other transfers to individuals, charities or other organisations</fullName>
+                <default>false</default>
+                <label>Gifts and other transfers to individuals, charities or other organisations</label>
+            </value>
+            <value>
+                <fullName>Transfers to trusts or settlements</fullName>
+                <default>false</default>
+                <label>Transfers to trusts or settlements</label>
+            </value>
+            <value>
+                <fullName>Premiums paid on life assurance policies</fullName>
+                <default>false</default>
+                <label>Premiums paid on life assurance policies</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

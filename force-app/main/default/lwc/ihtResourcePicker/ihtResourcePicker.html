@@ -1,0 +1,96 @@
+<template>
+    <div class="govuk-resource-picker">
+
+        <!-- Loading spinner -->
+        <template lwc:if={isLoading}>
+            <div class="govuk-resource-picker__loading" role="status" aria-live="polite">
+                <div class="govuk-resource-picker__spinner" aria-hidden="true"></div>
+                <span class="govuk-body">Loading available advisers&hellip;</span>
+            </div>
+        </template>
+
+        <!-- Error panel -->
+        <template lwc:if={hasError}>
+            <div class="govuk-error-summary" role="alert" aria-labelledby="rp-error-title">
+                <h2 class="govuk-error-summary__title" id="rp-error-title">There is a problem</h2>
+                <div class="govuk-error-summary__body">
+                    <p class="govuk-body">{errorMessage}</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- Resource radio list -->
+        <template lwc:if={hasResources}>
+            <div class="govuk-form-group">
+                <fieldset class="govuk-fieldset" aria-describedby="rp-hint">
+                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+                        <h1 class="govuk-fieldset__heading">Choose an adviser</h1>
+                    </legend>
+                    <div class="govuk-hint" id="rp-hint">
+                        Select the adviser you would like to book an appointment with.
+                    </div>
+                    <div class="govuk-radios govuk-radios--large" data-module="govuk-radios">
+                        <template for:each={candidates} for:item="candidate">
+                            <div key={candidate.resourceId} class="govuk-radios__item govuk-resource-picker__card">
+                                <input
+                                    class="govuk-radios__input"
+                                    id={candidate.inputId}
+                                    name="resource"
+                                    type="radio"
+                                    value={candidate.resourceId}
+                                    checked={candidate.isSelected}
+                                    onchange={handleResourceChange}
+                                />
+                                <label class="govuk-label govuk-radios__label govuk-resource-picker__label" for={candidate.inputId}>
+                                    <span class="govuk-resource-picker__identity">
+                                        <template lwc:if={candidate.photoUrl}>
+                                            <img
+                                                class="govuk-resource-picker__avatar"
+                                                src={candidate.photoUrl}
+                                                alt=""
+                                                aria-hidden="true"
+                                            />
+                                        </template>
+                                        <template lwc:else>
+                                            <span class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials" aria-hidden="true">
+                                                {candidate.initials}
+                                            </span>
+                                        </template>
+                                        <span class="govuk-resource-picker__details">
+                                            <span class="govuk-resource-picker__name">{candidate.name}</span>
+                                            <template lwc:if={candidate.role}>
+                                                <span class="govuk-resource-picker__role">{candidate.role}</span>
+                                            </template>
+                                        </span>
+                                    </span>
+                                    <template lwc:if={candidate.availabilitySummary}>
+                                        <span class="govuk-hint govuk-resource-picker__availability">
+                                            {candidate.availabilitySummary}
+                                        </span>
+                                    </template>
+                                </label>
+                            </div>
+                        </template>
+                    </div>
+                </fieldset>
+            </div>
+
+            <button
+                type="button"
+                class="govuk-button"
+                disabled={isConfirmDisabled}
+                onclick={handleConfirm}
+            >
+                Continue
+            </button>
+        </template>
+
+        <!-- Empty state -->
+        <template lwc:if={isEmpty}>
+            <p class="govuk-body govuk-resource-picker__empty">
+                No advisers are available for the selected period. Please choose different dates.
+            </p>
+        </template>
+
+    </div>
+</template>

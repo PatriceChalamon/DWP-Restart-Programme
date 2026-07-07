@@ -1,0 +1,220 @@
+.tvp-footer {
+    background-color: #003087;
+    color: #ffffff;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* Top Footer Section with Columns */
+.footer-top {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #FFD700;
+    padding-bottom: 10px;
+    display: inline-block;
+    color: #ffffff;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: block;
+}
+
+.footer-column ul li a:hover {
+    color: #FFD700;
+    padding-left: 5px;
+}
+
+/* Contact Information Styling */
+.contact-info {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+}
+
+.contact-info strong {
+    color: #FFD700;
+}
+
+.emergency-number {
+    background-color: #D32F2F;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Social Media Icons */
+.social-media {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #003087;
+    font-size: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.social-icon:hover {
+    background-color: #FFD700;
+    transform: scale(1.1);
+}
+
+/* Middle Footer Section - Partner Logos */
+.footer-middle {
+    background-color: #001F54;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-middle-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.partner-text {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.partner-logos {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.partner-badge {
+    color: white;
+    padding: 10px 15px;
+    border: 1px solid white;
+    font-size: 12px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.partner-badge:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Bottom Footer Section - Copyright & Legal */
+.footer-bottom {
+    background-color: #00153C;
+    padding: 25px 20px;
+}
+
+.footer-bottom-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.copyright {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.legal-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.legal-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.legal-links a:hover {
+    color: #FFD700;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .legal-links {
+        justify-content: center;
+    }
+    
+    .footer-middle-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .partner-logos {
+        justify-content: center;
+    }
+}
+
+/* Accessibility Improvements */
+a:focus {
+    outline: 3px solid #FFD700;
+    outline-offset: 2px;
+}
+
+/* Override Salesforce SLDS styles if needed */
+:host {
+    display: block;
+}

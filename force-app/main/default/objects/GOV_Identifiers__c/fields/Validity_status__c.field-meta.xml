@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validity_status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Validity__c, &quot;Green&quot;), IMAGE(&quot;/resource/GraphicsPackNew/silk/16/accept.png&quot;, &quot;Green&quot;), IF(ISPICKVAL(Validity__c, &quot;Amber&quot;), IMAGE(&quot;/resource/GraphicsPackNew/fatcow/farmfresh/16/error.png&quot;, &quot;Amber&quot;), IMAGE(&quot;/resource/GraphicsPackNew/silk/16/exclamation.png&quot;, &quot;Red&quot;)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Validity status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

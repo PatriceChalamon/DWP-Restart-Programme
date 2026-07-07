@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IHT Timeslot Picker — GOV.UK Calendar Preview</title>
+    <style>
+        :root {
+            --govuk-blue:   #1d70b8;
+            --govuk-black:  #0b0c0c;
+            --govuk-white:  #ffffff;
+            --govuk-grey-1: #b1b4b6;
+            --govuk-grey-2: #f3f2f1;
+            --govuk-yellow: #ffdd00;
+            --govuk-green:  #00703c;
+            --govuk-red:    #d4351c;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "GDS Transport", Arial, sans-serif;
+            font-size: 19px;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--govuk-black);
+            background: var(--govuk-white);
+        }
+
+        .govuk-header {
+            background: var(--govuk-black);
+            padding: 10px 30px;
+        }
+
+        .govuk-header__logotype {
+            color: var(--govuk-white);
+            font-size: 30px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .govuk-header__service-name {
+            display: block;
+            color: var(--govuk-white);
+            font-size: 19px;
+            font-weight: 400;
+            padding: 5px 0 10px;
+        }
+
+        .govuk-width-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .govuk-main-wrapper { padding: 30px 0 50px; }
+
+        /* ── Breadcrumbs ─────────────────────────────── */
+        .govuk-breadcrumbs { margin: 15px 0; font-size: 16px; }
+        .govuk-breadcrumbs__list { list-style: none; display: flex; gap: 10px; }
+        .govuk-breadcrumbs__list-item + .govuk-breadcrumbs__list-item::before {
+            content: "›"; margin-right: 10px; color: var(--govuk-grey-1);
+        }
+        .govuk-breadcrumbs__link { color: var(--govuk-blue); text-decoration: underline; }
+
+        /* ── Step indicator ──────────────────────────── */
+        .govuk-step-indicator {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--govuk-grey-2);
+        }
+
+        .govuk-step-indicator__step {
+            flex: 1;
+            padding: 10px 15px 12px;
+            font-size: 16px;
+            color: #505a5f;
+            border-bottom: 4px solid transparent;
+            margin-bottom: -4px;
+            text-align: center;
+        }
+
+        .govuk-step-indicator__step--complete { color: var(--govuk-green); }
+        .govuk-step-indicator__step--active {
+            font-weight: 700;
+            color: var(--govuk-black);
+            border-bottom-color: var(--govuk-blue);
+        }
+
+        /* ── Preview toolbar ─────────────────────────── */
+        .preview-toolbar {
+            background: #f0f4f8;
+            border-bottom: 1px solid #ccc;
+            padding: 10px 30px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 14px;
+            font-family: monospace;
+        }
+
+        .preview-toolbar label { font-weight: 700; }
+
+        .preview-toolbar button {
+            padding: 5px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            border: 1px solid #888;
+            background: var(--govuk-white);
+            font-family: monospace;
+        }
+
+        .preview-toolbar button.active {
+            background: var(--govuk-blue);
+            color: var(--govuk-white);
+            border-color: var(--govuk-blue);
+        }
+
+        .state-panel { display: none; }
+        .state-panel.active { display: block; }
+
+        /* ── Calendar header ─────────────────────────── */
+        .govuk-timeslot-picker__cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0 15px;
+            border-bottom: 2px solid var(--govuk-black);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .govuk-timeslot-picker__week-range {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--govuk-black);
+        }
+
+        .govuk-timeslot-picker__nav { display: flex; align-items: center; gap: 5px; }
+
+        .govuk-timeslot-picker__nav-btn {
+            font-family: "GDS Transport", Arial, sans-serif;
+            font-size: 19px;
+            padding: 6px 12px;
+            background: var(--govuk-white);
+            color: var(--govuk-blue);
+            border: 2px solid var(--govuk-blue);
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        .govuk-timeslot-picker__nav-btn:hover { background: #e8f4ff; }
+        .govuk-timeslot-picker__nav-btn:active { transform: translateY(2px); }
+
+        .govuk-timeslot-picker__nav-btn:focus {
+            outline: 3px solid var(--govuk-yellow);
+            box-shadow: inset 0 0 0 2px var(--govuk-black);
+        }
+
+        .govuk-timeslot-picker__nav-btn[disabled] {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .govuk-timeslot-picker__nav-btn--today { font-size: 16px; padding: 6px 10px; }
+
+        /* ── Grid ────────────────────────────────────── */
+        .govuk-timeslot-picker__grid {
+            width: 100%;
+            border-left: 2px solid var(--govuk-black);
+            overflow-x: auto;
+        }
+
+        .govuk-timeslot-picker__col-headers {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border-bottom: 2px solid var(--govuk-black);
+        }
+
+        .govuk-timeslot-picker__col-header {
+            padding: 10px 5px 8px;
+            text-align: center;
+            border-right: 1px solid var(--govuk-grey-1);
+            background: var(--govuk-grey-2);
+            min-width: 80px;
+        }
+
+        .govuk-timeslot-picker__col-header--today {
+            background: var(--govuk-blue);
+            color: var(--govuk-white);
+        }
+
+        .govuk-timeslot-picker__day-name {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #505a5f;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .govuk-timeslot-picker__col-header--today .govuk-timeslot-picker__day-name {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .govuk-timeslot-picker__day-number {
+            display: block;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--govuk-black);
+            line-height: 1.1;
+            margin-top: 2px;
+        }
+
+        .govuk-timeslot-picker__col-header--today .govuk-timeslot-picker__day-number {
+            color: var(--govuk-white);
+        }
+
+        /* Rows */
+        .govuk-timeslot-picker__rows { display: flex; flex-direction: column; }
+
+        .govuk-timeslot-picker__row {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border-bottom: 1px solid var(--govuk-grey-1);
+        }
+
+        .govuk-timeslot-picker__row:last-child {
+            border-bottom: 2px solid var(--govuk-black);
+        }
+
+        .govuk-timeslot-picker__cell {
+            padding: 6px 5px;
+            text-align: center;
+            border-right: 1px solid var(--govuk-grey-1);
+            min-width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .govuk-timeslot-picker__cell--empty {
+            color: var(--govuk-grey-1);
+            font-size: 16px;
+        }
+
+        /* Slot button */
+        .govuk-timeslot-picker__slot {
+            display: block;
+            width: 100%;
+            padding: 6px 4px;
+            font-family: "GDS Transport", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            text-align: center;
+            background: #e8f4ff;
+            color: var(--govuk-blue);
+            border: 1px solid var(--govuk-blue);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.1s;
+        }
+
+        .govuk-timeslot-picker__slot:hover { background: #d0e8fa; }
+        .govuk-timeslot-picker__slot:active { transform: translateY(2px); }
+
+        .govuk-timeslot-picker__slot:focus {
+            outline: 3px solid var(--govuk-yellow);
+            box-shadow: inset 0 0 0 2px var(--govuk-black);
+        }
+
+        .govuk-timeslot-picker__slot--selected {
+            background: var(--govuk-blue);
+            color: var(--govuk-white);
+            font-weight: 700;
+        }
+
+        .govuk-timeslot-picker__slot--selected:hover { background: #1558a0; }
+
+        /* Empty states */
+        .govuk-timeslot-picker__week-empty,
+        .govuk-timeslot-picker__empty {
+            font-size: 19px;
+            margin: 15px 0 0;
+            padding: 15px 0;
+            border-top: 1px solid var(--govuk-grey-1);
+        }
+
+        /* ── Loading ─────────────────────────────────── */
+        .govuk-timeslot-picker__loading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+        }
+
+        .govuk-timeslot-picker__spinner {
+            width: 30px;
+            height: 30px;
+            border: 4px solid var(--govuk-grey-1);
+            border-top-color: var(--govuk-blue);
+            border-radius: 50%;
+            animation: govuk-spin 0.8s linear infinite;
+        }
+
+        @keyframes govuk-spin { to { transform: rotate(360deg); } }
+
+        /* ── Error summary ───────────────────────────── */
+        .govuk-error-summary {
+            border: 5px solid var(--govuk-red);
+            padding: 15px 20px;
+            margin-bottom: 30px;
+        }
+
+        .govuk-error-summary__title {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 15px;
+        }
+
+        /* ── Footer ──────────────────────────────────── */
+        .govuk-footer {
+            background: var(--govuk-grey-2);
+            border-top: 1px solid var(--govuk-grey-1);
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 16px;
+            color: #505a5f;
+        }
+    </style>
+</head>
+<body>
+
+<header class="govuk-header" role="banner">
+    <div class="govuk-width-container">
+        <a href="#" class="govuk-header__logotype">GOV.UK</a>
+        <span class="govuk-header__service-name">HMRC — Book an Appointment</span>
+    </div>
+</header>
+
+<div class="preview-toolbar">
+    <label>Preview state:</label>
+    <button class="active" onclick="showState('loaded')">Loaded (with slots)</button>
+    <button onclick="showState('selected')">Slot selected</button>
+    <button onclick="showState('empty-week')">Empty week</button>
+    <button onclick="showState('loading')">Loading</button>
+    <button onclick="showState('error')">Error</button>
+</div>
+
+<div class="govuk-width-container">
+    <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+        <ol class="govuk-breadcrumbs__list">
+            <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="#">Home</a></li>
+            <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="#">Book an appointment</a></li>
+            <li class="govuk-breadcrumbs__list-item" aria-current="page">Choose a time</li>
+        </ol>
+    </nav>
+</div>
+
+<main class="govuk-main-wrapper" id="main-content" role="main">
+<div class="govuk-width-container">
+
+    <nav class="govuk-step-indicator" aria-label="Progress">
+        <div class="govuk-step-indicator__step govuk-step-indicator__step--complete">1. Your details</div>
+        <div class="govuk-step-indicator__step govuk-step-indicator__step--complete">2. Choose adviser</div>
+        <div class="govuk-step-indicator__step govuk-step-indicator__step--active">3. Choose time</div>
+        <div class="govuk-step-indicator__step">4. Confirm</div>
+    </nav>
+
+    <h1 style="font-size:36px;font-weight:700;margin:0 0 5px;">Choose an appointment time</h1>
+    <p class="govuk-hint" style="margin-bottom:20px;">Select a time slot for your appointment with Sarah Evans.</p>
+
+    <!-- ══ STATE: LOADED ══════════════════════════════════════ -->
+    <div id="state-loaded" class="state-panel active">
+        <div class="govuk-timeslot-picker__cal-header">
+            <span class="govuk-timeslot-picker__week-range">April 27 – May 3, 2026</span>
+            <div class="govuk-timeslot-picker__nav">
+                <button class="govuk-timeslot-picker__nav-btn" disabled aria-label="Previous week">&#8249;</button>
+                <button class="govuk-timeslot-picker__nav-btn govuk-timeslot-picker__nav-btn--today" aria-label="Today">Today</button>
+                <button class="govuk-timeslot-picker__nav-btn" aria-label="Next week">&#8250;</button>
+            </div>
+        </div>
+
+        <div class="govuk-timeslot-picker__grid">
+            <div class="govuk-timeslot-picker__col-headers">
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Sun</span><span class="govuk-timeslot-picker__day-number">27</span></div>
+                <div class="govuk-timeslot-picker__col-header govuk-timeslot-picker__col-header--today"><span class="govuk-timeslot-picker__day-name">Mon</span><span class="govuk-timeslot-picker__day-number">28</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Tue</span><span class="govuk-timeslot-picker__day-number">29</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Wed</span><span class="govuk-timeslot-picker__day-number">30</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Thu</span><span class="govuk-timeslot-picker__day-number">1</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Fri</span><span class="govuk-timeslot-picker__day-number">2</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Sat</span><span class="govuk-timeslot-picker__day-number">3</span></div>
+            </div>
+            <div class="govuk-timeslot-picker__rows">
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">11:00–12:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">11:00–12:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">11:00–12:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">15:00–16:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">15:00–16:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">15:00–16:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">15:00–16:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">15:00–16:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ STATE: SELECTED ════════════════════════════════════ -->
+    <div id="state-selected" class="state-panel">
+        <div class="govuk-timeslot-picker__cal-header">
+            <span class="govuk-timeslot-picker__week-range">April 27 – May 3, 2026</span>
+            <div class="govuk-timeslot-picker__nav">
+                <button class="govuk-timeslot-picker__nav-btn" disabled>&#8249;</button>
+                <button class="govuk-timeslot-picker__nav-btn govuk-timeslot-picker__nav-btn--today">Today</button>
+                <button class="govuk-timeslot-picker__nav-btn">&#8250;</button>
+            </div>
+        </div>
+        <div class="govuk-timeslot-picker__grid">
+            <div class="govuk-timeslot-picker__col-headers">
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Sun</span><span class="govuk-timeslot-picker__day-number">27</span></div>
+                <div class="govuk-timeslot-picker__col-header govuk-timeslot-picker__col-header--today"><span class="govuk-timeslot-picker__day-name">Mon</span><span class="govuk-timeslot-picker__day-number">28</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Tue</span><span class="govuk-timeslot-picker__day-number">29</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Wed</span><span class="govuk-timeslot-picker__day-number">30</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Thu</span><span class="govuk-timeslot-picker__day-number">1</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Fri</span><span class="govuk-timeslot-picker__day-number">2</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Sat</span><span class="govuk-timeslot-picker__day-number">3</span></div>
+            </div>
+            <div class="govuk-timeslot-picker__rows">
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot govuk-timeslot-picker__slot--selected" aria-pressed="true">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">09:00–10:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">10:00–11:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+                <div class="govuk-timeslot-picker__row">
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                    <div class="govuk-timeslot-picker__cell"><button class="govuk-timeslot-picker__slot">14:00–15:00</button></div>
+                    <div class="govuk-timeslot-picker__cell"><span class="govuk-timeslot-picker__cell--empty">&mdash;</span></div>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:15px;font-size:16px;color:#505a5f;">
+            &#10003; Selected: <strong>Tuesday 29 April, 09:00–10:00</strong>
+        </p>
+    </div>
+
+    <!-- ══ STATE: EMPTY WEEK ══════════════════════════════════ -->
+    <div id="state-empty-week" class="state-panel">
+        <div class="govuk-timeslot-picker__cal-header">
+            <span class="govuk-timeslot-picker__week-range">May 4 – May 10, 2026</span>
+            <div class="govuk-timeslot-picker__nav">
+                <button class="govuk-timeslot-picker__nav-btn">&#8249;</button>
+                <button class="govuk-timeslot-picker__nav-btn govuk-timeslot-picker__nav-btn--today">Today</button>
+                <button class="govuk-timeslot-picker__nav-btn">&#8250;</button>
+            </div>
+        </div>
+        <div class="govuk-timeslot-picker__grid">
+            <div class="govuk-timeslot-picker__col-headers">
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Sun</span><span class="govuk-timeslot-picker__day-number">4</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Mon</span><span class="govuk-timeslot-picker__day-number">5</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Tue</span><span class="govuk-timeslot-picker__day-number">6</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Wed</span><span class="govuk-timeslot-picker__day-number">7</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Thu</span><span class="govuk-timeslot-picker__day-number">8</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Fri</span><span class="govuk-timeslot-picker__day-number">9</span></div>
+                <div class="govuk-timeslot-picker__col-header"><span class="govuk-timeslot-picker__day-name">Sat</span><span class="govuk-timeslot-picker__day-number">10</span></div>
+            </div>
+        </div>
+        <p class="govuk-timeslot-picker__week-empty">No appointments available this week. Use the arrows to browse other weeks.</p>
+    </div>
+
+    <!-- ══ STATE: LOADING ════════════════════════════════════ -->
+    <div id="state-loading" class="state-panel">
+        <div class="govuk-timeslot-picker__loading" role="status" aria-live="polite">
+            <div class="govuk-timeslot-picker__spinner" aria-hidden="true"></div>
+            <span class="govuk-body">Loading available appointments…</span>
+        </div>
+    </div>
+
+    <!-- ══ STATE: ERROR ══════════════════════════════════════ -->
+    <div id="state-error" class="state-panel">
+        <div class="govuk-error-summary" role="alert">
+            <h2 class="govuk-error-summary__title">There is a problem</h2>
+            <div class="govuk-error-summary__body">
+                <p class="govuk-body">Failed to retrieve appointment slots: FIELD_INTEGRITY_EXCEPTION — Work Type Group not found.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+</main>
+
+<footer class="govuk-footer" role="contentinfo">
+    <div class="govuk-width-container">
+        <p>Built with the <a href="https://design-system.service.gov.uk" style="color:var(--govuk-blue)">GOV.UK Design System</a> · Preview only — not a live service</p>
+    </div>
+</footer>
+
+<script>
+    function showState(name) {
+        document.querySelectorAll('.state-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.preview-toolbar button').forEach(b => b.classList.remove('active'));
+        document.getElementById('state-' + name).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+</body>
+</html>

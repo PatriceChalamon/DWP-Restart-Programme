@@ -1,0 +1,80 @@
+/**
+ * GovTaskListController.cls
+ *
+ * Retrieves Tasks associated with a given PersonAccount (via WhoId or WhatId).
+ * Tasks in Salesforce link to Person records via WhoId (Contact/Lead)
+ * and to business records via WhatId.
+ *
+ * For a PersonAccount the underlying ContactId == AccountId with a slight
+ * variation — we query both WhoId (the person contact) and the AccountId
+ * directly so the demo works out of the box.
+ *
+ * Adjust the WHERE clause to match your org's data model as needed.
+ */
+public with sharing class GovTaskListController {
+
+    @AuraEnabled(cacheable=true)
+    public static List<Task> getTasks(String accountId) {
+
+        if (String.isBlank(accountId)) {
+            throw new AuraHandledException('Account Id is required.');
+        }
+
+        // Sanitise and pad the Id if a 15-char Id was supplied
+        Id safeAccountId;
+        try {
+            safeAccountId = (Id) accountId;
+        } catch (Exception e) {
+            throw new AuraHandledException('Invalid Account Id: ' + accountId);
+        }
+
+        // For PersonAccounts the PersonContactId == the WhoId on Tasks
+        // We also check WhatId in case Tasks are related to the Account object
+        List<Account> accounts = [
+            SELECT Id, PersonContactId
+            FROM Account
+            WHERE Id = :safeAccountId
+            LIMIT 1
+        ];
+
+        if (accounts.isEmpty()) {
+            throw new AuraHandledException('Account not found for Id: ' + accountId);
+        }
+
+        Account acc = accounts[0];
+
+        // Build the query — include both the PersonContactId (WhoId) and
+        // the AccountId (WhatId) to cover all common data setups
+        Set<Id> relatedIds = new Set<Id>{ safeAccountId };
+        if (acc.PersonContactId != null) {
+            relatedIds.add(acc.PersonContactId);
+        }
+
+        List<Task> tasks = [
+            SELECT
+                Id,
+                Subject,
+                Description,
+                Status,
+                Priority,
+                ActivityDate,
+                OwnerId,
+                Owner.Name
+            FROM Task
+            WHERE WhoId IN :relatedIds
+               OR WhatId IN :relatedIds
+            ORDER BY
+                CASE
+                    WHEN Status = 'In Progress'             THEN 1
+                    WHEN Status = 'Not Started'             THEN 2
+                    WHEN Status = 'Waiting on someone else' THEN 3
+                    WHEN Status = 'Deferred'               THEN 4
+                    ELSE 5
+                END ASC,
+                Subject ASC
+            LIMIT 200
+        ];
+
+        return tasks;
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Date_Time_Declaration_Requested__c</fullName>
+    <description>The Date/Time the most recent Declaration was entered in to. Automatically calculated based on Declaration submission flow</description>
+    <inlineHelpText>When the current Declaration was requested for this Contact. If blank, not in a Declaration process.</inlineHelpText>
+    <label>Date/Time Declaration Requested</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

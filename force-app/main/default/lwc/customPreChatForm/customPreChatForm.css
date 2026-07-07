@@ -1,0 +1,195 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    overflow: hidden;
+    background: #FFFFFF;
+    padding: 2em;
+}
+
+@media only screen and (max-width:389px) and (max-height: 700px) {
+    :host  {
+        max-height: calc(77%); 
+        overflow-y: auto;
+    }
+}
+
+@media only screen and (max-height: 520px) {
+    :host  {
+        max-height: calc(77%); 
+        overflow-y: auto;
+    }
+}
+
+@media only screen and (max-height: 480px) {
+    :host  {
+        max-height: calc(75%); 
+        overflow-y: auto;
+    }
+}
+
+@media only screen and (max-height: 440px) {
+    :host  {
+        max-height: calc(72%); 
+        overflow-y: auto;
+    }
+}
+
+@media only screen and (max-height: 400px) {
+    :host  {
+        max-height: calc(69%); 
+        overflow-y: auto;
+    }
+}
+
+@media only screen and (max-height: 360px) {
+    :host  {
+        max-height: calc(67%); 
+        overflow-y: auto;
+    }
+}
+
+@media only screen and (max-height: 320px) {
+    :host  {
+        max-height: calc(62%); 
+        overflow-y: auto;
+    }
+}
+
+@media only screen and (max-height: 280px) {
+    :host  {
+        max-height: calc(57%); 
+        overflow-y: auto;
+    }
+    .custom-button-info {
+        display: none;
+    }
+}
+
+lightning-button {
+    padding-top: 1em;
+    text-align: center;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* gap: 0.5rem; */
+}
+
+h1 {
+    font-weight: 600;
+    font-size: larger;
+    padding-bottom: 15px;
+    text-align: left;
+}
+
+h1.centred {
+    text-align: center;
+}
+
+h2 {
+    font-weight: 600;
+    padding-top: 2em;
+    text-align: left;
+}
+
+p {
+    padding-bottom: 10px;
+}
+
+a {
+    color: #15508b;
+}
+
+ul.bullets {
+    list-style-type: disc;
+    margin-left: 10%;
+}
+
+.footerchat {
+    background-color: #292929; 
+    color: white; 
+    padding: 10px; 
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    font-size: 12px;
+}
+
+.footerchat ul.footerlinks {
+    list-style-type: disc;
+    padding-inline-start: 28px;
+}
+
+ul.footerlinks li a{
+    color: #d5d5d5;
+    text-decoration: underline;
+}
+
+ul.footerlinks li a:hover {
+    color: white;
+}
+
+.title-image {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    height: 32px;
+}
+
+.title-image-bobbi {
+    height: 52px;
+}
+
+.title-container,
+.title-container-singleline {
+    display: flex;
+}
+
+.title-container > div:first-child {
+    width: 15%;
+    text-align: center;
+}
+
+.title-container > div:last-child {
+    width: 80%;
+    line-height: 1.5em;
+}
+
+.title-container-singleline > div:first-child {
+    width: 15%;
+    text-align: center;
+}
+.title-container-singleline > div:last-child {
+    width: 80%;
+    line-height: 2.5em;
+}
+
+.link-custom {
+    text-decoration: underline;
+}
+
+.custom-header {
+    /* position: relative; */
+    height: 24px;
+}
+
+.custom-button-info {
+    position: absolute;
+    top: 64px; /* Adjust as needed */
+    right: 10px; /* Adjust as needed */
+    padding: 5px; /* Optional: Adjust padding for better appearance */
+}
+
+.custom-button-about {
+    padding-top: 1em;
+}
+
+.about-container {
+    font-size: 14px;
+    overflow-y: auto;
+    max-height: 320px;
+}

@@ -1,0 +1,18 @@
+<template>
+    <div class="govuk-width-container">
+        <nav class="hmrc-language-select" aria-label="Language switcher">
+            <ul class="hmrc-language-select__list">
+            <li class="hmrc-language-select__list-item">
+                <a class="govuk-link" data-journey-click="link - click:lang-select:English">
+                <span class="sf-langiage-toggle-text" onclick={handleEnglish} aria-current="true">English</span>
+                </a>
+            </li>
+            <li class="hmrc-language-select__list-item">
+                <a class="govuk-link" data-journey-click="link - click:lang-select:Cymraeg">
+                <span class="sf-langiage-toggle-text" onclick={handleWelsh} aria-hidden="true">Cymraeg</span>
+                </a>
+            </li>
+            </ul>
+        </nav>
+    </div>
+</template>

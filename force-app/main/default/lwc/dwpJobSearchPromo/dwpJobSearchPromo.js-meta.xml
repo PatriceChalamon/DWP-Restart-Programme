@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <supportedFormFactors>
+                <supportedFormFactor type="Large" />
+                <supportedFormFactor type="Small" />
+            </supportedFormFactors>
+            
+            <property name="heading"     type="String"  label="Heading"        default="Boost your job search" />
+            <property name="bodyText"    type="String"  label="Body text"      default="Get tailored support, advice and resources to help you find the right role and stand out to employers." />
+            <property name="linkLabel"   type="String"  label="Link label"     default="Explore job help" />
+            <property name="pageApiName" type="String"  label="Target page API name" default="job_help" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

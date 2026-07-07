@@ -1,0 +1,484 @@
+<template>
+    <div class="messenger-chat-container" data-state={componentState}>
+        <div if:true={showChatBubble} class="chat-bubble" style={chatBubbleStyle} onclick={handleChatBubbleClick}>
+            <div class="bubble-icon">
+                <lightning-icon icon-name="utility:agent_astro" alternative-text="Agentforce" size="small" title="Agentforce"></lightning-icon>
+            </div>
+        </div>
+        
+        <template if:true={isSearchBarMode}>
+            <div class="search-card">
+                <div class="search-header-row">
+                    <div class="header-text-group">
+                        <h1 class="govuk-heading-l">Find what you need</h1>
+                        <p class="govuk-body-s">Search our services and information</p>
+                    </div>
+                </div>
+
+                <div class="search-component-wrapper fade-in">
+                    <div class="segmented-control">
+                        <button class={standardSearchButtonClass} onclick={handleStandardSearchClick}>
+                            Search site content
+                        </button>
+                        <button class={agentforceButtonClass} onclick={handleAgentforceClick}>
+                            Ask Hope
+                        </button>
+                    </div>
+
+                    <template if:true={showStandardSearch}>
+                        <div class="search-bar-wrapper">
+                            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                                <circle cx="9" cy="9" r="6" stroke="#505a5f" stroke-width="2" fill="none"></circle>
+                                <path d="M13.5 13.5L17 17" stroke="#505a5f" stroke-width="2" stroke-linecap="round"></path>
+                            </svg>
+                            <input 
+                                type="text" 
+                                class="search-bar-input" 
+                                placeholder="Search site content"
+                                onkeydown={handleStandardSearchKeyPress}
+                            />
+                            <button class="standard-search-btn">Search</button>
+                        </div>
+                    </template>
+
+                    <template if:true={showAgentforceSearch}>
+                        <div class="search-bar-wrapper">
+                            <button class="search-bar-attach-button" onclick={handleAttachFile} title="Attach file" disabled={isInputDisabled}>
+                                <lightning-icon icon-name="utility:add" size="x-small"></lightning-icon>
+                            </button>
+                            <input 
+                                type="text" 
+                                class="search-bar-input" 
+                                placeholder={searchInputPlaceholder}
+                                onkeydown={handleKeyPress}
+                                oninput={handleMessageChange}
+                                disabled={isInputDisabled}
+                            />
+                            <input type="file" class="file-input-hidden" onchange={handleFileSelect} accept="image/*,.pdf,.doc,.docx,.txt" />
+                        </div>
+                        
+                        <template if:true={attachedFile}>
+                            <div class="search-bar-file-preview">
+                                <div class="file-preview-content">
+                                    <template if:true={attachedFile.isImage}>
+                                        <img src={attachedFile.dataUrl} alt="Attached image" class="attached-image-preview" />
+                                    </template>
+                                    <template if:false={attachedFile.isImage}>
+                                        <div class="file-icon-preview">
+                                            <lightning-icon icon-name="utility:file" size="medium"></lightning-icon>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="file-info">
+                                    <span class="file-name">{attachedFile.name}</span>
+                                    <span class="file-size">{attachedFile.sizeFormatted}</span>
+                                </div>
+                                <button class="remove-file-button" onclick={handleRemoveFile} title="Remove file">
+                                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+
+                <div class="popular-section">
+                    <p class="popular-label govuk-body-s">Popular:</p>
+                    <div class="popular-tags">
+                        <button class="tag-button govuk-tag govuk-tag--grey" onclick={handleTagClick} data-tag="Find a job">
+                            Find a job
+                        </button>
+                        <button class="tag-button govuk-tag govuk-tag--grey" onclick={handleTagClick} data-tag="Work benefits">
+                            Work benefits
+                        </button>
+                        <button class="tag-button govuk-tag govuk-tag--grey" onclick={handleTagClick} data-tag="Access trainings">
+                            Access trainings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <template if:true={showModalOverlay}>
+            <div class="modal-overlay" onclick={handleOverlayClick}>
+                <div class="modal-chat-window" onclick={handleModalContentClick}>
+                    <div class="chat-header" style={headerStyle}>
+                        <div class="chat-title">
+                            <img src="https://res.cloudinary.com/dqevjbera/image/upload/v1770981533/hmrc_htgpdr.jpg" alt="HMRC" class="chat-header-logo" />
+                            <div class="header-text-container">
+                                <div class="header-title">{agentName}</div>
+                                <div class="header-subtitle" style="font-size: 0.75rem; font-weight: normal; opacity: 0.9; line-height: 1.2;">
+                                    Department of Work and Pensions guidance and service support
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="action-button options-toggle" onclick={toggleOptionsMenu}>
+                                <lightning-icon icon-name="utility:threedots" size="x-small" alternative-text="Options" variant="inverse"></lightning-icon>
+                            </button>
+                            <button class="action-button" onclick={closeModal}>
+                                <lightning-icon icon-name="utility:close" size="x-small" alternative-text="Close" variant="inverse"></lightning-icon>
+                            </button>
+                            <template if:true={showOptionsMenu}>
+                                <div class="options-menu">
+                                    <ul>
+                                        <li if:true={showVoiceModeOption} onclick={handleToggleVoiceMode}>
+                                            <lightning-icon icon-name={voiceIcon} size="x-small"></lightning-icon>
+                                            <span>{voiceMenuText}</span>
+                                        </li>
+                                        <li onclick={handleToggleTheme}>
+                                            <lightning-icon icon-name={themeIcon} size="x-small"></lightning-icon>
+                                            <span>{themeMenuText}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <div if:true={showEmergencyTriage} class="emergency-triage-overlay">
+                        <div class="emergency-content">
+                            <h2 class="emergency-title">Using AI for the Department of Work and Pensions</h2>
+                            <p class="emergency-intro">Before you continue, please be aware:</p>
+                            <ul class="emergency-list">
+                                <li>Hope is ready to assist you securely using your verified account details</li>
+                                <li>Need to make a change? Tell Hope to update your current applications and consider it done</li>
+                                <li>Get immediate answers about where your request sits in the queue and what steps are next</li>
+                                <li>Struggling to find a job? Let Hope walk you through some questions and support you side-by-side</li>
+                            </ul>
+                            <div class="emergency-actions">
+                                <button class="emergency-button no-button full-width-button" onclick={handleEmergencyNo}>Continue</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages">
+                        <template for:each={formattedMessages} for:item="message">
+                            <div key={message.id} class={message.cssClass} data-id={message.id}>
+                                <template if:true={message.isAgentMessage}>
+                                    <div class="bot-message-container">
+                                        <div class="bot-icon-container">
+                                            <lightning-icon icon-name="utility:agent_astro" alternative-text="agent_astro" size="small" title="agent_astro"></lightning-icon>
+                                        </div>
+                                        <div class="message-content">
+                                            <template if:true={message.isTypingMessage}>
+                                                <p data-text={message.text}>{message.text}</p>
+                                            </template>
+                                            <template if:false={message.isTypingMessage}>
+                                                <template if:true={message.rawHtml}>
+                                                    <div lwc:dom="manual" data-id={message.id} class="lwc-manual-render"></div>
+                                                </template>
+                                                <template if:false={message.rawHtml}>
+                                                    <p>{message.text}</p>
+                                                </template>
+                                            </template>
+                                            <template if:true={message.hasThinkingProcess}>
+                                                <div class="thinking-process-container">
+                                                    <div class="thinking-process-toggle" onclick={toggleThinkingProcess} data-id={message.id}>
+                                                        <lightning-icon icon-name="utility:chevronright" size="xx-small" class="thinking-toggle-icon"></lightning-icon>
+                                                        <span>My thought process...</span>
+                                                    </div>
+                                                    <div class="thinking-process-content" data-id={message.id}>
+                                                        <p>{message.thinkingProcess}</p>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:false={message.isAgentMessage}>
+                                    <div class="message-container user-message">
+                                        <div class="message-content" style={userMessageStyle}>
+                                            <template if:true={message.attachedFile}>
+                                                <div class="message-file-attachment">
+                                                    <template if:true={message.attachedFile.isImage}>
+                                                        <img src={message.attachedFile.dataUrl} alt="Attached image" class="message-attached-image" />
+                                                    </template>
+                                                    <template if:false={message.attachedFile.isImage}>
+                                                        <div class="message-file-info">
+                                                            <lightning-icon icon-name="utility:file" size="small"></lightning-icon>
+                                                            <span class="file-name">{message.attachedFile.name}</span>
+                                                            <span class="file-size">({message.attachedFile.sizeFormatted})</span>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                            <template if:true={message.text}>
+                                                <p>{message.text}</p>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <span class="timestamp">{message.timestamp}</span>
+                            </div>
+                        </template>            
+                    </div>
+                    
+                    <div if:true={isVoiceMode} class={voiceModeOverlayClass}>
+                        <button onclick={toggleVoiceInput} class="voice-exit-button-topright">
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        
+                        <div class="modern-voice-container">
+                            <div class={voiceStatusClass} data-text={voiceStatusText}>{voiceStatusText}</div>
+                            
+                            <div class="voice-pulse-container">
+                                <div class={voicePulseCircleClass}>
+                                    <div class="voice-inner-circle">
+                                        <lightning-icon icon-name="utility:agent_astro" size="large" class="voice-agent-icon"></lightning-icon>
+                                    </div>
+                                </div>
+                                <div class="pulse-ring pulse-ring-1"></div>
+                                <div class="pulse-ring pulse-ring-2"></div>
+                                <div class="pulse-ring pulse-ring-3"></div>
+                            </div>
+                            
+                            <div class="voice-action-buttons">
+                                <button if:true={isSpeaking} onclick={handleContinueSpeaking} class="voice-action-button voice-continue-button">
+                                    <lightning-icon icon-name="utility:unmuted" size="small"></lightning-icon>
+                                    <span>Continue Speaking</span>
+                                </button>
+                                
+                                <button if:true={showMuteButton} onclick={handleToggleMicrophone} class="voice-action-button voice-mute-button" title={muteButtonText}>
+                                    <lightning-icon icon-name={muteIcon} size="small"></lightning-icon>
+                                    <span>{muteButtonText}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <template if:true={attachedFile}>
+                            <div class="attached-file-preview">
+                                <div class="file-preview-content">
+                                    <template if:true={attachedFile.isImage}>
+                                        <img src={attachedFile.dataUrl} alt="Attached image" class="attached-image-preview" />
+                                    </template>
+                                    <template if:false={attachedFile.isImage}>
+                                        <div class="file-icon-preview">
+                                            <lightning-icon icon-name="utility:file" size="medium"></lightning-icon>
+                                        </div>
+                                    </template>
+                                </div>
+                                <button class="remove-file-button" onclick={handleRemoveFile} title="Remove file">
+                                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                        
+                        <div class="input-container">
+                            <input type="file" class="file-input-hidden" onchange={handleFileSelect} accept="image/*,.pdf,.doc,.docx,.txt" />
+                            
+                            <div class="textarea-wrapper">
+                                <button class="attach-file-button-inside" onclick={handleAttachFile} title="Attach file" disabled={isInputDisabled}>
+                                    <lightning-icon icon-name="utility:add" size="x-small"></lightning-icon>
+                                </button>
+                                
+                                <textarea placeholder={searchInputPlaceholder} onkeydown={handleKeyPress} onkeyup={handleMessageChange} disabled={isInputDisabled} class="message-textarea"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <div if:true={showChatWindow} class={chatWindowClasses} style={chatWindowStyle}>
+            <div class="chat-header" style={headerStyle} onmousedown={handleHeaderMouseDown} ontouchstart={handleHeaderMouseDown}>
+                <div class="chat-title">
+                    <img src="https://res.cloudinary.com/dqevjbera/image/upload/v1770981533/hmrc_htgpdr.jpg" alt="HMRC" class="chat-header-logo" />
+                    <div class="header-text-container">
+                        <div class="header-title">{agentName}</div>
+                        <div class="header-subtitle" style="font-size: 0.75rem; font-weight: normal; opacity: 0.9; line-height: 1.2;">
+                            Central government guidance and service support
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="action-button options-toggle" onclick={toggleOptionsMenu}>
+                        <lightning-icon icon-name="utility:threedots" size="x-small" alternative-text="Options" variant="inverse"></lightning-icon>
+                    </button>
+                    <button class="action-button" onclick={showEndChatConfirmation}>
+                        <lightning-icon icon-name="utility:close" size="x-small" alternative-text="End chat" variant="inverse"></lightning-icon>
+                    </button>
+                    <template if:true={showOptionsMenu}>
+                        <div class="options-menu">
+                            <ul>
+                                <li if:true={showVoiceModeOption} onclick={handleToggleVoiceMode}>
+                                    <lightning-icon icon-name={voiceIcon} size="x-small"></lightning-icon>
+                                    <span>{voiceMenuText}</span>
+                                </li>
+                                <li onclick={handleToggleTheme}>
+                                    <lightning-icon icon-name={themeIcon} size="x-small"></lightning-icon>
+                                    <span>{themeMenuText}</span>
+                                </li>
+                                <li if:true={showExpandOption} onclick={handleToggleExpand}>
+                                    <lightning-icon icon-name={expandIcon} size="x-small"></lightning-icon>
+                                    <span>{expandMenuText}</span>
+                                </li>
+                                <li if:true={showMinimizeOption} onclick={handleMinimizeToBubble}>
+                                    <lightning-icon icon-name="utility:minimize_window" size="x-small"></lightning-icon>
+                                    <span>{minimizeMenuText}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div if:true={showEmergencyTriage} class="emergency-triage-overlay">
+                <div class="emergency-content">
+                    <h2 class="emergency-title">Using AI for Central Government Queries</h2>
+                    <p class="emergency-intro">Before you continue, please be aware:</p>
+                    <ul class="emergency-list">
+                        <li>This AI assistant provides general guidance only</li>
+                        <li>Responses may not be 100% accurate for complex tax matters</li>
+                        <li>For official advice, always consult an advisor directly</li>
+                        <li>If you don't feel confrtable speaking with an AI, just ask to talk to someone</li>
+                    </ul>
+                    <div class="emergency-actions">
+                        <button class="emergency-button no-button full-width-button" onclick={handleEmergencyNo}>Continue</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-messages">
+                <template for:each={formattedMessages} for:item="message">
+                    <div key={message.id} class={message.cssClass} data-id={message.id}>
+                        <template if:true={message.isAgentMessage}>
+                            <div class="bot-message-container">
+                                <div class="bot-icon-container">
+                                    <lightning-icon icon-name="utility:agent_astro" alternative-text="agent_astro" size="small" title="agent_astro"></lightning-icon>
+                                </div>
+                                <div class="message-content">
+                                    <template if:true={message.isTypingMessage}>
+                                        <p data-text={message.text}>{message.text}</p>
+                                    </template>
+                                    <template if:false={message.isTypingMessage}>
+                                        <template if:true={message.rawHtml}>
+                                            <div lwc:dom="manual" data-id={message.id} class="lwc-manual-render"></div>
+                                        </template>
+                                        <template if:false={message.rawHtml}>
+                                            <p>{message.text}</p>
+                                        </template>
+                                    </template>
+                                    <template if:true={message.hasThinkingProcess}>
+                                        <div class="thinking-process-container">
+                                            <div class="thinking-process-toggle" onclick={toggleThinkingProcess} data-id={message.id}>
+                                                <lightning-icon icon-name="utility:chevronright" size="xx-small" class="thinking-toggle-icon"></lightning-icon>
+                                                <span>My thought process...</span>
+                                            </div>
+                                            <div class="thinking-process-content" data-id={message.id}>
+                                                <p>{message.thinkingProcess}</p>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:false={message.isAgentMessage}>
+                            <div class="message-container user-message">
+                                <div class="message-content" style={userMessageStyle}>
+                                    <template if:true={message.attachedFile}>
+                                        <div class="message-file-attachment">
+                                            <template if:true={message.attachedFile.isImage}>
+                                                <img src={message.attachedFile.dataUrl} alt="Attached image" class="message-attached-image" />
+                                            </template>
+                                            <template if:false={message.attachedFile.isImage}>
+                                                <div class="message-file-info">
+                                                    <lightning-icon icon-name="utility:file" size="small"></lightning-icon>
+                                                    <span class="file-name">{message.attachedFile.name}</span>
+                                                    <span class="file-size">({message.attachedFile.sizeFormatted})</span>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template if:true={message.text}>
+                                        <p>{message.text}</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        <span class="timestamp">{message.timestamp}</span>
+                    </div>
+                </template>            
+            </div>
+            
+            <div if:true={isVoiceMode} class={voiceModeOverlayClass}>
+                <button onclick={toggleVoiceInput} class="voice-exit-button-topright">
+                    <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                </button>
+                
+                <div class="modern-voice-container">
+                    <div class={voiceStatusClass} data-text={voiceStatusText}>{voiceStatusText}</div>
+                    
+                    <div class="voice-pulse-container">
+                        <div class={voicePulseCircleClass}>
+                            <div class="voice-inner-circle">
+                                <lightning-icon icon-name="utility:agent_astro" size="large" class="voice-agent-icon"></lightning-icon>
+                            </div>
+                        </div>
+                        <div class="pulse-ring pulse-ring-1"></div>
+                        <div class="pulse-ring pulse-ring-2"></div>
+                        <div class="pulse-ring pulse-ring-3"></div>
+                    </div>
+                    
+                    <div class="voice-action-buttons">
+                        <button if:true={isSpeaking} onclick={handleContinueSpeaking} class="voice-action-button voice-continue-button">
+                            <lightning-icon icon-name="utility:unmuted" size="small"></lightning-icon>
+                            <span>Continue Speaking</span>
+                        </button>
+                        
+                        <button if:true={showMuteButton} onclick={handleToggleMicrophone} class="voice-action-button voice-mute-button" title={muteButtonText}>
+                            <lightning-icon icon-name={muteIcon} size="small"></lightning-icon>
+                            <span>{muteButtonText}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <template if:true={attachedFile}>
+                    <div class="attached-file-preview">
+                        <div class="file-preview-content">
+                            <template if:true={attachedFile.isImage}>
+                                <img src={attachedFile.dataUrl} alt="Attached image" class="attached-image-preview" />
+                            </template>
+                            <template if:false={attachedFile.isImage}>
+                                <div class="file-icon-preview">
+                                    <lightning-icon icon-name="utility:file" size="medium"></lightning-icon>
+                                </div>
+                            </template>
+                        </div>
+                        <button class="remove-file-button" onclick={handleRemoveFile} title="Remove file">
+                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                        </button>
+                    </div>
+                </template>
+                
+                <div class="input-container">
+                    <input type="file" class="file-input-hidden" onchange={handleFileSelect} accept="image/*,.pdf,.doc,.docx,.txt" />
+                    
+                    <div class="textarea-wrapper">
+                        <button class="attach-file-button-inside" onclick={handleAttachFile} title="Attach file" disabled={isInputDisabled}>
+                            <lightning-icon icon-name="utility:add" size="x-small"></lightning-icon>
+                        </button>
+                        
+                        <textarea placeholder={searchInputPlaceholder} onkeydown={handleKeyPress} onkeyup={handleMessageChange} disabled={isInputDisabled} class="message-textarea"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <template if:true={showEndChatModal}>
+            <div class="modal-backdrop">
+                <div class="modal-content">
+                    <div class="modal-title">End Chat</div>
+                    <p>Are you sure you want to end this chat session?</p>
+                    <div class="modal-actions">
+                        <button class="modal-button cancel-button" onclick={cancelEndChat}>Cancel</button>
+                        <button class="modal-button confirm-button" onclick={endChat}>End Chat</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

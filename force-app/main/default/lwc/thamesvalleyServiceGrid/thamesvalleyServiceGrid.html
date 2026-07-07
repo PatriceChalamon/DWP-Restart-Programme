@@ -1,0 +1,39 @@
+<template>
+    <div class="services-container">
+        <!-- Header Section -->
+        <div class="services-header">
+            <h2 if:true={hasHeading} class="services-heading">{heading}</h2>
+            <p if:true={hasSubheading} class="services-subheading">{subheading}</p>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div if:true={isLoading} class="loading-container">
+            <lightning-spinner alternative-text="Loading services..." size="medium"></lightning-spinner>
+        </div>
+        
+        <!-- Error Message -->
+        <div if:true={error} class="error-container">
+            <p class="error-message">Unable to load services. Please try again later.</p>
+        </div>
+        
+        <!-- Services Grid -->
+        <div if:true={hasServices} class={gridClass}>
+            <template for:each={services} for:item="service">
+                <div key={service.id} class="grid-item">
+                    <c-thamesvalley-service-cards
+                        title={service.title}
+                        description={service.description}
+                        image-url={service.imageUrl}
+                        cta-label={service.ctaLabel}
+                        cta-url={service.ctaUrl}
+                        badge-text={service.badgeText}
+                        badge-variant={service.badgeVariant}
+                        category={service.category}
+                        variant={service.variant}
+                        icon-name={service.iconName}>
+                    </c-thamesvalley-service-cards>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

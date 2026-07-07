@@ -1,0 +1,37 @@
+<template>
+    <div class="dwp-results-banner">
+        <div class="dwp-results-banner__inner">
+
+            <div class="dwp-results-banner__field-group">
+                <label class="dwp-results-banner__label" for="roleInput">What job are you looking for?</label>
+                <input
+                    id="roleInput"
+                    class="dwp-results-banner__input"
+                    type="text"
+                    value={role}
+                    onchange={handleRoleChange}
+                    onkeydown={handleKeyDown}
+                    autocomplete="off"
+                />
+            </div>
+
+            <div class="dwp-results-banner__field-group">
+                <label class="dwp-results-banner__label" for="locationInput">City or postcode</label>
+                <input
+                    id="locationInput"
+                    class="dwp-results-banner__input"
+                    type="text"
+                    value={location}
+                    onchange={handleLocationChange}
+                    onkeydown={handleKeyDown}
+                    autocomplete="off"
+                />
+            </div>
+
+            <div class="dwp-results-banner__btn-wrapper">
+                <button class="dwp-results-banner__btn" onclick={handleSearch}>Search</button>
+            </div>
+
+        </div>
+    </div>
+</template>

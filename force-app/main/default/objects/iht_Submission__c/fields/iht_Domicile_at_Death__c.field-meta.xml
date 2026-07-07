@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Domicile_at_Death__c</fullName>
+    <description>The Country where the deceased was domiciled at time of death.</description>
+    <inlineHelpText>Please select where the deceased was domiciled at time of death.</inlineHelpText>
+    <label>Domicile at Death</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>England and Wales</fullName>
+                <default>false</default>
+                <label>England and Wales</label>
+            </value>
+            <value>
+                <fullName>Scotland</fullName>
+                <default>false</default>
+                <label>Scotland</label>
+            </value>
+            <value>
+                <fullName>Northern Ireland</fullName>
+                <default>false</default>
+                <label>Northern Ireland</label>
+            </value>
+            <value>
+                <fullName>other country</fullName>
+                <default>false</default>
+                <label>other country</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,55 @@
+<template>
+  <section class="container" aria-labelledby="page-title">
+    
+    <template if:true={isLoading}>
+      <p class="govuk-body">Loading message...</p>
+    </template>
+
+    <template if:true={error}>
+      <div class="govuk-error-summary" role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <p class="govuk-body">{error}</p>
+        </div>
+      </div>
+      <p>
+        <a href="javascript:void(0)" onclick={handleBackToInbox} class="govuk-link">
+          ← Back to inbox
+        </a>
+      </p>
+    </template>
+
+    <template if:true={messageDetail}>
+      <p class="govuk-body">
+        <a href="javascript:void(0)" onclick={handleBackToInbox} class="govuk-link">
+          ← Back to inbox
+        </a>
+      </p>
+
+      <h1 id="page-title" class="govuk-heading-l">{messageDetail.subject}</h1>
+
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">From</dt>
+          <dd class="govuk-summary-list__value">{messageDetail.sender}</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">To</dt>
+          <dd class="govuk-summary-list__value">{messageDetail.toAddress}</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Date</dt>
+          <dd class="govuk-summary-list__value">{formattedDate}</dd>
+        </div>
+      </dl>
+
+      <h2 class="govuk-heading-m">Message</h2>
+      
+      <div class="message-body govuk-body">
+        <lightning-formatted-text value={messageDetail.messageBody}></lightning-formatted-text>
+      </div>
+
+    </template>
+    
+  </section>
+</template>

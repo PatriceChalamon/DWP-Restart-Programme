@@ -1,0 +1,263 @@
+<template>
+
+    <template if:true={bShowAboutButton}>
+        <div class="custom-header">
+            <lightning-button label="About"
+                title="About"
+                onclick={onShowAboutClick}
+                class="slds-m-left_x-small custom-button-info"
+                icon-name="utility:agent_astro" 
+                variant="neutral">
+            </lightning-button>
+        </div>
+    </template>
+
+    <template lwc:if={bShowAbout}>
+
+        <div class="title-container">
+            <div>
+                <h1>About...</h1>
+            </div>   
+        </div> 
+        <div class="about-container">
+            <p>Bobbi is an AI Virtual Assistant that has been created to answer frequently asked, non-emergency questions that come in to the police.
+            Whilst Bobbi may interact with you like a human, it is entirely automated.</p>
+            <p>This is an additional service, alongside our online forms and telephone lines, for those who prefer to use a virtual assistant to ask questions and seek help or advice.</p>
+            <p>Bobbi uses closed-source information to provide advice or point you in the right direction for a variety of police-related topics. Closed-source means that all the information Bobbi uses has been provided by Humberside Police. Any data you share during your chat will remain confidential and will not be used outside of Humberside Police.</p>
+            <p>If Bobbi is unable to answer your question or if you specify that you want to speak to a person, your chat will be directed to one of our Digital Desk operators - who are all real people.</p>
+            <p>The AI Virtual Assistant is not designed to replace the human element of our service. Instead, it offers a quick and easy option for those seeking help with non-emergency enquiries.</p>
+        </div>
+        <lightning-button label="Go back"
+                        title="Go back"
+                        onclick={onCancelAboutClick}
+                        class="slds-m-left_x-small custom-button-about"
+                        variant="neutral">
+        </lightning-button>
+
+        <!--
+        <div class="footerchat">
+            <ul class="footerlinks">
+                                <li><a href="https://www.humberside.police.uk/hyg/terms-conditions" target="_blank">Terms and conditions</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/fpnhumberside/privacy-notice" target="_blank">Privacy policy</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/c/cookies" target="_blank">Cookies</a> </li>
+            </ul>
+        </div>
+        -->
+
+    </template>
+    <template lwc:else>
+        
+        <template lwc:if={bShowEmergencyCheck}>
+            <div class="title-container-singleline">
+                <div>
+                    <span class="slds-text-color_default">
+                        <lightning-icon 
+                            icon-name="utility:warning"
+                            alternative-text="Warning"
+                            title="Warning"
+                            size="large">
+                        </lightning-icon>
+                    </span>
+                    <!--
+                        <img src="/resource/agentassets/images/alert-triangle.png" class="title-image"/>
+                    -->
+                </div>
+
+                <div>
+                    <h1>Is this an emergency?</h1>
+                </div>   
+            </div>   
+            
+            <ul class="bullets">
+                <li>there is an immediate danger to life</li>
+                <li>someone is using violence or is threatening to be violent</li>
+                <li>a crime is happening right now</li>
+                <li>the suspect is still at the scene</li>
+            </ul>
+            <div class="button-container">
+                <lightning-button label="Yes, it's an emergency"
+                            title="Emergency"
+                            onclick={onEmergencyClick} 
+                            class="slds-m-left_x-small"
+                            variant="brand">
+                </lightning-button>
+                <lightning-button label="No, continue"
+                            title="NonEmergency"
+                            onclick={onNonEmergencyClick}
+                            class="slds-m-left_x-small"
+                            variant="neutral">
+                </lightning-button>
+            </div>
+
+            <div class="footerchat">
+                <ul class="footerlinks">
+                                <li><a href="https://www.humberside.police.uk/hyg/terms-conditions" target="_blank">Terms and conditions</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/fpnhumberside/privacy-notice" target="_blank">Privacy policy</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/c/cookies" target="_blank">Cookies</a> </li>
+                </ul>
+            </div>
+
+        </template>
+        <template lwc:else>
+
+                <template lwc:if={bShowEmergencyDivert}>
+
+                    <div class="title-container">
+                        <div>
+                            <lightning-icon 
+                                icon-name="utility:error"
+                                alternative-text="Stop"
+                                title="Stop"
+                                size="large">
+                            </lightning-icon>  
+                            <!-- <img src="/resource/agentassets/images/stop-hand.png" class="title-image"/> -->
+                        </div> 
+                        <div>
+                            <h1>Please end the chat and call <a href="tel:999" target="_top">999</a> immediately</h1>
+                        </div>   
+                    </div> 
+                    
+                    <p>Hearing or speech impairments </p>
+                    <ul class="bullets">
+                        <li>If you've pre-registered with the <a href="https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html" target="_blank">emergencySMS service</a>, use our textphone service 18000 or text us on 999. </li>
+                        <li>Call <a href="https://999bsl.co.uk/" target="_blank">999 BSL</a> to use a British Sign Language interpreter</li>
+                    </ul>
+
+                    <h2>If it's not an emergency...</h2>
+                    <p>If it's not an emergency, you can still <a href="javascript:void(0)" class="link-custom" onclick={onBypassEmergencyClick}>continue to the AI Assistant</a>.</p>
+                    <!--
+                    <lightning-button label="Continue to the AI Assistant"
+                                    title="Continue to the AI Assistant"
+                                    onclick={onBypassEmergencyClick}
+                                    class="slds-m-left_x-small"
+                                    variant="neutral">
+                    </lightning-button>
+                    -->
+
+                    <div class="footerchat">
+                        <ul class="footerlinks">
+                                <li><a href="https://www.humberside.police.uk/hyg/terms-conditions" target="_blank">Terms and conditions</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/fpnhumberside/privacy-notice" target="_blank">Privacy policy</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/c/cookies" target="_blank">Cookies</a> </li>
+                        </ul>
+                    </div>
+
+                </template>
+                <template lwc:else>
+
+                    <template lwc:if={bShowWelcomeMessage}>
+
+
+                        <div class="title-container">
+                            <div>
+                                <img src="/portal/resource/agentassets/images/police-hat-avatar-blue.png" class="title-image title-image-bobbi" alt="Bobbi avatar"/>
+                            </div> 
+                            <div>
+                                <h1>Hello! I'm Bobbi, your AI-powered virtual police assistant.</h1>
+                            </div>   
+                        </div> 
+
+                        <p>I'm here to help you with non-emergency police-related queries, provide guidance, and connect you with the right services.</p>
+                        <p>Whether you need information, want to report something, or just have a question—I'm ready to assist you 24/7.</p>
+                        <p>You can stop the chat and call 999 at any time if the circumstances change.</p>
+                        <!--<p>Would you like to continue to the assistant?</p>-->
+                        
+                        <lightning-button label="Continue to the AI Assistant"
+                                        title="Continue to the AI Assistant"
+                                        onclick={onProceedToUserDetailsClick}
+                                        class="slds-m-left_x-small"
+                                        variant="neutral">
+                        </lightning-button>
+
+                        <div class="footerchat">
+                            <ul class="footerlinks">
+                                <li><a href="https://www.humberside.police.uk/hyg/terms-conditions" target="_blank">Terms and conditions</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/fpnhumberside/privacy-notice" target="_blank">Privacy policy</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/c/cookies" target="_blank">Cookies</a> </li>
+                            </ul>
+                        </div>
+
+
+                    </template>
+                    <template lwc:else>
+
+                        <template lwc:if={bShowUserDetailsPage}>
+
+                            <div class="title-container-singleline">
+                                <div>
+                                    <lightning-icon 
+                                        icon-name="utility:comments"
+                                        alternative-text="Your details"
+                                        title="Your details"
+                                        size="large">
+                                    </lightning-icon>                                    
+                                    <!-- <img src="/resource/agentassets/images/letstalk.png" class="title-image"/> -->
+                                </div> 
+                                <div>
+                                    <h1>Your details</h1>
+                                </div>   
+                            </div>
+                        
+                            <p>Before we begin I need to take your contact details. </p>
+                            <p>We would only use them if we needed to contact you back about your enquiry.</p>
+                        
+                            
+                            <template class="slds-m-around_medium" for:each={fields} for:item="field">
+                                <c-custom-pre-chat-form-field key={field.name} field-info={field} onblur={handlePreChatFieldBlur} onchange={handlePreChatFieldChange}>
+                                </c-custom-pre-chat-form-field>
+                            </template>
+                            
+                            <!--
+                            <template for:each={fields} for:item="field">
+                                <div key={field.name} class="slds-form-element">
+                                    <label class="slds-form-element__label" for={field.name}>{field.labels.display}</label>
+                                    <div class="slds-form-element__control">
+                                        <lightning-input
+                                            key={field.name}
+                                            type={field.type}
+                                            name={field.name}
+                                            label={field.labels.display}
+                                            value={field.value}
+                                            class="slds-input custom-input"
+                                            required={field.required}
+                                            field-level-help={field.tooltip}
+                                            variant="label-hidden"
+                                            max-length={field.maxLength}
+                                        ></lightning-input>
+                                    </div>
+                                </div>
+                            </template>
+                            -->
+
+                            <lightning-button label={startConversationLabel}
+                                title={startConversationLabel}
+                                onclick={onStartConversationClick}
+                                class="slds-m-left_x-small"
+                                disabled={bSubmitButtonDisabled}
+                                variant="neutral">
+                            </lightning-button>
+
+                            <!-- <p>DEBUG: IP Address: {userIPAddress}</p> -->
+
+                            <div class="footerchat">
+                                <ul class="footerlinks">
+                                <li><a href="https://www.humberside.police.uk/hyg/terms-conditions" target="_blank">Terms and conditions</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/fpnhumberside/privacy-notice" target="_blank">Privacy policy</a> </li>
+                                <li><a href="https://www.humberside.police.uk/hyg/c/cookies" target="_blank">Cookies</a> </li>
+                                </ul>
+                            </div>
+
+                        </template>
+
+                    </template>
+
+
+            
+                </template>
+
+
+        </template>
+
+    </template>
+
+</template>

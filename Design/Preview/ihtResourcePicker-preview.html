@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IHT Resource Picker — GOV.UK Preview</title>
+    <style>
+        /* ── GOV.UK tokens ───────────────────────────────────── */
+        :root {
+            --govuk-blue:   #1d70b8;
+            --govuk-black:  #0b0c0c;
+            --govuk-white:  #ffffff;
+            --govuk-grey-1: #b1b4b6;
+            --govuk-grey-2: #f3f2f1;
+            --govuk-yellow: #ffdd00;
+            --govuk-green:  #00703c;
+            --govuk-red:    #d4351c;
+        }
+
+        /* ── Page chrome ─────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "GDS Transport", Arial, sans-serif;
+            font-size: 19px;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--govuk-black);
+            background: var(--govuk-white);
+        }
+
+        .govuk-header {
+            background: var(--govuk-black);
+            padding: 10px 30px;
+        }
+
+        .govuk-header__logotype {
+            color: var(--govuk-white);
+            font-size: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .govuk-header__service-name {
+            display: block;
+            color: var(--govuk-white);
+            font-size: 19px;
+            font-weight: 400;
+            padding-top: 5px;
+            padding-bottom: 10px;
+        }
+
+        .govuk-width-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        @media (max-width: 640px) {
+            .govuk-width-container { padding: 0 15px; }
+        }
+
+        .govuk-main-wrapper {
+            padding: 30px 0 50px;
+        }
+
+        /* ── Phase banner ────────────────────────────────────── */
+        .govuk-phase-banner {
+            border-bottom: 1px solid var(--govuk-grey-1);
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .govuk-phase-banner__content__tag {
+            background: var(--govuk-blue);
+            color: var(--govuk-white);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 3px 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .govuk-phase-banner__text {
+            font-size: 16px;
+            color: var(--govuk-black);
+        }
+
+        /* ── Breadcrumb ──────────────────────────────────────── */
+        .govuk-breadcrumbs {
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        .govuk-breadcrumbs__list {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            padding: 0;
+        }
+
+        .govuk-breadcrumbs__list-item + .govuk-breadcrumbs__list-item::before {
+            content: "›";
+            margin-right: 10px;
+            color: var(--govuk-grey-1);
+        }
+
+        .govuk-breadcrumbs__link {
+            color: var(--govuk-blue);
+            text-decoration: underline;
+        }
+
+        /* ── Step indicator ──────────────────────────────────── */
+        .govuk-step-indicator {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--govuk-grey-2);
+        }
+
+        .govuk-step-indicator__step {
+            flex: 1;
+            padding: 10px 15px 12px;
+            font-size: 16px;
+            font-weight: 400;
+            color: #505a5f;
+            border-bottom: 4px solid transparent;
+            margin-bottom: -4px;
+            text-align: center;
+        }
+
+        .govuk-step-indicator__step--active {
+            font-weight: 700;
+            color: var(--govuk-black);
+            border-bottom-color: var(--govuk-blue);
+        }
+
+        .govuk-step-indicator__step--complete {
+            color: var(--govuk-green);
+        }
+
+        /* ── Form group / fieldset ───────────────────────────── */
+        .govuk-form-group { margin-bottom: 30px; }
+
+        .govuk-fieldset { border: 0; padding: 0; }
+
+        .govuk-fieldset__legend--l { margin-bottom: 15px; }
+
+        .govuk-fieldset__heading {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0 0 20px;
+        }
+
+        .govuk-hint {
+            font-size: 19px;
+            color: #505a5f;
+            margin-bottom: 15px;
+        }
+
+        /* ── Radio cards ─────────────────────────────────────── */
+        .govuk-radios { list-style: none; padding: 0; }
+
+        .govuk-radios__item {
+            display: flex;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .govuk-resource-picker__card {
+            border: 2px solid var(--govuk-black);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .govuk-resource-picker__card:hover {
+            background-color: var(--govuk-grey-2);
+        }
+
+        .govuk-resource-picker__card:has(input:checked) {
+            background-color: #e8f4ff;
+            border-color: var(--govuk-blue);
+            border-width: 3px;
+        }
+
+        .govuk-radios__input {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            margin: 0 15px 0 0;
+            cursor: pointer;
+            accent-color: var(--govuk-blue);
+        }
+
+        .govuk-radios__input:focus {
+            outline: 3px solid var(--govuk-yellow);
+            outline-offset: 3px;
+            box-shadow: inset 0 0 0 2px var(--govuk-black);
+        }
+
+        .govuk-resource-picker__label {
+            flex: 1;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .govuk-resource-picker__identity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .govuk-resource-picker__avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--govuk-grey-1);
+        }
+
+        .govuk-resource-picker__avatar--initials {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--govuk-blue);
+            color: var(--govuk-white);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .govuk-resource-picker__details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .govuk-resource-picker__name {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--govuk-black);
+            line-height: 1.3;
+        }
+
+        .govuk-resource-picker__role {
+            font-size: 16px;
+            color: #505a5f;
+            line-height: 1.25;
+        }
+
+        .govuk-resource-picker__availability {
+            font-size: 16px;
+            color: #505a5f;
+            display: block;
+            margin-top: 5px;
+            padding-left: 65px;
+        }
+
+        /* ── Buttons ─────────────────────────────────────────── */
+        .govuk-button-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .govuk-button {
+            display: inline-block;
+            padding: 8px 15px;
+            font-family: "GDS Transport", Arial, sans-serif;
+            font-size: 19px;
+            font-weight: 400;
+            line-height: 1.3;
+            background-color: var(--govuk-green);
+            color: var(--govuk-white);
+            border: 0;
+            border-bottom: 2px solid #002d18;
+            border-radius: 0;
+            cursor: pointer;
+            -webkit-appearance: none;
+            text-decoration: none;
+        }
+
+        .govuk-button:hover  { background-color: #005a30; }
+        .govuk-button:active { transform: translateY(2px); }
+
+        .govuk-button:focus {
+            outline: 3px solid var(--govuk-yellow);
+            outline-offset: 0;
+            box-shadow: inset 0 0 0 2px var(--govuk-black);
+        }
+
+        .govuk-button[disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .govuk-button--secondary {
+            background-color: var(--govuk-grey-2);
+            color: var(--govuk-black);
+            border-bottom-color: var(--govuk-grey-1);
+        }
+
+        .govuk-button--secondary:hover { background-color: #dbdad9; }
+
+        .govuk-link {
+            color: var(--govuk-blue);
+            font-size: 19px;
+        }
+
+        /* ── State panels ────────────────────────────────────── */
+        .govuk-error-summary {
+            border: 5px solid var(--govuk-red);
+            padding: 15px 20px;
+            margin-bottom: 30px;
+        }
+
+        .govuk-error-summary__title {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 0 0 15px;
+        }
+
+        /* ── Preview toggle bar ──────────────────────────────── */
+        .preview-toolbar {
+            background: #f0f4f8;
+            border-bottom: 1px solid #ccc;
+            padding: 10px 30px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 14px;
+            font-family: monospace;
+        }
+
+        .preview-toolbar label { font-weight: 700; }
+
+        .preview-toolbar button {
+            padding: 5px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            border: 1px solid #888;
+            background: var(--govuk-white);
+            font-family: monospace;
+        }
+
+        .preview-toolbar button.active {
+            background: var(--govuk-blue);
+            color: var(--govuk-white);
+            border-color: var(--govuk-blue);
+        }
+
+        .state-panel { display: none; }
+        .state-panel.active { display: block; }
+
+        /* ── Footer ──────────────────────────────────────────── */
+        .govuk-footer {
+            background: var(--govuk-grey-2);
+            border-top: 1px solid var(--govuk-grey-1);
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 16px;
+            color: #505a5f;
+        }
+    </style>
+</head>
+<body>
+
+<!-- GOV.UK Header -->
+<header class="govuk-header" role="banner">
+    <div class="govuk-width-container">
+        <a href="#" class="govuk-header__logotype">GOV.UK</a>
+        <span class="govuk-header__service-name">HMRC — Book an Appointment</span>
+    </div>
+</header>
+
+<!-- Preview toolbar (not part of the real component) -->
+<div class="preview-toolbar">
+    <label>Preview state:</label>
+    <button class="active" onclick="showState('loaded')">Loaded (3 advisers)</button>
+    <button onclick="showState('loading')">Loading</button>
+    <button onclick="showState('error')">Error</button>
+    <button onclick="showState('empty')">Empty</button>
+    <button onclick="showState('selected')">One selected</button>
+</div>
+
+<div class="govuk-width-container">
+    <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+        <ol class="govuk-breadcrumbs__list">
+            <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="#">Home</a></li>
+            <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="#">Book an appointment</a></li>
+            <li class="govuk-breadcrumbs__list-item" aria-current="page">Choose an adviser</li>
+        </ol>
+    </nav>
+</div>
+
+<main class="govuk-main-wrapper" id="main-content" role="main">
+<div class="govuk-width-container">
+
+    <!-- Step indicator -->
+    <nav class="govuk-step-indicator" aria-label="Progress">
+        <div class="govuk-step-indicator__step govuk-step-indicator__step--complete">1. Your details</div>
+        <div class="govuk-step-indicator__step govuk-step-indicator__step--active">2. Choose adviser</div>
+        <div class="govuk-step-indicator__step">3. Choose time</div>
+        <div class="govuk-step-indicator__step">4. Confirm</div>
+    </nav>
+
+    <!-- ══ STATE: LOADING ══════════════════════════════════════ -->
+    <div id="state-loading" class="state-panel">
+        <div style="display:flex;align-items:center;gap:15px;padding:20px 0;">
+            <div class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials"
+                 style="animation:govuk-spin 0.8s linear infinite;background:none;border:4px solid #b1b4b6;border-top-color:#1d70b8;width:30px;height:30px;"
+                 aria-hidden="true"></div>
+            <style>@keyframes govuk-spin { to { transform: rotate(360deg); } }</style>
+            <span class="govuk-body">Loading available advisers…</span>
+        </div>
+    </div>
+
+    <!-- ══ STATE: ERROR ════════════════════════════════════════ -->
+    <div id="state-error" class="state-panel">
+        <div class="govuk-error-summary" role="alert">
+            <h2 class="govuk-error-summary__title">There is a problem</h2>
+            <div class="govuk-error-summary__body">
+                <p class="govuk-body">Failed to retrieve resource candidates: FIELD_INTEGRITY_EXCEPTION — Work Type Group not found. Please check the Id and try again.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ STATE: EMPTY ════════════════════════════════════════ -->
+    <div id="state-empty" class="state-panel">
+        <p class="govuk-body" style="padding:20px 0;">
+            No advisers are available for the selected period. Please choose different dates.
+        </p>
+    </div>
+
+    <!-- ══ STATE: LOADED (default) ════════════════════════════ -->
+    <div id="state-loaded" class="state-panel active">
+        <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset" aria-describedby="rp-hint-loaded">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+                    <h1 class="govuk-fieldset__heading">Choose an adviser</h1>
+                </legend>
+                <div class="govuk-hint" id="rp-hint-loaded">
+                    Select the adviser you would like to book an appointment with.
+                </div>
+                <div class="govuk-radios">
+
+                    <!-- Card 1 -->
+                    <div class="govuk-radios__item govuk-resource-picker__card">
+                        <input class="govuk-radios__input" id="res-1-loaded" name="resource-loaded" type="radio" value="res-001" />
+                        <label class="govuk-resource-picker__label" for="res-1-loaded">
+                            <span class="govuk-resource-picker__identity">
+                                <span class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials">SE</span>
+                                <span class="govuk-resource-picker__details">
+                                    <span class="govuk-resource-picker__name">Sarah Evans</span>
+                                    <span class="govuk-resource-picker__role">Tax Compliance Adviser</span>
+                                </span>
+                            </span>
+                            <span class="govuk-hint govuk-resource-picker__availability">
+                                Available Mon 29 Apr, Tue 30 Apr, Wed 1 May · 09:00–17:00
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="govuk-radios__item govuk-resource-picker__card">
+                        <input class="govuk-radios__input" id="res-2-loaded" name="resource-loaded" type="radio" value="res-002" />
+                        <label class="govuk-resource-picker__label" for="res-2-loaded">
+                            <span class="govuk-resource-picker__identity">
+                                <span class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials">MJ</span>
+                                <span class="govuk-resource-picker__details">
+                                    <span class="govuk-resource-picker__name">Marcus Johnson</span>
+                                    <span class="govuk-resource-picker__role">Self Assessment Specialist</span>
+                                </span>
+                            </span>
+                            <span class="govuk-hint govuk-resource-picker__availability">
+                                Available Tue 30 Apr, Thu 2 May · 10:00–16:00
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Card 3 — no role, no availability -->
+                    <div class="govuk-radios__item govuk-resource-picker__card">
+                        <input class="govuk-radios__input" id="res-3-loaded" name="resource-loaded" type="radio" value="res-003" />
+                        <label class="govuk-resource-picker__label" for="res-3-loaded">
+                            <span class="govuk-resource-picker__identity">
+                                <span class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials">PO</span>
+                                <span class="govuk-resource-picker__details">
+                                    <span class="govuk-resource-picker__name">Priya Okonkwo</span>
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+
+                </div>
+            </fieldset>
+        </div>
+        <div class="govuk-button-group">
+            <button type="button" class="govuk-button" disabled>Continue</button>
+            <a href="#" class="govuk-link">Cancel</a>
+        </div>
+    </div>
+
+    <!-- ══ STATE: SELECTED ════════════════════════════════════ -->
+    <div id="state-selected" class="state-panel">
+        <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset" aria-describedby="rp-hint-sel">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+                    <h1 class="govuk-fieldset__heading">Choose an adviser</h1>
+                </legend>
+                <div class="govuk-hint" id="rp-hint-sel">
+                    Select the adviser you would like to book an appointment with.
+                </div>
+                <div class="govuk-radios">
+
+                    <!-- Card 1 — selected -->
+                    <div class="govuk-radios__item govuk-resource-picker__card">
+                        <input class="govuk-radios__input" id="res-1-sel" name="resource-sel" type="radio" value="res-001" checked />
+                        <label class="govuk-resource-picker__label" for="res-1-sel">
+                            <span class="govuk-resource-picker__identity">
+                                <span class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials">SE</span>
+                                <span class="govuk-resource-picker__details">
+                                    <span class="govuk-resource-picker__name">Sarah Evans</span>
+                                    <span class="govuk-resource-picker__role">Tax Compliance Adviser</span>
+                                </span>
+                            </span>
+                            <span class="govuk-hint govuk-resource-picker__availability">
+                                Available Mon 29 Apr, Tue 30 Apr, Wed 1 May · 09:00–17:00
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="govuk-radios__item govuk-resource-picker__card">
+                        <input class="govuk-radios__input" id="res-2-sel" name="resource-sel" type="radio" value="res-002" />
+                        <label class="govuk-resource-picker__label" for="res-2-sel">
+                            <span class="govuk-resource-picker__identity">
+                                <span class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials">MJ</span>
+                                <span class="govuk-resource-picker__details">
+                                    <span class="govuk-resource-picker__name">Marcus Johnson</span>
+                                    <span class="govuk-resource-picker__role">Self Assessment Specialist</span>
+                                </span>
+                            </span>
+                            <span class="govuk-hint govuk-resource-picker__availability">
+                                Available Tue 30 Apr, Thu 2 May · 10:00–16:00
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="govuk-radios__item govuk-resource-picker__card">
+                        <input class="govuk-radios__input" id="res-3-sel" name="resource-sel" type="radio" value="res-003" />
+                        <label class="govuk-resource-picker__label" for="res-3-sel">
+                            <span class="govuk-resource-picker__identity">
+                                <span class="govuk-resource-picker__avatar govuk-resource-picker__avatar--initials">PO</span>
+                                <span class="govuk-resource-picker__details">
+                                    <span class="govuk-resource-picker__name">Priya Okonkwo</span>
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+
+                </div>
+            </fieldset>
+        </div>
+        <div class="govuk-button-group">
+            <button type="button" class="govuk-button">Continue</button>
+            <a href="#" class="govuk-link">Cancel</a>
+        </div>
+    </div>
+
+</div>
+</main>
+
+<footer class="govuk-footer" role="contentinfo">
+    <div class="govuk-width-container">
+        <p>Built with the <a href="https://design-system.service.gov.uk" style="color:var(--govuk-blue)">GOV.UK Design System</a> · Preview only — not a live service</p>
+    </div>
+</footer>
+
+<script>
+    function showState(name) {
+        document.querySelectorAll('.state-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.preview-toolbar button').forEach(b => b.classList.remove('active'));
+        document.getElementById('state-' + name).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+</body>
+</html>

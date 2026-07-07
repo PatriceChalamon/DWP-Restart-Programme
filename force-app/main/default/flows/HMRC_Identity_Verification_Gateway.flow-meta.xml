@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <label>HMRC Identity Verification Gateway</label>
+    <description>Autolaunched flow to validate user identity using four specific data points before allowing access to case details</description>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+
+    <!-- INPUT VARIABLES -->
+    <variables>
+        <name>var_MobileProvider</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <description>The user's mobile network provider, e.g., EE, O2</description>
+    </variables>
+    <variables>
+        <name>var_BankName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <description>The name of the bank where the user holds a sole account, e.g., NatWest</description>
+    </variables>
+    <variables>
+        <name>var_AccountOpenMonth</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <description>The month the bank account was opened, e.g., January</description>
+    </variables>
+    <variables>
+        <name>var_AccountOpenYear</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <description>The four-digit year the bank account was opened, e.g., 2015</description>
+    </variables>
+    <variables>
+        <name>var_ContactID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <description>The ID of the calling user</description>
+    </variables>
+
+    <!-- OUTPUT VARIABLE -->
+    <variables>
+        <name>Verification_Result</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <description>Result of identity verification: SUCCESS or FAILURE</description>
+    </variables>
+
+    <!-- GET RECORDS ELEMENT -->
+    <recordLookups>
+        <name>Get_Contact_Record</name>
+        <label>Get Contact Record</label>
+        <locationX>100</locationX>
+        <locationY>200</locationY>
+        <outputReference>ContactRecord</outputReference>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>var_ContactID</elementReference>
+            </value>
+        </filters>
+        <object>Contact</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Mobile_Network__c</queriedFields>
+        <queriedFields>Bank_Name__c</queriedFields>
+        <queriedFields>Bank_Open_Month__c</queriedFields>
+        <queriedFields>Bank_Open_Year__c</queriedFields>
+    </recordLookups>
+
+    <!-- DECISION ELEMENT -->
+    <decisions>
+        <name>Verify_Identities</name>
+        <label>Verify Identities</label>
+        <locationX>100</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Set_Failure_Result</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Failed</defaultConnectorLabel>
+        <rules>
+            <name>All_Matches</name>
+            <label>All Matches</label>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_MobileProvider</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>ContactRecord.Mobile_Network__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_BankName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>ContactRecord.Bank_Name__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_AccountOpenMonth</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>ContactRecord.Bank_Open_Month__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_AccountOpenYear</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>ContactRecord.Bank_Open_Year__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Success_Result</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+
+    <!-- ASSIGNMENT: SUCCESS RESULT -->
+    <assignments>
+        <name>Set_Success_Result</name>
+        <label>Set Success Result</label>
+        <locationX>300</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>Verification_Result</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>SUCCESS</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <!-- ASSIGNMENT: FAILURE RESULT -->
+    <assignments>
+        <name>Set_Failure_Result</name>
+        <label>Set Failure Result</label>
+        <locationX>300</locationX>
+        <locationY>450</locationY>
+        <assignmentItems>
+            <assignToReference>Verification_Result</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>FAILURE</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <!-- START NODE -->
+    <start>
+        <locationX>100</locationX>
+        <locationY>100</locationY>
+        <connector>
+            <targetReference>Get_Contact_Record</targetReference>
+        </connector>
+    </start>
+
+    <!-- CONTACT RECORD VARIABLE -->
+    <variables>
+        <name>ContactRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+</Flow>

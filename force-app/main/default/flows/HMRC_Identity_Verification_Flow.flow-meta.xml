@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <label>HMRC Identity Verification Flow</label>
+    <description>Reusable Screen Flow for Agentforce to authenticate a caller using four questions: mobile service, mobile provider, sole bank account, bank name, and account opened month/year. Outputs a Passed flag and captured answers.</description>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+
+    <!-- INPUT VARIABLES (required for Agentforce invocation) -->
+    <variables>
+        <name>HasMobileService</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>MobileProvider</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>HasSoleAccount</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>SoleAccountCount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>AccountBank</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>AccountOpenedMonth</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>AccountOpenedYear</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>FailureReason</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>Passed</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+
+
+    <!-- CONSTANTS / FORMULAS -->
+    <formulas>
+        <name>CurrentYear</name>
+        <dataType>Number</dataType>
+        <expression>YEAR(TODAY())</expression>
+        <scale>0</scale>
+    </formulas>
+
+
+
+
+    <!-- DECISION: pass/fail (autolaunched) -->
+    <decisions>
+        <name>Dec_VerificationPass</name>
+        <label>Verification Result</label>
+        <defaultConnector>
+            <targetReference>Assign_SetFail</targetReference>
+        </defaultConnector>
+        <rules>
+            <name>Rule_Pass</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>HasMobileService</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>True</rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>HasSoleAccount</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>True</rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>ISBLANK</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <elementReference>MobileProvider</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>ISBLANK</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <elementReference>AccountBank</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>ISBLANK</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <elementReference>AccountOpenedMonth</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>ISBLANK</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <elementReference>AccountOpenedYear</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_SetPass</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+
+    <!-- ASSIGN: Passed true/false and FailureReason -->
+    <assignments>
+        <name>Assign_SetPass</name>
+        <label>Set Passed True</label>
+        <locationX>350</locationX>
+        <locationY>60</locationY>
+        <assignmentItems>
+            <assignToReference>Passed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FailureReason</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_SetFail</name>
+        <label>Set Passed False</label>
+        <locationX>350</locationX>
+        <locationY>180</locationY>
+        <assignmentItems>
+            <assignToReference>Passed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FailureReason</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Identity verification failed: ensure mobile service=yes, sole account=yes, and provider/bank/month/year provided.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+
+    <!-- NODES ORDER (autolaunched) -->
+    <start>
+        <locationX>100</locationX>
+        <locationY>20</locationY>
+        <connector>
+            <targetReference>Dec_VerificationPass</targetReference>
+        </connector>
+    </start>
+    <interviewLabel>HMRC Identity Verification (Autolaunched)</interviewLabel>
+</Flow>

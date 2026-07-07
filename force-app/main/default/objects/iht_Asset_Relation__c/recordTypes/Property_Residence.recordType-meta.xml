@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Property_Residence</fullName>
+    <active>true</active>
+    <description>Deceased&apos;s Residence Property</description>
+    <label>Property - Residence</label>
+    <picklistValues>
+        <picklist>iht_role__c</picklist>
+        <values>
+            <fullName>Joint Owner</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

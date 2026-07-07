@@ -1,0 +1,1247 @@
+<template>
+    <div class="assessment-questionnaire">
+        
+        <div class="assessment-header">
+            <div class="header-inner">
+                <div class="header-content">
+                    <div class="header-main">
+                        <h1 class="assessment-title">NIST CSF 2.0 Assessment</h1>
+                        <div class="application-info">
+                            <span class="app-name">{applicationName}</span>
+                            <span class="separator">·</span>
+                            <span class="classification-badge">{dataClassification}</span>
+                        </div>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">{completedCount}</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">{totalCount}</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">{compliancePercentage}%</span>
+                            <span class="stat-label">Progress</span>
+                        </div>
+                    </div>
+                </div>
+                <lightning-progress-bar value={compliancePercentage} variant="base" class="progress-bar"></lightning-progress-bar>
+            </div>
+        </div>
+
+        <div class="assessment-toolbar">
+            <div class="toolbar-inner">
+                <div class="toolbar-left">
+                    <div class="filter-group">
+                        <label class="filter-label">Status:</label>
+                        <lightning-button-group>
+                            <lightning-button label="All" data-filter="all" onclick={handleStatusFilter} variant={allFilterVariant}></lightning-button>
+                            <lightning-button label="Not Started" data-filter="Not Started" onclick={handleStatusFilter} variant={notStartedFilterVariant}></lightning-button>
+                            <lightning-button label="In Progress" data-filter="In Progress" onclick={handleStatusFilter} variant={inProgressFilterVariant}></lightning-button>
+                            <lightning-button label="Evidence Submitted" data-filter="Evidence Submitted" onclick={handleStatusFilter} variant={evidenceSubmittedFilterVariant}></lightning-button>
+                            <lightning-button label="Under Review" data-filter="Under Review" onclick={handleStatusFilter} variant={underReviewFilterVariant}></lightning-button>
+                            <lightning-button label="Completed" data-filter="Completed" onclick={handleStatusFilter} variant={completedFilterVariant}></lightning-button>
+                        </lightning-button-group>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <lightning-combobox
+                        variant="label-inline"
+                        label="Priority"
+                        value={priorityFilter}
+                        placeholder="All Priorities"
+                        options={priorityOptions}
+                        onchange={handlePriorityFilter}>
+                    </lightning-combobox>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-container">
+            
+            <lightning-tabset variant="scoped" active-tab-value={activeTab} onactive={handleTabChange} class="custom-tabset">
+                
+                <lightning-tab label="Identify" value="identify" icon-name="utility:identity">
+                    <div class="tab-description-card">
+                        <p>Develop organizational understanding to manage cybersecurity risk to systems, people, assets, data, and capabilities.</p>
+                        <span class="tab-progress">{identifyCompleted} of {identifyTotal} completed</span>
+                    </div>
+                    
+                    <div class="controls-list">
+                        <template for:each={identifyControls} for:item="control">
+                            <div key={control.id} class="control-card">
+                                
+                                <div class="control-header-row">
+                                    <button class="accordion-button" data-id={control.id} onclick={handleToggleAccordion}>
+                                        <lightning-icon icon-name={control.accordionIcon} size="x-small"></lightning-icon>
+                                    </button>
+                                    <span class={control.priorityClass}>{control.priority}</span>
+                                    <span class="control-id">{control.controlId}</span>
+                                    <span class="control-category">{control.category}</span>
+                                    <div class="flex-spacer"></div>
+                                    <lightning-combobox
+                                        value={control.status}
+                                        options={statusOptions}
+                                        data-id={control.id}
+                                        onchange={handleStatusChange}
+                                        class="status-dropdown">
+                                    </lightning-combobox>
+                                    <span class={control.statusBadgeClass}>{control.status}</span>
+                                </div>
+                                
+                                <div class="control-question">
+                                    <lightning-formatted-rich-text value={control.question}></lightning-formatted-rich-text>
+                                </div>
+                                
+                                <template if:true={control.isAccordionOpen}>
+                                    <div class="accordion-content">
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                                <span class="section-title">GUIDANCE NOTES</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.guidanceNotes}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                                <span class="section-title">EVIDENCE REQUIRED</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.evidenceRequired}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <template if:true={control.isExpanded}>
+                                    <div class="control-form">
+                                        <div class="evidence-field-wrapper">
+                                            <lightning-textarea
+                                                label="Evidence Provided"
+                                                value={control.evidence}
+                                                data-field="evidence"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Describe the evidence that demonstrates compliance..."
+                                                rows="4">
+                                            </lightning-textarea>
+                                            <lightning-button-icon
+                                                icon-name="utility:edit_gpt"
+                                                variant="bare"
+                                                alternative-text="Generate with AI"
+                                                title="Generate with AI"
+                                                data-id={control.id}
+                                                onclick={handleGenerateEvidence}
+                                                disabled={control.isGenerating}
+                                                class="ai-generate-icon">
+                                            </lightning-button-icon>
+                                            <template if:true={control.isGenerating}>
+                                                <div class="ai-spinner-overlay">
+                                                    <lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        
+                                        <div class="form-row-double">
+                                            <lightning-combobox
+                                                label="Compliance Rating"
+                                                value={control.complianceRating}
+                                                placeholder="Select rating"
+                                                options={complianceRatingOptions}
+                                                data-field="complianceRating"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                required>
+                                            </lightning-combobox>
+                                            
+                                            <lightning-slider
+                                                label="Self-Assessment Score (0-5)"
+                                                value={control.selfScore}
+                                                min="0"
+                                                max="5"
+                                                step="0.5"
+                                                data-field="selfScore"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}>
+                                            </lightning-slider>
+                                        </div>
+
+                                        <template if:true={control.showNAJustification}>
+                                            <lightning-textarea
+                                                label="Not Applicable Justification"
+                                                value={control.naJustification}
+                                                data-field="naJustification"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Explain why this control is not applicable..."
+                                                rows="3"
+                                                required>
+                                            </lightning-textarea>
+                                        </template>
+
+                                        <div class="control-actions">
+                                            <lightning-button label="Save Assessment" onclick={handleSaveControl} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                            <lightning-button label="Mark N/A" onclick={handleMarkNA} data-id={control.id} variant="neutral"></lightning-button>
+                                            <lightning-button label="Cancel" onclick={handleCancelEdit} data-id={control.id} variant="neutral"></lightning-button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="assessor-section-wrapper">
+                                        <div class="assessor-divider"></div>
+                                        <template if:false={control.isAssessorExpanded}>
+                                            <div class="assessor-toggle-action">
+                                                <lightning-button label="Add Assessor Review" onclick={handleToggleAssessor} data-id={control.id} variant="neutral" icon-name="utility:approval" icon-position="left"></lightning-button>
+                                            </div>
+                                        </template>
+                                        
+                                        <template if:true={control.isAssessorExpanded}>
+                                            <div class="assessor-review-form">
+                                                <h3 class="assessor-title">Assessor Review</h3>
+                                                <div class="user-responses-summary">
+                                                    <h4 class="summary-title">User's Responses</h4>
+                                                    <div class="summary-grid">
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Compliance Rating:</span>
+                                                            <span class="summary-value">{control.complianceRating}</span>
+                                                        </div>
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Self-Assessment Score:</span>
+                                                            <span class="summary-value">{control.selfScore}/5</span>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={control.evidence}>
+                                                        <div class="summary-evidence">
+                                                            <span class="summary-label">Evidence:</span>
+                                                            <p class="summary-evidence-text">{control.evidence}</p>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                
+                                                <div class="assessor-fields">
+                                                    <lightning-slider label="Assessor Score (0-5)" value={control.assessorScore} min="0" max="5" step="0.1" data-field="assessorScore" data-id={control.id} onchange={handleAssessorFieldChange}></lightning-slider>
+                                                    
+                                                    <div class="evidence-field-wrapper">
+                                                        <lightning-textarea label="Assessor Comments" value={control.assessorComments} data-field="assessorComments" data-id={control.id} onchange={handleAssessorFieldChange} placeholder="Provide assessor comments and compliance observations..." rows="5"></lightning-textarea>
+                                                        <lightning-button-icon icon-name="utility:edit_gpt" variant="bare" alternative-text="Generate with AI" title="Generate with AI" data-id={control.id} onclick={handleGenerateAssessorComments} disabled={control.isGeneratingAssessor} class="ai-generate-icon"></lightning-button-icon>
+                                                        <template if:true={control.isGeneratingAssessor}>
+                                                            <div class="ai-spinner-overlay"><lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner></div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="assessor-actions">
+                                                    <lightning-button label="Save Assessor Review" onclick={handleSaveAssessor} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                                    <lightning-button label="Cancel" onclick={handleCancelAssessor} data-id={control.id} variant="neutral"></lightning-button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={control.isExpanded}>
+                                    <div class="expand-action">
+                                        <lightning-button label="Complete Assessment" onclick={handleExpandControl} data-id={control.id} variant="neutral" icon-name="utility:edit" icon-position="left"></lightning-button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:false={hasIdentifyControls}>
+                        <div class="empty-state">
+                            <p>No controls match the current filters</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+                
+                <lightning-tab label="Protect" value="protect" icon-name="utility:shield">
+                    <div class="tab-description-card">
+                        <p>Develop and implement appropriate safeguards to ensure delivery of critical services.</p>
+                        <span class="tab-progress">{protectCompleted} of {protectTotal} completed</span>
+                    </div>
+                    
+                    <div class="controls-list">
+                        <template for:each={protectControls} for:item="control">
+                            <div key={control.id} class="control-card">
+                                
+                                <div class="control-header-row">
+                                    <button class="accordion-button" data-id={control.id} onclick={handleToggleAccordion}>
+                                        <lightning-icon icon-name={control.accordionIcon} size="x-small"></lightning-icon>
+                                    </button>
+                                    <span class={control.priorityClass}>{control.priority}</span>
+                                    <span class="control-id">{control.controlId}</span>
+                                    <span class="control-category">{control.category}</span>
+                                    <div class="flex-spacer"></div>
+                                    <lightning-combobox
+                                        value={control.status}
+                                        options={statusOptions}
+                                        data-id={control.id}
+                                        onchange={handleStatusChange}
+                                        class="status-dropdown">
+                                    </lightning-combobox>
+                                    <span class={control.statusBadgeClass}>{control.status}</span>
+                                </div>
+                                
+                                <div class="control-question">
+                                    <lightning-formatted-rich-text value={control.question}></lightning-formatted-rich-text>
+                                </div>
+                                
+                                <template if:true={control.isAccordionOpen}>
+                                    <div class="accordion-content">
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                                <span class="section-title">GUIDANCE NOTES</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.guidanceNotes}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                                <span class="section-title">EVIDENCE REQUIRED</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.evidenceRequired}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <template if:true={control.isExpanded}>
+                                    <div class="control-form">
+                                        <div class="evidence-field-wrapper">
+                                            <lightning-textarea
+                                                label="Evidence Provided"
+                                                value={control.evidence}
+                                                data-field="evidence"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Describe the evidence that demonstrates compliance..."
+                                                rows="4">
+                                            </lightning-textarea>
+                                            <lightning-button-icon
+                                                icon-name="utility:edit_gpt"
+                                                variant="bare"
+                                                alternative-text="Generate with AI"
+                                                title="Generate with AI"
+                                                data-id={control.id}
+                                                onclick={handleGenerateEvidence}
+                                                disabled={control.isGenerating}
+                                                class="ai-generate-icon">
+                                            </lightning-button-icon>
+                                            <template if:true={control.isGenerating}>
+                                                <div class="ai-spinner-overlay">
+                                                    <lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        
+                                        <div class="form-row-double">
+                                            <lightning-combobox
+                                                label="Compliance Rating"
+                                                value={control.complianceRating}
+                                                placeholder="Select rating"
+                                                options={complianceRatingOptions}
+                                                data-field="complianceRating"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                required>
+                                            </lightning-combobox>
+                                            
+                                            <lightning-slider
+                                                label="Self-Assessment Score (0-5)"
+                                                value={control.selfScore}
+                                                min="0"
+                                                max="5"
+                                                step="0.5"
+                                                data-field="selfScore"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}>
+                                            </lightning-slider>
+                                        </div>
+
+                                        <template if:true={control.showNAJustification}>
+                                            <lightning-textarea
+                                                label="Not Applicable Justification"
+                                                value={control.naJustification}
+                                                data-field="naJustification"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Explain why this control is not applicable..."
+                                                rows="3"
+                                                required>
+                                            </lightning-textarea>
+                                        </template>
+
+                                        <div class="control-actions">
+                                            <lightning-button label="Save Assessment" onclick={handleSaveControl} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                            <lightning-button label="Mark N/A" onclick={handleMarkNA} data-id={control.id} variant="neutral"></lightning-button>
+                                            <lightning-button label="Cancel" onclick={handleCancelEdit} data-id={control.id} variant="neutral"></lightning-button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="assessor-section-wrapper">
+                                        <div class="assessor-divider"></div>
+                                        <template if:false={control.isAssessorExpanded}>
+                                            <div class="assessor-toggle-action">
+                                                <lightning-button label="Add Assessor Review" onclick={handleToggleAssessor} data-id={control.id} variant="neutral" icon-name="utility:approval" icon-position="left"></lightning-button>
+                                            </div>
+                                        </template>
+                                        
+                                        <template if:true={control.isAssessorExpanded}>
+                                            <div class="assessor-review-form">
+                                                <h3 class="assessor-title">Assessor Review</h3>
+                                                <div class="user-responses-summary">
+                                                    <h4 class="summary-title">User's Responses</h4>
+                                                    <div class="summary-grid">
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Compliance Rating:</span>
+                                                            <span class="summary-value">{control.complianceRating}</span>
+                                                        </div>
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Self-Assessment Score:</span>
+                                                            <span class="summary-value">{control.selfScore}/5</span>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={control.evidence}>
+                                                        <div class="summary-evidence">
+                                                            <span class="summary-label">Evidence:</span>
+                                                            <p class="summary-evidence-text">{control.evidence}</p>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                
+                                                <div class="assessor-fields">
+                                                    <lightning-slider label="Assessor Score (0-5)" value={control.assessorScore} min="0" max="5" step="0.1" data-field="assessorScore" data-id={control.id} onchange={handleAssessorFieldChange}></lightning-slider>
+                                                    
+                                                    <div class="evidence-field-wrapper">
+                                                        <lightning-textarea label="Assessor Comments" value={control.assessorComments} data-field="assessorComments" data-id={control.id} onchange={handleAssessorFieldChange} placeholder="Provide assessor comments and compliance observations..." rows="5"></lightning-textarea>
+                                                        <lightning-button-icon icon-name="utility:edit_gpt" variant="bare" alternative-text="Generate with AI" title="Generate with AI" data-id={control.id} onclick={handleGenerateAssessorComments} disabled={control.isGeneratingAssessor} class="ai-generate-icon"></lightning-button-icon>
+                                                        <template if:true={control.isGeneratingAssessor}>
+                                                            <div class="ai-spinner-overlay"><lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner></div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="assessor-actions">
+                                                    <lightning-button label="Save Assessor Review" onclick={handleSaveAssessor} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                                    <lightning-button label="Cancel" onclick={handleCancelAssessor} data-id={control.id} variant="neutral"></lightning-button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={control.isExpanded}>
+                                    <div class="expand-action">
+                                        <lightning-button label="Complete Assessment" onclick={handleExpandControl} data-id={control.id} variant="neutral" icon-name="utility:edit" icon-position="left"></lightning-button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:false={hasProtectControls}>
+                        <div class="empty-state">
+                            <p>No controls match the current filters</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+                
+                <lightning-tab label="Detect" value="detect" icon-name="utility:search">
+                    <div class="tab-description-card">
+                        <p>Develop and implement activities to identify the occurrence of a cybersecurity event.</p>
+                        <span class="tab-progress">{detectCompleted} of {detectTotal} completed</span>
+                    </div>
+                    
+                    <div class="controls-list">
+                        <template for:each={detectControls} for:item="control">
+                            <div key={control.id} class="control-card">
+                                
+                                <div class="control-header-row">
+                                    <button class="accordion-button" data-id={control.id} onclick={handleToggleAccordion}>
+                                        <lightning-icon icon-name={control.accordionIcon} size="x-small"></lightning-icon>
+                                    </button>
+                                    <span class={control.priorityClass}>{control.priority}</span>
+                                    <span class="control-id">{control.controlId}</span>
+                                    <span class="control-category">{control.category}</span>
+                                    <div class="flex-spacer"></div>
+                                    <lightning-combobox
+                                        value={control.status}
+                                        options={statusOptions}
+                                        data-id={control.id}
+                                        onchange={handleStatusChange}
+                                        class="status-dropdown">
+                                    </lightning-combobox>
+                                    <span class={control.statusBadgeClass}>{control.status}</span>
+                                </div>
+                                
+                                <div class="control-question">
+                                    <lightning-formatted-rich-text value={control.question}></lightning-formatted-rich-text>
+                                </div>
+                                
+                                <template if:true={control.isAccordionOpen}>
+                                    <div class="accordion-content">
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                                <span class="section-title">GUIDANCE NOTES</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.guidanceNotes}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                                <span class="section-title">EVIDENCE REQUIRED</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.evidenceRequired}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <template if:true={control.isExpanded}>
+                                    <div class="control-form">
+                                        <div class="evidence-field-wrapper">
+                                            <lightning-textarea
+                                                label="Evidence Provided"
+                                                value={control.evidence}
+                                                data-field="evidence"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Describe the evidence that demonstrates compliance..."
+                                                rows="4">
+                                            </lightning-textarea>
+                                            <lightning-button-icon
+                                                icon-name="utility:edit_gpt"
+                                                variant="bare"
+                                                alternative-text="Generate with AI"
+                                                title="Generate with AI"
+                                                data-id={control.id}
+                                                onclick={handleGenerateEvidence}
+                                                disabled={control.isGenerating}
+                                                class="ai-generate-icon">
+                                            </lightning-button-icon>
+                                            <template if:true={control.isGenerating}>
+                                                <div class="ai-spinner-overlay">
+                                                    <lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        
+                                        <div class="form-row-double">
+                                            <lightning-combobox
+                                                label="Compliance Rating"
+                                                value={control.complianceRating}
+                                                placeholder="Select rating"
+                                                options={complianceRatingOptions}
+                                                data-field="complianceRating"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                required>
+                                            </lightning-combobox>
+                                            
+                                            <lightning-slider
+                                                label="Self-Assessment Score (0-5)"
+                                                value={control.selfScore}
+                                                min="0"
+                                                max="5"
+                                                step="0.5"
+                                                data-field="selfScore"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}>
+                                            </lightning-slider>
+                                        </div>
+
+                                        <template if:true={control.showNAJustification}>
+                                            <lightning-textarea
+                                                label="Not Applicable Justification"
+                                                value={control.naJustification}
+                                                data-field="naJustification"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Explain why this control is not applicable..."
+                                                rows="3"
+                                                required>
+                                            </lightning-textarea>
+                                        </template>
+
+                                        <div class="control-actions">
+                                            <lightning-button label="Save Assessment" onclick={handleSaveControl} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                            <lightning-button label="Mark N/A" onclick={handleMarkNA} data-id={control.id} variant="neutral"></lightning-button>
+                                            <lightning-button label="Cancel" onclick={handleCancelEdit} data-id={control.id} variant="neutral"></lightning-button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="assessor-section-wrapper">
+                                        <div class="assessor-divider"></div>
+                                        <template if:false={control.isAssessorExpanded}>
+                                            <div class="assessor-toggle-action">
+                                                <lightning-button label="Add Assessor Review" onclick={handleToggleAssessor} data-id={control.id} variant="neutral" icon-name="utility:approval" icon-position="left"></lightning-button>
+                                            </div>
+                                        </template>
+                                        
+                                        <template if:true={control.isAssessorExpanded}>
+                                            <div class="assessor-review-form">
+                                                <h3 class="assessor-title">Assessor Review</h3>
+                                                <div class="user-responses-summary">
+                                                    <h4 class="summary-title">User's Responses</h4>
+                                                    <div class="summary-grid">
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Compliance Rating:</span>
+                                                            <span class="summary-value">{control.complianceRating}</span>
+                                                        </div>
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Self-Assessment Score:</span>
+                                                            <span class="summary-value">{control.selfScore}/5</span>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={control.evidence}>
+                                                        <div class="summary-evidence">
+                                                            <span class="summary-label">Evidence:</span>
+                                                            <p class="summary-evidence-text">{control.evidence}</p>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                
+                                                <div class="assessor-fields">
+                                                    <lightning-slider label="Assessor Score (0-5)" value={control.assessorScore} min="0" max="5" step="0.1" data-field="assessorScore" data-id={control.id} onchange={handleAssessorFieldChange}></lightning-slider>
+                                                    
+                                                    <div class="evidence-field-wrapper">
+                                                        <lightning-textarea label="Assessor Comments" value={control.assessorComments} data-field="assessorComments" data-id={control.id} onchange={handleAssessorFieldChange} placeholder="Provide assessor comments and compliance observations..." rows="5"></lightning-textarea>
+                                                        <lightning-button-icon icon-name="utility:edit_gpt" variant="bare" alternative-text="Generate with AI" title="Generate with AI" data-id={control.id} onclick={handleGenerateAssessorComments} disabled={control.isGeneratingAssessor} class="ai-generate-icon"></lightning-button-icon>
+                                                        <template if:true={control.isGeneratingAssessor}>
+                                                            <div class="ai-spinner-overlay"><lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner></div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="assessor-actions">
+                                                    <lightning-button label="Save Assessor Review" onclick={handleSaveAssessor} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                                    <lightning-button label="Cancel" onclick={handleCancelAssessor} data-id={control.id} variant="neutral"></lightning-button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={control.isExpanded}>
+                                    <div class="expand-action">
+                                        <lightning-button label="Complete Assessment" onclick={handleExpandControl} data-id={control.id} variant="neutral" icon-name="utility:edit" icon-position="left"></lightning-button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:false={hasDetectControls}>
+                        <div class="empty-state">
+                            <p>No controls match the current filters</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+                
+                <lightning-tab label="Respond" value="respond" icon-name="utility:announcement">
+                    <div class="tab-description-card">
+                        <p>Develop and implement appropriate activities to take action regarding a detected cybersecurity incident.</p>
+                        <span class="tab-progress">{respondCompleted} of {respondTotal} completed</span>
+                    </div>
+                    
+                    <div class="controls-list">
+                        <template for:each={respondControls} for:item="control">
+                            <div key={control.id} class="control-card">
+                                
+                                <div class="control-header-row">
+                                    <button class="accordion-button" data-id={control.id} onclick={handleToggleAccordion}>
+                                        <lightning-icon icon-name={control.accordionIcon} size="x-small"></lightning-icon>
+                                    </button>
+                                    <span class={control.priorityClass}>{control.priority}</span>
+                                    <span class="control-id">{control.controlId}</span>
+                                    <span class="control-category">{control.category}</span>
+                                    <div class="flex-spacer"></div>
+                                    <lightning-combobox
+                                        value={control.status}
+                                        options={statusOptions}
+                                        data-id={control.id}
+                                        onchange={handleStatusChange}
+                                        class="status-dropdown">
+                                    </lightning-combobox>
+                                    <span class={control.statusBadgeClass}>{control.status}</span>
+                                </div>
+                                
+                                <div class="control-question">
+                                    <lightning-formatted-rich-text value={control.question}></lightning-formatted-rich-text>
+                                </div>
+                                
+                                <template if:true={control.isAccordionOpen}>
+                                    <div class="accordion-content">
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                                <span class="section-title">GUIDANCE NOTES</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.guidanceNotes}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                                <span class="section-title">EVIDENCE REQUIRED</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.evidenceRequired}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <template if:true={control.isExpanded}>
+                                    <div class="control-form">
+                                        <div class="evidence-field-wrapper">
+                                            <lightning-textarea
+                                                label="Evidence Provided"
+                                                value={control.evidence}
+                                                data-field="evidence"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Describe the evidence that demonstrates compliance..."
+                                                rows="4">
+                                            </lightning-textarea>
+                                            <lightning-button-icon
+                                                icon-name="utility:edit_gpt"
+                                                variant="bare"
+                                                alternative-text="Generate with AI"
+                                                title="Generate with AI"
+                                                data-id={control.id}
+                                                onclick={handleGenerateEvidence}
+                                                disabled={control.isGenerating}
+                                                class="ai-generate-icon">
+                                            </lightning-button-icon>
+                                            <template if:true={control.isGenerating}>
+                                                <div class="ai-spinner-overlay">
+                                                    <lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        
+                                        <div class="form-row-double">
+                                            <lightning-combobox
+                                                label="Compliance Rating"
+                                                value={control.complianceRating}
+                                                placeholder="Select rating"
+                                                options={complianceRatingOptions}
+                                                data-field="complianceRating"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                required>
+                                            </lightning-combobox>
+                                            
+                                            <lightning-slider
+                                                label="Self-Assessment Score (0-5)"
+                                                value={control.selfScore}
+                                                min="0"
+                                                max="5"
+                                                step="0.5"
+                                                data-field="selfScore"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}>
+                                            </lightning-slider>
+                                        </div>
+
+                                        <template if:true={control.showNAJustification}>
+                                            <lightning-textarea
+                                                label="Not Applicable Justification"
+                                                value={control.naJustification}
+                                                data-field="naJustification"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Explain why this control is not applicable..."
+                                                rows="3"
+                                                required>
+                                            </lightning-textarea>
+                                        </template>
+
+                                        <div class="control-actions">
+                                            <lightning-button label="Save Assessment" onclick={handleSaveControl} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                            <lightning-button label="Mark N/A" onclick={handleMarkNA} data-id={control.id} variant="neutral"></lightning-button>
+                                            <lightning-button label="Cancel" onclick={handleCancelEdit} data-id={control.id} variant="neutral"></lightning-button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="assessor-section-wrapper">
+                                        <div class="assessor-divider"></div>
+                                        <template if:false={control.isAssessorExpanded}>
+                                            <div class="assessor-toggle-action">
+                                                <lightning-button label="Add Assessor Review" onclick={handleToggleAssessor} data-id={control.id} variant="neutral" icon-name="utility:approval" icon-position="left"></lightning-button>
+                                            </div>
+                                        </template>
+                                        
+                                        <template if:true={control.isAssessorExpanded}>
+                                            <div class="assessor-review-form">
+                                                <h3 class="assessor-title">Assessor Review</h3>
+                                                <div class="user-responses-summary">
+                                                    <h4 class="summary-title">User's Responses</h4>
+                                                    <div class="summary-grid">
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Compliance Rating:</span>
+                                                            <span class="summary-value">{control.complianceRating}</span>
+                                                        </div>
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Self-Assessment Score:</span>
+                                                            <span class="summary-value">{control.selfScore}/5</span>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={control.evidence}>
+                                                        <div class="summary-evidence">
+                                                            <span class="summary-label">Evidence:</span>
+                                                            <p class="summary-evidence-text">{control.evidence}</p>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                
+                                                <div class="assessor-fields">
+                                                    <lightning-slider label="Assessor Score (0-5)" value={control.assessorScore} min="0" max="5" step="0.1" data-field="assessorScore" data-id={control.id} onchange={handleAssessorFieldChange}></lightning-slider>
+                                                    
+                                                    <div class="evidence-field-wrapper">
+                                                        <lightning-textarea label="Assessor Comments" value={control.assessorComments} data-field="assessorComments" data-id={control.id} onchange={handleAssessorFieldChange} placeholder="Provide assessor comments and compliance observations..." rows="5"></lightning-textarea>
+                                                        <lightning-button-icon icon-name="utility:edit_gpt" variant="bare" alternative-text="Generate with AI" title="Generate with AI" data-id={control.id} onclick={handleGenerateAssessorComments} disabled={control.isGeneratingAssessor} class="ai-generate-icon"></lightning-button-icon>
+                                                        <template if:true={control.isGeneratingAssessor}>
+                                                            <div class="ai-spinner-overlay"><lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner></div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="assessor-actions">
+                                                    <lightning-button label="Save Assessor Review" onclick={handleSaveAssessor} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                                    <lightning-button label="Cancel" onclick={handleCancelAssessor} data-id={control.id} variant="neutral"></lightning-button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={control.isExpanded}>
+                                    <div class="expand-action">
+                                        <lightning-button label="Complete Assessment" onclick={handleExpandControl} data-id={control.id} variant="neutral" icon-name="utility:edit" icon-position="left"></lightning-button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:false={hasRespondControls}>
+                        <div class="empty-state">
+                            <p>No controls match the current filters</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+                
+                <lightning-tab label="Recover" value="recover" icon-name="utility:refresh">
+                    <div class="tab-description-card">
+                        <p>Develop and implement activities to maintain resilience and restore any impaired capabilities or services.</p>
+                        <span class="tab-progress">{recoverCompleted} of {recoverTotal} completed</span>
+                    </div>
+                    
+                    <div class="controls-list">
+                        <template for:each={recoverControls} for:item="control">
+                            <div key={control.id} class="control-card">
+                                
+                                <div class="control-header-row">
+                                    <button class="accordion-button" data-id={control.id} onclick={handleToggleAccordion}>
+                                        <lightning-icon icon-name={control.accordionIcon} size="x-small"></lightning-icon>
+                                    </button>
+                                    <span class={control.priorityClass}>{control.priority}</span>
+                                    <span class="control-id">{control.controlId}</span>
+                                    <span class="control-category">{control.category}</span>
+                                    <div class="flex-spacer"></div>
+                                    <lightning-combobox
+                                        value={control.status}
+                                        options={statusOptions}
+                                        data-id={control.id}
+                                        onchange={handleStatusChange}
+                                        class="status-dropdown">
+                                    </lightning-combobox>
+                                    <span class={control.statusBadgeClass}>{control.status}</span>
+                                </div>
+                                
+                                <div class="control-question">
+                                    <lightning-formatted-rich-text value={control.question}></lightning-formatted-rich-text>
+                                </div>
+                                
+                                <template if:true={control.isAccordionOpen}>
+                                    <div class="accordion-content">
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                                <span class="section-title">GUIDANCE NOTES</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.guidanceNotes}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                                <span class="section-title">EVIDENCE REQUIRED</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.evidenceRequired}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <template if:true={control.isExpanded}>
+                                    <div class="control-form">
+                                        <div class="evidence-field-wrapper">
+                                            <lightning-textarea
+                                                label="Evidence Provided"
+                                                value={control.evidence}
+                                                data-field="evidence"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Describe the evidence that demonstrates compliance..."
+                                                rows="4">
+                                            </lightning-textarea>
+                                            <lightning-button-icon
+                                                icon-name="utility:edit_gpt"
+                                                variant="bare"
+                                                alternative-text="Generate with AI"
+                                                title="Generate with AI"
+                                                data-id={control.id}
+                                                onclick={handleGenerateEvidence}
+                                                disabled={control.isGenerating}
+                                                class="ai-generate-icon">
+                                            </lightning-button-icon>
+                                            <template if:true={control.isGenerating}>
+                                                <div class="ai-spinner-overlay">
+                                                    <lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        
+                                        <div class="form-row-double">
+                                            <lightning-combobox
+                                                label="Compliance Rating"
+                                                value={control.complianceRating}
+                                                placeholder="Select rating"
+                                                options={complianceRatingOptions}
+                                                data-field="complianceRating"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                required>
+                                            </lightning-combobox>
+                                            
+                                            <lightning-slider
+                                                label="Self-Assessment Score (0-5)"
+                                                value={control.selfScore}
+                                                min="0"
+                                                max="5"
+                                                step="0.5"
+                                                data-field="selfScore"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}>
+                                            </lightning-slider>
+                                        </div>
+
+                                        <template if:true={control.showNAJustification}>
+                                            <lightning-textarea
+                                                label="Not Applicable Justification"
+                                                value={control.naJustification}
+                                                data-field="naJustification"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Explain why this control is not applicable..."
+                                                rows="3"
+                                                required>
+                                            </lightning-textarea>
+                                        </template>
+
+                                        <div class="control-actions">
+                                            <lightning-button label="Save Assessment" onclick={handleSaveControl} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                            <lightning-button label="Mark N/A" onclick={handleMarkNA} data-id={control.id} variant="neutral"></lightning-button>
+                                            <lightning-button label="Cancel" onclick={handleCancelEdit} data-id={control.id} variant="neutral"></lightning-button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="assessor-section-wrapper">
+                                        <div class="assessor-divider"></div>
+                                        <template if:false={control.isAssessorExpanded}>
+                                            <div class="assessor-toggle-action">
+                                                <lightning-button label="Add Assessor Review" onclick={handleToggleAssessor} data-id={control.id} variant="neutral" icon-name="utility:approval" icon-position="left"></lightning-button>
+                                            </div>
+                                        </template>
+                                        
+                                        <template if:true={control.isAssessorExpanded}>
+                                            <div class="assessor-review-form">
+                                                <h3 class="assessor-title">Assessor Review</h3>
+                                                <div class="user-responses-summary">
+                                                    <h4 class="summary-title">User's Responses</h4>
+                                                    <div class="summary-grid">
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Compliance Rating:</span>
+                                                            <span class="summary-value">{control.complianceRating}</span>
+                                                        </div>
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Self-Assessment Score:</span>
+                                                            <span class="summary-value">{control.selfScore}/5</span>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={control.evidence}>
+                                                        <div class="summary-evidence">
+                                                            <span class="summary-label">Evidence:</span>
+                                                            <p class="summary-evidence-text">{control.evidence}</p>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                
+                                                <div class="assessor-fields">
+                                                    <lightning-slider label="Assessor Score (0-5)" value={control.assessorScore} min="0" max="5" step="0.1" data-field="assessorScore" data-id={control.id} onchange={handleAssessorFieldChange}></lightning-slider>
+                                                    
+                                                    <div class="evidence-field-wrapper">
+                                                        <lightning-textarea label="Assessor Comments" value={control.assessorComments} data-field="assessorComments" data-id={control.id} onchange={handleAssessorFieldChange} placeholder="Provide assessor comments and compliance observations..." rows="5"></lightning-textarea>
+                                                        <lightning-button-icon icon-name="utility:edit_gpt" variant="bare" alternative-text="Generate with AI" title="Generate with AI" data-id={control.id} onclick={handleGenerateAssessorComments} disabled={control.isGeneratingAssessor} class="ai-generate-icon"></lightning-button-icon>
+                                                        <template if:true={control.isGeneratingAssessor}>
+                                                            <div class="ai-spinner-overlay"><lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner></div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="assessor-actions">
+                                                    <lightning-button label="Save Assessor Review" onclick={handleSaveAssessor} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                                    <lightning-button label="Cancel" onclick={handleCancelAssessor} data-id={control.id} variant="neutral"></lightning-button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={control.isExpanded}>
+                                    <div class="expand-action">
+                                        <lightning-button label="Complete Assessment" onclick={handleExpandControl} data-id={control.id} variant="neutral" icon-name="utility:edit" icon-position="left"></lightning-button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:false={hasRecoverControls}>
+                        <div class="empty-state">
+                            <p>No controls match the current filters</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+                
+                <lightning-tab label="Govern" value="govern" icon-name="utility:groups">
+                    <div class="tab-description-card">
+                        <p>Establish and monitor the organization's cybersecurity risk management strategy, expectations, and policy.</p>
+                        <span class="tab-progress">{governCompleted} of {governTotal} completed</span>
+                    </div>
+                    
+                    <div class="controls-list">
+                        <template for:each={governControls} for:item="control">
+                            <div key={control.id} class="control-card">
+                                
+                                <div class="control-header-row">
+                                    <button class="accordion-button" data-id={control.id} onclick={handleToggleAccordion}>
+                                        <lightning-icon icon-name={control.accordionIcon} size="x-small"></lightning-icon>
+                                    </button>
+                                    <span class={control.priorityClass}>{control.priority}</span>
+                                    <span class="control-id">{control.controlId}</span>
+                                    <span class="control-category">{control.category}</span>
+                                    <div class="flex-spacer"></div>
+                                    <lightning-combobox
+                                        value={control.status}
+                                        options={statusOptions}
+                                        data-id={control.id}
+                                        onchange={handleStatusChange}
+                                        class="status-dropdown">
+                                    </lightning-combobox>
+                                    <span class={control.statusBadgeClass}>{control.status}</span>
+                                </div>
+                                
+                                <div class="control-question">
+                                    <lightning-formatted-rich-text value={control.question}></lightning-formatted-rich-text>
+                                </div>
+                                
+                                <template if:true={control.isAccordionOpen}>
+                                    <div class="accordion-content">
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                                <span class="section-title">GUIDANCE NOTES</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.guidanceNotes}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                        <div class="info-section">
+                                            <div class="section-header">
+                                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                                <span class="section-title">EVIDENCE REQUIRED</span>
+                                            </div>
+                                            <div class="section-body">
+                                                <lightning-formatted-rich-text value={control.evidenceRequired}></lightning-formatted-rich-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <template if:true={control.isExpanded}>
+                                    <div class="control-form">
+                                        <div class="evidence-field-wrapper">
+                                            <lightning-textarea
+                                                label="Evidence Provided"
+                                                value={control.evidence}
+                                                data-field="evidence"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Describe the evidence that demonstrates compliance..."
+                                                rows="4">
+                                            </lightning-textarea>
+                                            <lightning-button-icon
+                                                icon-name="utility:edit_gpt"
+                                                variant="bare"
+                                                alternative-text="Generate with AI"
+                                                title="Generate with AI"
+                                                data-id={control.id}
+                                                onclick={handleGenerateEvidence}
+                                                disabled={control.isGenerating}
+                                                class="ai-generate-icon">
+                                            </lightning-button-icon>
+                                            <template if:true={control.isGenerating}>
+                                                <div class="ai-spinner-overlay">
+                                                    <lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        
+                                        <div class="form-row-double">
+                                            <lightning-combobox
+                                                label="Compliance Rating"
+                                                value={control.complianceRating}
+                                                placeholder="Select rating"
+                                                options={complianceRatingOptions}
+                                                data-field="complianceRating"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                required>
+                                            </lightning-combobox>
+                                            
+                                            <lightning-slider
+                                                label="Self-Assessment Score (0-5)"
+                                                value={control.selfScore}
+                                                min="0"
+                                                max="5"
+                                                step="0.5"
+                                                data-field="selfScore"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}>
+                                            </lightning-slider>
+                                        </div>
+
+                                        <template if:true={control.showNAJustification}>
+                                            <lightning-textarea
+                                                label="Not Applicable Justification"
+                                                value={control.naJustification}
+                                                data-field="naJustification"
+                                                data-id={control.id}
+                                                onchange={handleFieldChange}
+                                                placeholder="Explain why this control is not applicable..."
+                                                rows="3"
+                                                required>
+                                            </lightning-textarea>
+                                        </template>
+
+                                        <div class="control-actions">
+                                            <lightning-button label="Save Assessment" onclick={handleSaveControl} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                            <lightning-button label="Mark N/A" onclick={handleMarkNA} data-id={control.id} variant="neutral"></lightning-button>
+                                            <lightning-button label="Cancel" onclick={handleCancelEdit} data-id={control.id} variant="neutral"></lightning-button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="assessor-section-wrapper">
+                                        <div class="assessor-divider"></div>
+                                        <template if:false={control.isAssessorExpanded}>
+                                            <div class="assessor-toggle-action">
+                                                <lightning-button label="Add Assessor Review" onclick={handleToggleAssessor} data-id={control.id} variant="neutral" icon-name="utility:approval" icon-position="left"></lightning-button>
+                                            </div>
+                                        </template>
+                                        
+                                        <template if:true={control.isAssessorExpanded}>
+                                            <div class="assessor-review-form">
+                                                <h3 class="assessor-title">Assessor Review</h3>
+                                                <div class="user-responses-summary">
+                                                    <h4 class="summary-title">User's Responses</h4>
+                                                    <div class="summary-grid">
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Compliance Rating:</span>
+                                                            <span class="summary-value">{control.complianceRating}</span>
+                                                        </div>
+                                                        <div class="summary-item">
+                                                            <span class="summary-label">Self-Assessment Score:</span>
+                                                            <span class="summary-value">{control.selfScore}/5</span>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={control.evidence}>
+                                                        <div class="summary-evidence">
+                                                            <span class="summary-label">Evidence:</span>
+                                                            <p class="summary-evidence-text">{control.evidence}</p>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                
+                                                <div class="assessor-fields">
+                                                    <lightning-slider label="Assessor Score (0-5)" value={control.assessorScore} min="0" max="5" step="0.1" data-field="assessorScore" data-id={control.id} onchange={handleAssessorFieldChange}></lightning-slider>
+                                                    
+                                                    <div class="evidence-field-wrapper">
+                                                        <lightning-textarea label="Assessor Comments" value={control.assessorComments} data-field="assessorComments" data-id={control.id} onchange={handleAssessorFieldChange} placeholder="Provide assessor comments and compliance observations..." rows="5"></lightning-textarea>
+                                                        <lightning-button-icon icon-name="utility:edit_gpt" variant="bare" alternative-text="Generate with AI" title="Generate with AI" data-id={control.id} onclick={handleGenerateAssessorComments} disabled={control.isGeneratingAssessor} class="ai-generate-icon"></lightning-button-icon>
+                                                        <template if:true={control.isGeneratingAssessor}>
+                                                            <div class="ai-spinner-overlay"><lightning-spinner alternative-text="Generating..." size="small"></lightning-spinner></div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="assessor-actions">
+                                                    <lightning-button label="Save Assessor Review" onclick={handleSaveAssessor} data-id={control.id} variant="brand" icon-name="utility:save"></lightning-button>
+                                                    <lightning-button label="Cancel" onclick={handleCancelAssessor} data-id={control.id} variant="neutral"></lightning-button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={control.isExpanded}>
+                                    <div class="expand-action">
+                                        <lightning-button label="Complete Assessment" onclick={handleExpandControl} data-id={control.id} variant="neutral" icon-name="utility:edit" icon-position="left"></lightning-button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:false={hasGovernControls}>
+                        <div class="empty-state">
+                            <p>No controls match the current filters</p>
+                        </div>
+                    </template>
+                </lightning-tab>
+
+            </lightning-tabset>
+        </div>
+    </div>
+</template>

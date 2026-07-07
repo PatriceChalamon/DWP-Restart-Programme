@@ -1,0 +1,54 @@
+@media print {
+    .hmrc-language-select {
+        font-size: 14pt;
+        line-height: 1.2
+    }
+}
+
+.hmrc-language-select:after {
+    clear: both;
+    content: "";
+    display: block
+}
+
+.hmrc-language-select__list {
+    float: right;
+    margin-top: 1em;
+    text-align: right
+}
+
+.hmrc-language-select__list-item {
+    display: inline-block
+}
+
+.hmrc-language-select__list-item:first-child:after {
+    border-right: .09375em solid #0b0c0c;
+    content: "";
+    display: inline-block;
+    height: 1em;
+    position: relative;
+    top: .1875em
+}
+
+.hmrc-language-select__list-item [aria-current],.hmrc-language-select__list-item a {
+    padding: .3125em
+}
+
+.govuk-width-container{
+    --govuk-frontend-version: "4.8.0";
+    text-size-adjust: 100%;
+    max-width: 960px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.sf-langiage-toggle-text{
+    --govuk-frontend-version: "4.8.0";
+    text-size-adjust: 100%;
+    font-family: GDS Transport,arial,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.25;
+    padding: .3125em;
+}

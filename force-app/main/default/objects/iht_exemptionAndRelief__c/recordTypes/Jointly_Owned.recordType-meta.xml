@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Jointly_Owned</fullName>
+    <active>true</active>
+    <description>Exemptions or Relief that is against a Jointly Owned asset</description>
+    <label>Jointly Owned</label>
+    <picklistValues>
+        <picklist>Iht_TypeOfReliefClaimed__c</picklist>
+        <values>
+            <fullName>Assets held in trust to which the spouse or civil partner who died first was entitled to benefit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gift or other transfer of value made within 7 years of the death of the spouse or civil partner who died first</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gifts with reservation made by the spouse or civil partner who died first</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jointly owned assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legacy or asset passing under the will or intestacy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liabilities against jointly owned assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relief and exemptions against jointly owned assets</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Started</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

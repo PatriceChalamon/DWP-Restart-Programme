@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Deceased__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Creates a relationship between the Contact record for the Deceased and the IHT Submission record.</description>
+    <inlineHelpText>The Contact record for the Deceased.</inlineHelpText>
+    <label>Deceased</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Submitted Estates</relationshipLabel>
+    <relationshipName>Submitted_Estates</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

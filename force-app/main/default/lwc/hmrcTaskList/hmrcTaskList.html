@@ -1,0 +1,43 @@
+<template>
+    <div class="govuk-width-container">
+        <h1 class="govuk-heading-l">Check Progress of your Tasks</h1>
+        
+        <p class="govuk-body">There are {completedCount} tasks completed, out of {totalCount} tasks in total.</p>
+
+        <div class="table-container">
+            <table class="govuk-table">
+                <thead class="govuk-table__head">
+                    <tr class="govuk-table__row">
+                        <th scope="col" class="govuk-table__header">Subject</th>
+                        <th scope="col" class="govuk-table__header">Priority</th>
+                        <th scope="col" class="govuk-table__header">Due Date</th>
+                        <th scope="col" class="govuk-table__header">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                    <template if:true={tasks}>
+                        <template for:each={tasks} for:item="taskRec">
+                            <tr key={taskRec.Id} class="govuk-table__row">
+                                <td class="govuk-table__cell">
+                                    <a href="#" class="govuk-link" onclick={navigateToTaskDetail} data-id={taskRec.Id}>
+                                        {taskRec.Subject}
+                                    </a>
+                                </td>
+                                <td class="govuk-table__cell">{taskRec.Priority}</td>
+                                <td class="govuk-table__cell">{taskRec.FormattedDate}</td>
+                                <td class="govuk-table__cell">
+                                    <strong class={taskRec.StatusClass}>{taskRec.Status}</strong>
+                                </td>
+                            </tr>
+                        </template>
+                    </template>
+                    <template if:true={error}>
+                        <tr class="govuk-table__row">
+                            <td colspan="4" class="govuk-table__cell">There was an error loading the task data.</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

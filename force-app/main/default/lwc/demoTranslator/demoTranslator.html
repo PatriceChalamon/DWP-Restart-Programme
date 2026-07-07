@@ -1,0 +1,17 @@
+<template>
+    <div class="slds-p-around_small">
+        <lightning-button 
+            variant="brand" 
+            label="Cymraeg (Welsh)" 
+            title="Translate to Welsh" 
+            onclick={handleClick} 
+            is-loading={isLoading}>
+        </lightning-button>
+
+        <template if:true={translatedText}>
+            <div class="slds-m-top_small slds-text-body_small slds-text-color_success">
+                <strong>Result:</strong> {translatedText}
+            </div>
+        </template>
+    </div>
+</template>

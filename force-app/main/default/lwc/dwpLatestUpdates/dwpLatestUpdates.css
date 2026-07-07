@@ -1,0 +1,81 @@
+/* Outer — same envelope as other components */
+.dwp-updates {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+    font-family: "GDS Transport", arial, sans-serif;
+}
+
+/* Inner — white background, matches card width */
+.dwp-updates__inner {
+    padding: 20px 0;
+}
+
+/* Centred section heading */
+.dwp-updates__heading {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.09375;
+    color: #0b0c0c;
+    text-align: center;
+    margin: 0 0 30px;
+}
+
+/* Two-column grid */
+.dwp-updates__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Article */
+.dwp-updates__article-title {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.31579;
+    color: #0b0c0c;
+    margin: 0 0 10px;
+}
+
+.dwp-updates__body {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #0b0c0c;
+    margin: 0 0 15px;
+}
+
+.dwp-updates__link {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1rem;
+    color: #1d70b8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.dwp-updates__link:hover {
+    color: #003078;
+}
+
+.dwp-updates__link:focus {
+    outline: 3px solid #fd0;
+    outline-offset: 2px;
+    background-color: #fd0;
+    color: #0b0c0c;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .dwp-updates__grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .dwp-updates__inner {
+        padding: 24px 0;
+    }
+}

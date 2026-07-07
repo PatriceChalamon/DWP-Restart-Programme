@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>IHT Timeslot Picker</masterLabel>
+    <description>Custom Salesforce Scheduler timeslot picker using the GOV.UK Design System. Fetches live availability via the Scheduler API and fires a slotselect event on selection.</description>
+
+    <targets>
+        <target>lightning__FlowScreen</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="workTypeGroupId"     type="String"  label="Work Type Group Id"    description="18-character Id of the Work Type Group." />
+            <property name="territoryId"         type="String"  label="Service Territory Id"  description="18-character Id of the Service Territory." />
+            <property name="startTime"           type="String"  label="Search Start Time"     description="ISO 8601 format: yyyy-MM-ddTHH:mm:ssZ" />
+            <property name="endTime"             type="String"  label="Search End Time"       description="ISO 8601 format: yyyy-MM-ddTHH:mm:ssZ" />
+            <property name="accountId"           type="String"  label="Account Id"            description="18-character Id of the Account (customer)." />
+            <property name="requiredResourceIds" type="String"  label="Required Resource Ids" description="Comma-separated list of resource Ids (optional)." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

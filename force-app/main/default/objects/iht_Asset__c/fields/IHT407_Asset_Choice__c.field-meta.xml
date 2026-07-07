@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IHT407_Asset_Choice__c</fullName>
+    <label>ZZ IHT407_Asset_Choice</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Jewellery</fullName>
+                <default>false</default>
+                <label>Jewellery</label>
+            </value>
+            <value>
+                <fullName>Vehicles, Boats and Aircraft</fullName>
+                <default>false</default>
+                <label>Vehicles, Boats and Aircraft</label>
+            </value>
+            <value>
+                <fullName>Antiques, Works of Art or Collections</fullName>
+                <default>false</default>
+                <label>Antiques, Works of Art or Collections</label>
+            </value>
+            <value>
+                <fullName>Other Household and Personal Goods</fullName>
+                <default>false</default>
+                <label>Other Household and Personal Goods</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

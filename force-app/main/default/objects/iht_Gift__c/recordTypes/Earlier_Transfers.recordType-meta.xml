@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Earlier_Transfers</fullName>
+    <active>true</active>
+    <description>Gifts to be recorded that were from an Earlier Transfer</description>
+    <label>Earlier Transfers</label>
+    <picklistValues>
+        <picklist>iht_DidThisTransferCreateATrust__c</picklist>
+        <values>
+            <fullName>Transfer additional assets to an existing trust or settlement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer to create a trust or settlement</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_TypeOfExemptionOrReliefOrganisation__c</picklist>
+        <values>
+            <fullName>Agricultural%2C business or woodland relief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Annual Exemption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diplomatic and consular immunity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal expenditure out of income</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_recipientType__c</picklist>
+        <values>
+            <fullName>Charity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Individual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Organisation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_reliefOrExemptionClaimed__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_typeOfExemptionOrReliefTrust__c</picklist>
+        <values>
+            <fullName>Agricultural%2C business or woodland relief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Annual Exemption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Charity allowance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Conditional exemption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maintenance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal expenditure out of income</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spouse%2FCivil Partner exemption</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_typeOfExemptionOrRelief__c</picklist>
+        <values>
+            <fullName>Agricultural%2C business or woodland relief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Annual Exemption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diplomatic and consular immunity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In consideration of marriage or registration of civil partnership</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maintenance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal expenditure out of income</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Small gift allowance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spouse%2FCivil Partner exemption</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

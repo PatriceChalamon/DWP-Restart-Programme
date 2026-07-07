@@ -1,0 +1,15 @@
+.faq-container {
+    background-color: #ffffff;
+}
+
+.faq-answer {
+    padding: 0.5rem;
+    color: #3e3e3c;
+    line-height: 1.5;
+    border-left: 4px solid #00728e; /* Matching your table header color */
+    background-color: #f3f3f3;
+}
+
+.slds-accordion__summary-heading {
+    font-weight: bold;
+}

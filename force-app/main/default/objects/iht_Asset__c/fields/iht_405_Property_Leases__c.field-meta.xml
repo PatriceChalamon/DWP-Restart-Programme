@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_405_Property_Leases__c</fullName>
+    <inlineHelpText>If the property was let out by the deceased, you must provide
+a copy of the lease, sublease, business or agricultural tenancy agreement. If the following
+information is not contained in the lease, sublease and so on, or if there is no written
+agreement, please enter in this column:
+• date the tenancy/lease began
+• date the tenancy is due to end
+• what rent is payable and whether the rent can be reviewed
+• who is responsible for the outgoings on the property
+• name of the tenant</inlineHelpText>
+    <label>ZZ Property Leases</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Thames Valley Service Card</masterLabel>
+    <description>Modern service card component for Thames Valley Police Experience Cloud portals</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="title" type="String" label="Title" description="Card title" required="true"/>
+            <property name="description" type="String" label="Description" description="Card description text"/>
+            <property name="imageUrl" type="String" label="Image URL" description="URL for the card image"/>
+            <property name="ctaLabel" type="String" label="CTA Button Label" default="Learn more" description="Call-to-action button text"/>
+            <property name="ctaUrl" type="String" label="CTA URL" description="URL or page name for navigation"/>
+            <property name="badgeText" type="String" label="Badge Text" description="Optional badge text (e.g., 'ONLINE SERVICE')"/>
+            <property name="badgeVariant" type="String" label="Badge Color" default="inverse" description="Badge color: inverse, success, warning, error" datasource="inverse,success,warning,error"/>
+            <property name="category" type="String" label="Category" description="Category label displayed above title"/>
+            <property name="variant" type="String" label="Card Variant" default="standard" description="Visual variant: standard, featured, compact" datasource="standard,featured,compact"/>
+            <property name="iconName" type="String" label="Icon Name" description="Lightning icon name (e.g., standard:article) - used instead of image"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

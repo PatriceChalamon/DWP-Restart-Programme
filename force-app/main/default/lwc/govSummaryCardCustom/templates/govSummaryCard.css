@@ -1,0 +1,194 @@
+:host {
+    --column-width:30%;
+}
+@font-face {
+    font-family: "GDS Transport";
+    src: url(/sfsites/c/resource/light_94a07e06a1_v2) format("woff2"), url(/sfsites/c/resource/light_f591b13f7d_v2) format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: fallback
+}
+
+@font-face {
+    font-family: "GDS Transport";
+    src: url(/sfsites/c/resource/bold_b542beb274_v2) format("woff2"), url(/sfsites/c/resource/bold_affa96571d_v2) format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: fallback
+}
+h2 {
+    display: block;
+    font-size: 1.5em;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+}
+.govuk-summary-list {
+    font-family: GDS Transport,arial,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: #0b0c0c;
+    margin: 0 0 20px;
+}
+.govuk-summary-list__row {
+    border-bottom: 1px solid rgb(177, 180, 182);
+}
+.govuk-summary-list__key {
+    margin-bottom: 5px;
+    font-weight: 700;
+    overflow-wrap: break-word;
+}
+
+.govuk-summary-card {
+    margin-bottom: 20px;
+    border: 1px solid #b1b4b6;
+}
+.govuk-summary-card__title-wrapper {
+    padding: 15px;
+    border-bottom: 1px solid #0000;
+    background-color: #f3f2f1;
+}
+
+.govuk-summary-card__title {
+    font-family: GDS Transport,arial,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: #0b0c0c;
+    margin: 5px 20px 10px 0;
+}
+.govuk-summary-card__content {
+    padding: 15px 15px 0;
+}
+.govuk-summary-card__actions {
+    font-size: 1rem;
+    line-height: 1.25;
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    margin: 5px 0;
+    padding: 0;
+    list-style: none;
+}
+.govuk-summary-card__action {
+    display: inline;
+    margin: 0 10px 0 0;
+    padding-right: 10px;
+    border-right: 1px solid #b1b4b6;
+}
+.govuk-summary-card__action:last-child {
+    margin: 0;
+    padding-right: 0;
+    border-right: none;
+}
+.govuk-summary-list__row {
+    border-bottom: 1px solid #b1b4b6;
+}
+.govuk-summary-list__row:last-of-type {
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+/* Links */
+.govuk-link:active, .govuk-link:focus {
+    color: #0b0c0c;
+}
+.govuk-link:hover {
+    color: #003078;
+}
+.govuk-link:link {
+    color: #1d70b8;
+}
+.govuk-link:hover {
+    text-decoration-thickness: max(3px,0.1875rem,0.12em);
+    -webkit-text-decoration-skip-ink: none;
+    text-decoration-skip-ink: none;
+    -webkit-text-decoration-skip: none;
+    text-decoration-skip: none;
+}
+.govuk-link {
+    font-family: GDS Transport,arial,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-decoration: underline;
+    text-decoration-thickness: max(1px,0.0625rem);
+    text-underline-offset: 0.1578em;
+}
+.govuk-summary-list__key,
+.govuk-summary-list__value,
+.govuk-summary-list__actions {
+    border-bottom: none;
+}
+
+@media (min-width: 40.0625em){
+    .govuk-summary-list {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        font-size: 1.1875rem;
+        line-height: 1.31579;
+    }
+    .govuk-summary-list__row {
+        display: table-row;
+    }
+    .govuk-summary-list__key {
+        width: 30%;
+    }
+    .govuk-summary-card {
+        margin-bottom: 30px;
+    }
+    .govuk-summary-card__title-wrapper {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        padding: 15px 20px;
+    }
+    .govuk-summary-card__title {
+        margin-bottom: 5px;
+        font-size: 1.1875rem;
+        line-height: 1.31579;
+    }
+    .govuk-summary-card__content {
+        padding: 15px 20px;
+    }
+    .govuk-summary-list__actions, 
+    .govuk-summary-list__key, 
+    .govuk-summary-list__value {
+        display: table-cell;
+        padding-top: 10px;
+        padding-right: 20px;
+        padding-bottom: 10px;
+    }
+}
+@media (min-width: 40.0625em) {
+    .govuk-summary-list__key {
+      width: 30%;
+    }
+}
+@media (min-width: 40.0625em) {
+    .govuk-summary-list__value {
+      width: 50%;
+    }
+}
+@media (min-width: 40.0625em) {
+    .govuk-summary-list__value:last-child {
+        width: 70%;
+    }
+}
+@media (min-width: 40.0625em) {
+    .govuk-summary-list__actions {
+        width: 20%;
+        padding-right: 0;
+        text-align: right;
+    }
+}

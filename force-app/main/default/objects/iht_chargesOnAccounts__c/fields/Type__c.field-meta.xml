@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <description>The type of charge on the account; used to understand origination of the charge.</description>
+    <inlineHelpText>The type of charge on the account, for example &apos;Penalty&apos;, &apos;Interest Charge&apos;.</inlineHelpText>
+    <label>Type</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Correction</fullName>
+                <default>false</default>
+                <label>Correction</label>
+            </value>
+            <value>
+                <fullName>Inheritance Tax Calculation</fullName>
+                <default>false</default>
+                <label>Inheritance Tax Calculation</label>
+            </value>
+            <value>
+                <fullName>Interest Charge</fullName>
+                <default>false</default>
+                <label>Interest Charge</label>
+            </value>
+            <value>
+                <fullName>Penalty</fullName>
+                <default>false</default>
+                <label>Penalty</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

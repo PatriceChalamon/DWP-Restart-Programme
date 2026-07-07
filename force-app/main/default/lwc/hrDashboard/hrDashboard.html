@@ -1,0 +1,33 @@
+<template>
+    <div class="slds-var-m-around_medium">
+        <div class="slds-grid slds-wrap slds-gutters">
+            <template for:each={tileData} for:item="tile">
+                <div key={tile.title} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-var-m-bottom_medium">
+                    <article class="custom-tile slds-box slds-box_small white-bg">
+                        <div class="slds-var-m-bottom_small">
+                            <lightning-icon 
+                                icon-name={tile.icon} 
+                                size="medium" 
+                                class="custom-icon-container">
+                            </lightning-icon>
+                        </div>
+                        
+                        <h2 class="slds-text-heading_small slds-truncate title-text" title={tile.title}>
+                            <strong>{tile.title}</strong>
+                        </h2>
+                        
+                        <p class="slds-var-m-vertical_small subtitle-text">
+                            {tile.subtitle}
+                        </p>
+
+                        <ul class="slds-list_dotted bullet-list">
+                            <template for:each={tile.bullets} for:item="bullet">
+                                <li key={bullet} class="slds-var-m-bottom_xx-small">{bullet}</li>
+                            </template>
+                        </ul>
+                    </article>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

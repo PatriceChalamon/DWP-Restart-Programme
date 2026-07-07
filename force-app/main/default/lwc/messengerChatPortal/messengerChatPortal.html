@@ -1,0 +1,300 @@
+<template>
+    <div class={portalContainerClass}>
+
+        <!-- ═══════════════════════════════════════════════════════
+             TRIAGE / MODE-SELECTION OVERLAY
+        ═══════════════════════════════════════════════════════ -->
+        <div if:true={showEmergencyTriage} class="portal-triage-overlay">
+            <div class="triage-card">
+                <div class="triage-logo-row">
+                    <img src="https://res.cloudinary.com/dqevjbera/image/upload/v1770981533/hmrc_htgpdr.jpg"
+                         alt="DWP" class="triage-logo" />
+                </div>
+                <h2 class="triage-title">Using AI for the Department of Work and Pensions</h2>
+                <p class="triage-intro">Before you continue, please be aware:</p>
+                <ul class="triage-list">
+                    <li>Hope will act as a hiring manager, asking you realistic questions tailored to the job you want.</li>
+                    <li>This is a safe, judgment-free space to practice your answers and build your confidence.</li>
+                    <li>After the simulation, Hope will provide constructive, actionable feedback to help you improve.</li>
+                    <li>Your responses are processed securely and are strictly for your personal development—they do not affect your DWP claims.</li>
+                </ul>
+
+                <!-- Mode picker -->
+                <p class="triage-mode-label">How would you like to interact with Hope today?</p>
+                <div class="triage-mode-row">
+                    <button class="triage-mode-btn triage-mode-btn--chat" onclick={handleTriageChat}>
+                        <span class="triage-mode-icon">💬</span>
+                        <span class="triage-mode-name">Chat</span>
+                        <span class="triage-mode-desc">Type your messages</span>
+                    </button>
+                    <button class="triage-mode-btn triage-mode-btn--voice" onclick={handleTriageVoice}>
+                        <span class="triage-mode-icon">🎤</span>
+                        <span class="triage-mode-name">Voice</span>
+                        <span class="triage-mode-desc">Speak with Hope</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SPLIT-SCREEN PORTAL
+        ═══════════════════════════════════════════════════════ -->
+        <template if:false={showEmergencyTriage}>
+
+            <!-- ─── LEFT COLUMN  ≈ 60% — Chat transcript ─── -->
+            <div class="portal-left">
+
+                <!-- Header -->
+                <div class="portal-header" style={headerStyle}>
+                    <div class="portal-header-title">
+                        <img src="https://res.cloudinary.com/dqevjbera/image/upload/v1770981533/hmrc_htgpdr.jpg"
+                             alt="DWP" class="portal-header-logo" />
+                        <div class="portal-header-text">
+                            <span class="portal-header-name">{agentName}</span>
+                            <span class="portal-header-sub">Department of Work and Pensions guidance and service support</span>
+                        </div>
+                    </div>
+                    <div class="portal-header-actions">
+                        <button class="portal-action-btn" onclick={toggleOptionsMenu} title="Options">
+                            <lightning-icon icon-name="utility:threedots" size="x-small" variant="inverse"></lightning-icon>
+                        </button>
+                        <button class="portal-action-btn" onclick={showEndChatConfirmation} title="End chat">
+                            <lightning-icon icon-name="utility:close" size="x-small" variant="inverse"></lightning-icon>
+                        </button>
+                        <template if:true={showOptionsMenu}>
+                            <div class="options-menu">
+                                <ul>
+                                    <li onclick={handleSwitchMode}>
+                                        <lightning-icon icon-name={switchModeIcon} size="x-small"></lightning-icon>
+                                        <span>{switchModeText}</span>
+                                    </li>
+                                    <li onclick={handleToggleTheme}>
+                                        <lightning-icon icon-name={themeIcon} size="x-small"></lightning-icon>
+                                        <span>{themeMenuText}</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Message list — always visible in both modes -->
+                <div class="portal-messages">
+                    <template for:each={formattedMessages} for:item="message">
+                        <div key={message.id} class={message.cssClass} data-id={message.id}>
+                            <template if:true={message.isAgentMessage}>
+                                <div class="bot-message-container">
+                                    <div class="bot-icon-container">
+                                        <lightning-icon icon-name="utility:agent_astro" size="small"></lightning-icon>
+                                    </div>
+                                    <div class="message-content">
+                                        <template if:true={message.isTypingMessage}>
+                                            <p data-text={message.text}>{message.text}</p>
+                                        </template>
+                                        <template if:false={message.isTypingMessage}>
+                                            <template if:true={message.rawHtml}>
+                                                <div lwc:dom="manual" data-id={message.id} class="lwc-manual-render"></div>
+                                            </template>
+                                            <template if:false={message.rawHtml}>
+                                                <p>{message.text}</p>
+                                            </template>
+                                        </template>
+                                        <template if:true={message.hasThinkingProcess}>
+                                            <div class="thinking-process-container">
+                                                <div class="thinking-process-toggle" onclick={toggleThinkingProcess} data-id={message.id}>
+                                                    <lightning-icon icon-name="utility:chevronright" size="xx-small" class="thinking-toggle-icon"></lightning-icon>
+                                                    <span>My thought process...</span>
+                                                </div>
+                                                <div class="thinking-process-content" data-id={message.id}>
+                                                    <p>{message.thinkingProcess}</p>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                            <template if:false={message.isAgentMessage}>
+                                <div class="message-container user-message-wrap">
+                                    <div class="message-content user-bubble" style={userMessageStyle}>
+                                        <template if:true={message.attachedFile}>
+                                            <div class="message-file-attachment">
+                                                <template if:true={message.attachedFile.isImage}>
+                                                    <img src={message.attachedFile.dataUrl} alt="Attached image" class="message-attached-image" />
+                                                </template>
+                                                <template if:false={message.attachedFile.isImage}>
+                                                    <div class="message-file-info">
+                                                        <lightning-icon icon-name="utility:file" size="small"></lightning-icon>
+                                                        <span class="file-name">{message.attachedFile.name}</span>
+                                                        <span class="file-size">({message.attachedFile.sizeFormatted})</span>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:true={message.text}>
+                                            <p>{message.text}</p>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                            <span class="timestamp">{message.timestamp}</span>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- ── CHAT MODE: normal text input ── -->
+                <template if:false={isVoiceMode}>
+                    <div class="portal-input-area">
+                        <template if:true={attachedFile}>
+                            <div class="attached-file-preview">
+                                <div class="file-preview-content">
+                                    <template if:true={attachedFile.isImage}>
+                                        <img src={attachedFile.dataUrl} alt="Attached image" class="attached-image-preview" />
+                                    </template>
+                                    <template if:false={attachedFile.isImage}>
+                                        <div class="file-icon-preview">
+                                            <lightning-icon icon-name="utility:file" size="medium"></lightning-icon>
+                                        </div>
+                                    </template>
+                                </div>
+                                <button class="remove-file-button" onclick={handleRemoveFile} title="Remove file">
+                                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                        <div class="input-container">
+                            <input type="file" class="file-input-hidden" onchange={handleFileSelect} accept="image/*,.pdf,.doc,.docx,.txt" />
+                            <div class="textarea-wrapper">
+                                <button class="attach-file-button-inside" onclick={handleAttachFile} title="Attach file" disabled={isInputDisabled}>
+                                    <lightning-icon icon-name="utility:add" size="x-small"></lightning-icon>
+                                </button>
+                                <textarea
+                                    class="message-textarea"
+                                    placeholder={inputPlaceholder}
+                                    onkeydown={handleKeyPress}
+                                    onkeyup={handleMessageChange}
+                                    disabled={isInputDisabled}
+                                ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- ── VOICE MODE: locked status strip instead of textarea ── -->
+                <template if:true={isVoiceMode}>
+                    <div class="voice-input-strip">
+                        <div class={voiceStripDotClass}></div>
+                        <span class={voiceStripTextClass}>{voiceStatusText}</span>
+                    </div>
+                </template>
+
+            </div>
+            <!-- END portal-left -->
+
+            <!-- ─── RIGHT COLUMN  ≈ 40% — Avatar + voice controls ─── -->
+            <div class="portal-right">
+                <div class="avatar-panel">
+
+                    <!-- Status badge row -->
+                    <div class="avatar-status-row">
+                        <span class="avatar-agent-name">{agentName}</span>
+                        <span class={avatarStatusBadgeClass}>{avatarStatusLabel}</span>
+                    </div>
+
+                    <!-- Avatar visual stage -->
+                    <div class={avatarStageClass}>
+
+                        <!-- Idle: static image (no video) -->
+                        <template if:false={isSpeaking}>
+                            <div class="avatar-frame avatar-frame--idle">
+                                <template if:true={avatarStaticSrc}>
+                                    <img class="avatar-img" src={avatarStaticSrc} alt="Agent avatar" />
+                                </template>
+                                <template if:false={avatarStaticSrc}>
+                                    <div class="avatar-placeholder avatar-placeholder--idle">
+                                        <div class="av-ph-head"></div>
+                                        <div class="av-ph-body"></div>
+                                        <div class="av-ph-shine"></div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- Speaking: video plays only when agent is responding -->
+                        <template if:true={isSpeaking}>
+                            <div class="avatar-frame avatar-frame--speaking">
+                                <template if:true={avatarSpeakingSrc}>
+                                    <video class="avatar-video" src={avatarSpeakingSrc} autoplay loop muted playsinline aria-label="Avatar speaking animation"></video>
+                                </template>
+                                <template if:false={avatarSpeakingSrc}>
+                                    <div class="avatar-placeholder avatar-placeholder--speaking">
+                                        <div class="av-ph-head"></div>
+                                        <div class="av-ph-body"></div>
+                                        <div class="av-ph-shine"></div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <div class="avatar-ring avatar-ring--1"></div>
+                        <div class="avatar-ring avatar-ring--2"></div>
+                        <div class="avatar-ring avatar-ring--3"></div>
+
+                    </div>
+
+                    <!-- Speaking waveform -->
+                    <div class="avatar-waveform" if:true={isSpeaking} aria-hidden="true">
+                        <span class="waveform-bar"></span>
+                        <span class="waveform-bar"></span>
+                        <span class="waveform-bar"></span>
+                        <span class="waveform-bar"></span>
+                        <span class="waveform-bar"></span>
+                        <span class="waveform-bar"></span>
+                        <span class="waveform-bar"></span>
+                    </div>
+
+                    <!-- CHAT MODE: idle caption -->
+                    <template if:false={isVoiceMode}>
+                        <p class="avatar-idle-caption" if:false={isSpeaking}>
+                            <lightning-icon icon-name="utility:agent_astro" size="x-small" class="avatar-idle-icon"></lightning-icon>
+                            Awaiting your message
+                        </p>
+                    </template>
+
+                    <!-- VOICE MODE: controls live here in the right panel -->
+                    <template if:true={isVoiceMode}>
+                        <div class="voice-controls-panel">
+                            <div class="voice-action-buttons">
+                                <button if:true={isSpeaking} onclick={handleContinueSpeaking} class="voice-action-button voice-continue-button">
+                                    <lightning-icon icon-name="utility:unmuted" size="small"></lightning-icon>
+                                    <span>Skip</span>
+                                </button>
+                                <button if:true={showMuteButton} onclick={handleToggleMicrophone} class="voice-action-button voice-mute-button" title={muteButtonText}>
+                                    <lightning-icon icon-name={muteIcon} size="small"></lightning-icon>
+                                    <span>{muteButtonText}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+            </div>
+            <!-- END portal-right -->
+
+        </template>
+
+        <!-- End-chat confirmation modal -->
+        <template if:true={showEndChatModal}>
+            <div class="modal-backdrop">
+                <div class="modal-content">
+                    <div class="modal-title">End Chat</div>
+                    <p>Are you sure you want to end this chat session?</p>
+                    <div class="modal-actions">
+                        <button class="modal-button cancel-button" onclick={cancelEndChat}>Cancel</button>
+                        <button class="modal-button confirm-button" onclick={endChat}>End Chat</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

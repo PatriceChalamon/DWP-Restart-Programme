@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Has_Declared__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Whether the user has declared the estate submission or not</description>
+    <label>Has Declared</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

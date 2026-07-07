@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Default</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="title"    type="String" label="Title"    default="Get work that works for you" />
+            <property name="subtitle" type="String" label="Subtitle" default="Build skills, gain experience and find opportunities today." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

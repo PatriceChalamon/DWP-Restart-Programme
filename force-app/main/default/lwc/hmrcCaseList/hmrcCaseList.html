@@ -1,0 +1,45 @@
+<template>
+    <div class="govuk-width-container">
+        <h1 class="govuk-heading-l">Check Progress of your Cases</h1>
+        
+        <p class="govuk-body">There are {completedCount} case completed, out of {totalCount} cases in total.</p>
+
+        <div class="table-container">
+            <table class="govuk-table">
+                <thead class="govuk-table__head">
+                    <tr class="govuk-table__row">
+                        <th scope="col" class="govuk-table__header">Case Number</th>
+                        <th scope="col" class="govuk-table__header">Contact</th>
+                        <th scope="col" class="govuk-table__header">Subject</th>
+                        <th scope="col" class="govuk-table__header">Date</th>
+                        <th scope="col" class="govuk-table__header">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                    <template if:true={cases}>
+                        <template for:each={cases} for:item="caseRec">
+                            <tr key={caseRec.Id} class="govuk-table__row">
+                                <td class="govuk-table__cell">
+                                    <a href="#" class="govuk-link" onclick={navigateToCaseDetail} data-id={caseRec.Id}>
+                                        {caseRec.CaseNumber}
+                                    </a>
+                                </td>
+                                <td class="govuk-table__cell">{caseRec.ContactName}</td>
+                                <td class="govuk-table__cell">{caseRec.Subject}</td>
+                                <td class="govuk-table__cell">{caseRec.FormattedDate}</td>
+                                <td class="govuk-table__cell">
+                                    <strong class={caseRec.StatusClass}>{caseRec.Status}</strong>
+                                </td>
+                            </tr>
+                        </template>
+                    </template>
+                    <template if:true={error}>
+                        <tr class="govuk-table__row">
+                            <td colspan="5" class="govuk-table__cell">There was an error loading the case data.</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

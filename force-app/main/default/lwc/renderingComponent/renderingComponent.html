@@ -1,0 +1,15 @@
+<template>
+    <template lwc:if={isBlue}>
+        <p style="color: blue;">Blue text!</p>
+    </template>
+    <template lwc:elseif={isRed}>
+        <p style="color: red;">Red text!</p>
+    </template>
+    <template lwc:elseif={isGreen}>
+        <p style="color: green;">Green text!</p>
+        <p lwc:if={isOrange} style="color: orange;">This is an orange text!</p>
+    </template>
+    <template lwc:else>
+        <p>Default text</p>
+    </template>
+</template>

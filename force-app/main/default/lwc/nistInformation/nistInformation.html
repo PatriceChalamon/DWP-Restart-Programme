@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="NIST Control Information" icon-name="standard:question_feed">
+        <div class="slds-p-around_medium">
+            <template lwc:if={controlData}>
+                
+                <div class="slds-m-bottom_large">
+                    <h3 class="slds-text-title_caps slds-m-bottom_x-small">Question</h3>
+                    <div class="slds-box slds-theme_shade">
+                        <lightning-formatted-rich-text value={controlData.questionText}>
+                        </lightning-formatted-rich-text>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="slds-text-title_caps slds-m-bottom_x-small">Guidance Notes</h3>
+                    <div class="slds-p-horizontal_small">
+                        <lightning-formatted-rich-text value={controlData.guidanceNotes}>
+                        </lightning-formatted-rich-text>
+                    </div>
+                </div>
+
+            </template>
+            
+            <template lwc:else-if={error}>
+                <p class="slds-text-color_error">Error loading NIST Control details.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

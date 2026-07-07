@@ -1,0 +1,132 @@
+<template>
+    <div class="hero-container">
+        <div class="hero-content">
+            
+            <div class="hero-left">
+                <div class="branding">
+                    <h1 class="hero-title">Keeping Our Communities Safe</h1>
+                    
+                    <p class="hero-description">
+                        We're here to help you report crimes, find information, and 
+                        access police services. Your safety is our priority.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick={handleReportCrime}>
+                            Report a Crime
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="btn-icon">
+                                <path d="M4 8L8 12L12 8" stroke="currentColor" stroke-width="2" 
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="btn-secondary" onclick={handleContactUs}>
+                            Contact Us
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-right">
+                <div class="search-card">
+                    <div class="search-header-row">
+                        <div class="header-text-group">
+                            <h2 class="search-title">Find what you need</h2>
+                            <p class="search-subtitle">Search our services and information</p>
+                        </div>
+                        
+                        <div class="search-mode-toggle">
+                            <span class={standardLabelClass}>Standard</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked={isAiMode} onchange={handleSearchModeToggle}>
+                                <span class="slider round"></span>
+                            </label>
+                            <div class="ai-label-wrapper">
+                                <span class={aiLabelClass}>AI Assistant</span>
+                                <span class="badge-new">NEW</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <template if:true={isAiMode}>
+                        <div class="search-component-wrapper fade-in">
+                            <c-messenger-chat
+                                agent-id={agentId}
+                                consumer-key={consumerKey}
+                                consumer-secret={consumerSecret}
+                                search-mode="true"
+                                search-mode-welcome-text="Ask Bobbi AI (e.g., report crime, careers...)"
+                                agent-name="Bobbi AI Virtual Assistant"
+                                theme-color="#203f91"
+                                gradient-start-color="#203f91"
+                                gradient-end-color="#3b5fc7"
+                                allow-voice-mode={allowVoiceMode}
+                                murf-api-key={murfApiKey}>
+                            </c-messenger-chat>
+                            
+                            <div class="ai-intro-card fade-in-up">
+                                <div class="ai-card-icon">
+                                    <img src="https://res.cloudinary.com/dqevjbera/image/upload/v1765913042/police-hat-inverse-trans_wexdem.avif" alt="Bobbi AI Icon" />
+                                </div>
+                                <div class="ai-card-content">
+                                    <span class="ai-card-title">Meet Agent Bobbi AI</span>
+                                    <p class="ai-card-text">
+                                        I'm here to help you with non-emergency police-related queries, provide guidance, and connect you with the right services.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:false={isAiMode}>
+                        <div class="search-component-wrapper fade-in">
+                            <div class="standard-search-container">
+                                <div class="standard-search-wrapper">
+                                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <circle cx="9" cy="9" r="6" stroke="#94a3b8" stroke-width="2"/>
+                                        <path d="M13.5 13.5L17 17" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <input 
+                                        type="text" 
+                                        class="standard-search-input" 
+                                        placeholder="Search site content..."
+                                        value={searchTerm}
+                                        oninput={handleSearchChange}
+                                    />
+                                    <button class="standard-search-btn">
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    
+                    <div class="popular-section">
+                        <p class="popular-label">Popular:</p>
+                        <div class="popular-tags">
+                            <button class="tag-button" onclick={handleTagClick} data-tag="Crime prevention">
+                                Crime prevention
+                            </button>
+                            <button class="tag-button" onclick={handleTagClick} data-tag="Report a crime">
+                                Report a crime
+                            </button>
+                            <button class="tag-button" onclick={handleTagClick} data-tag="Careers">
+                                Careers
+                            </button>
+                            <button class="tag-button" onclick={handleTagClick} data-tag="Contact us">
+                                Contact us
+                            </button>
+                            <button class="tag-button" onclick={handleTagClick} data-tag="Missing persons">
+                                Missing persons
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-cards-container">
+            <c-police-action-cards onselection={handleCardSelection}></c-police-action-cards>
+        </div>
+
+    </div>
+</template>

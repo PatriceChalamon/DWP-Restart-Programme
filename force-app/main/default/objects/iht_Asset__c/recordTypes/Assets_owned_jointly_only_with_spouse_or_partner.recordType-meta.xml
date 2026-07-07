@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assets_owned_jointly_only_with_spouse_or_partner</fullName>
+    <active>true</active>
+    <description>Assets that are jointly owned only with the deceased&apos;s spouse/civil partner</description>
+    <label>Assets owned jointly only with spouse or partner</label>
+    <picklistValues>
+        <picklist>IHT407_Asset_Choice__c</picklist>
+        <values>
+            <fullName>Antiques%2C Works of Art or Collections</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jewellery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Household and Personal Goods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vehicles%2C Boats and Aircraft</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Iht_ReliefExemptionAgainstAsset__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Is_this_asset_Is_this_jointly_owned_asse__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_HMRCRegisteredScheme__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_JointAssetToPassBySurvivorship__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_LiabilitiesAgainstAsset__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_assetType__c</picklist>
+        <values>
+            <fullName>Aircraft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Antique</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Antique%2C Work of Art%2C Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Assets owned jointly only with spouse or civil partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bank or building society account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Boat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Continuing Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Continuing pension payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contributions in last 2 years</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Death benefit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deceased%27s Life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Flat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>House</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jewellery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jointly owned assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legacies and Assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Listed Stocks%2C Shares and Investments %28non controlling%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lump Sum Payable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>National Savings Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Household Goods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other National Savings or Investments product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other assets owned jointly</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other land%2C buildings and rights over land</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other%27s Life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Premium Bond</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Residence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfers%2C disposals or changes in last 2 years of life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UK government and municipal securities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vehicle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vehicles%2C Boats%2C Aircraft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Work of Art</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_deathBenefitBindingNomination__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_deathBenefitPayableToPR__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_deathBenefitTrusteesDiscretion__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_lettingStatus__c</picklist>
+        <values>
+            <fullName>Let or Leased</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vacant</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_saleStatus__c</picklist>
+        <values>
+            <fullName>Not Sold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On the Market</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>To Be Sold</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_saleToRelativeFriendOrColleague__c</picklist>
+        <values>
+            <fullName>Business Colleague</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Friend</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None of the above</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relative</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>iht_tenure__c</picklist>
+        <values>
+            <fullName>Freehold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Leasehold</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

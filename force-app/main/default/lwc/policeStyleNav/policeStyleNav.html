@@ -1,0 +1,14 @@
+<template>
+  <section class="psc-section">
+    <div class="psc-bg"></div>
+    <div class="psc-container">
+      <template for:each={cards} for:item="card">
+        <article key={card.id} class="psc-card">
+          <div class="psc-icon">{card.icon}</div>
+          <h2 class="psc-title">{card.title}</h2>
+          <p class="psc-desc">{card.description}</p>
+        </article>
+      </template>
+    </div>
+  </section>
+</template>

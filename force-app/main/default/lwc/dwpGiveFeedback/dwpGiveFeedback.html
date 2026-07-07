@@ -1,0 +1,15 @@
+<template>
+    <div class="dwp-feedback-wrapper">
+        <div class="dwp-feedback-inner">
+            <h2 class="govuk-heading-l dwp-feedback__title">{sectionTitle}</h2>
+            <p class="govuk-body dwp-feedback__body">{sectionBody}</p>
+            <button
+                class="govuk-button dwp-feedback__button"
+                data-module="govuk-button"
+                onclick={handleNavigate}
+            >
+                {buttonLabel}
+            </button>
+        </div>
+    </div>
+</template>

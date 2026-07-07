@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IHT_Percent_of_RNRB_AvailabletoTransfer__c</fullName>
+    <formula>If(ISPICKVAL(IHT_TRNRB_RNRB_Used__c,&apos;Yes&apos;),(iht_RNRB_available_at_DoD_of_Predeceased__c+(IHT_TRNRB_Total_Value_Entitled__c-iht_PreDeceased_TotalValue_RNRBUsed__c))/iht_RNRB_available_at_DoD_of_Predeceased__c,If(PreDeceased_Total_NetValue_of_Estate__c&gt;iht_Taper_Threshold__c, MIN(0,iht_RNRB_available_at_DoD_of_Predeceased__c - ((PreDeceased_Total_NetValue_of_Estate__c - iht_Taper_Threshold__c)*0.50))/iht_RNRB_available_at_DoD_of_Predeceased__c,1))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Percent of RNRB Available to Transfer</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

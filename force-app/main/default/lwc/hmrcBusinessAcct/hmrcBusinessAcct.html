@@ -1,0 +1,71 @@
+<template>
+  <section class="bta-container" aria-labelledby="page-title">
+    <div class="header-row">
+      <p class="govuk-caption">Account home</p>
+      
+      <div class="language-switcher-inline">
+        <span class="lang-text active-lang">English</span>
+        <span class="lang-divider" aria-hidden="true">|</span>
+        <a href="javascript:void(0);" class="lang-link" onclick={handleLanguageChange}>Cymraeg</a>
+      </div>
+    </div>
+
+    <h1 id="page-title" class="govuk-heading-xl slds-truncate" title={accountName}>
+      {accountName}
+    </h1>
+
+    <div class="info-banner" role="status" aria-live="polite">
+      <p class="govuk-body">
+        Your Self Assessment Unique Taxpayer Reference (UTR) is <strong>9304077782</strong>
+      </p>
+      <p class="govuk-body">
+        <a class="govuk-link" href="javascript:void(0);">View and save your National Insurance number</a>
+      </p>
+    </div>
+
+    <div class="vat-panels">
+      <article class="vat-panel">
+        <h2 class="govuk-heading-m">
+          <a href="javascript:void(0);" class="govuk-link">Pay As You Earn (PAYE)</a>
+        </h2>
+        <p class="govuk-body">Check or update the employment, pension, company benefits or other income information used to work out your PAYE Income Tax and Tax Codes.</p>
+      </article>
+
+      <article class="vat-panel">
+        <h2 class="govuk-heading-m">
+          <a href="javascript:void(0);" class="govuk-link">6 April 2024 to 5 April 2025</a>
+        </h2>
+        <p class="govuk-body">You paid the right amount of tax.</p>
+        <p class="govuk-body">There is nothing more to pay for this year.</p>
+      </article>
+
+      <article class="vat-panel">
+        <h2 class="govuk-heading-m">
+          <a href="javascript:void(0);" class="govuk-link">Self Assessment</a>
+        </h2>
+        <p class="govuk-body">View and manage your Self Assessment tax return. The deadline for online returns is 31 January 2026.</p>
+      </article>
+
+      <article class="vat-panel">
+        <h2 class="govuk-heading-m">
+          <a href="#" onclick={navigateToTasks} class="govuk-link">Track open tasks</a>
+        </h2>
+        <p class="govuk-body">View outstanding tasks for you to complete</p>
+      </article>
+
+      <article class="vat-panel">
+        <h2 class="govuk-heading-m">
+          <a href="javascript:void(0);" class="govuk-link">Manage consent</a>
+        </h2>
+        <p class="govuk-body">Update your consent and preferences on how HMRC handles your data</p>
+      </article>
+
+      <article class="vat-panel">
+        <h2 class="govuk-heading-m">
+          <a href="javascript:void(0);" class="govuk-link">Delegated authority</a>
+        </h2>
+        <p class="govuk-body">Update permissions over your data and services with third parties, e.g. agents, executors</p>
+      </article>
+    </div>
+  </section>
+</template>

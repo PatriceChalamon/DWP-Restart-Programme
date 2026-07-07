@@ -1,0 +1,89 @@
+/* Outer — matches the hero card-row envelope exactly */
+.dwp-promo {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    font-family: "GDS Transport", arial, sans-serif;
+}
+
+/* Inner — fills the 930px space left after 15px gutters; holds the mint background */
+.dwp-promo__inner {
+    background-color: #e8f4f8;
+    padding: 30px 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Left: illustration */
+.dwp-promo__image-col {
+    flex: 0 0 auto;
+}
+
+.dwp-promo__illustration {
+    display: block;
+    width: 220px;
+    height: auto;
+}
+
+/* Right: text */
+.dwp-promo__text-col {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dwp-promo__heading {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0b0c0c;
+    margin: 0 0 16px;
+}
+
+.dwp-promo__body {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #0b0c0c;
+    margin: 0 0 16px;
+}
+
+/* Styled as a link but implemented as a button for navigation */
+.dwp-promo__link {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #1d70b8;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.dwp-promo__link:hover {
+    color: #003078;
+}
+
+.dwp-promo__link:focus {
+    outline: 3px solid #fd0;
+    outline-offset: 2px;
+    background-color: #fd0;
+    color: #0b0c0c;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .dwp-promo__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .dwp-promo__illustration {
+        width: 160px;
+    }
+}

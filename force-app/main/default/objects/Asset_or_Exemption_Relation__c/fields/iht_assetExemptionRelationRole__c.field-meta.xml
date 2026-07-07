@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_assetExemptionRelationRole__c</fullName>
+    <description>The type of role the Contact is providing related to the Asset or Exemption.</description>
+    <inlineHelpText>The type of role the Contact is providing related to the Asset or Exemption.</inlineHelpText>
+    <label>Role</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Gift Recipient</fullName>
+                <default>false</default>
+                <label>Gift Recipient</label>
+            </value>
+            <value>
+                <fullName>Asset Recipient</fullName>
+                <default>false</default>
+                <label>Asset Recipient</label>
+            </value>
+            <value>
+                <fullName>Joint Owner</fullName>
+                <default>false</default>
+                <label>Joint Owner</label>
+            </value>
+            <value>
+                <fullName>Creditor</fullName>
+                <default>false</default>
+                <label>Creditor</label>
+            </value>
+            <value>
+                <fullName>Valuer</fullName>
+                <default>false</default>
+                <label>Valuer</label>
+            </value>
+            <value>
+                <fullName>Donation Declarer</fullName>
+                <default>false</default>
+                <label>Donation Declarer</label>
+            </value>
+            <value>
+                <fullName>Agricultural Leasee</fullName>
+                <default>false</default>
+                <label>Agricultural Leasee</label>
+            </value>
+            <value>
+                <fullName>Predecessor Estate Owner</fullName>
+                <default>false</default>
+                <label>Predecessor Estate Owner</label>
+            </value>
+            <value>
+                <fullName>Trust Creator</fullName>
+                <default>false</default>
+                <label>Trust Creator</label>
+            </value>
+            <value>
+                <fullName>Reduced Rate Opt Out Signatory</fullName>
+                <default>false</default>
+                <label>Reduced Rate Opt Out Signatory</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,84 @@
+/* Outer — same envelope as dwpJobSearchPromo */
+.dwp-pwr {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    font-family: "GDS Transport", arial, sans-serif;
+}
+
+/* Inner — mint background, same dimensions as dwpJobSearchPromo */
+.dwp-pwr__inner {
+    background-color: #e8f4f8;
+    padding: 50px 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Left: text block */
+.dwp-pwr__text-col {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dwp-pwr__heading {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0b0c0c;
+    margin: 0 0 16px;
+}
+
+.dwp-pwr__body {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #0b0c0c;
+    margin: 0 0 16px;
+}
+
+.dwp-pwr__link {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #1d70b8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.dwp-pwr__link:hover {
+    color: #003078;
+}
+
+.dwp-pwr__link:focus {
+    outline: 3px solid #fd0;
+    outline-offset: 2px;
+    background-color: #fd0;
+    color: #0b0c0c;
+}
+
+/* Right: logo */
+.dwp-pwr__image-col {
+    flex: 0 0 auto;
+}
+
+.dwp-pwr__logo {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .dwp-pwr__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .dwp-pwr__logo {
+        width: 150px;
+    }
+}

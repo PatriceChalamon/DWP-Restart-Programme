@@ -1,0 +1,364 @@
+<template>
+    <!-- Modal Backdrop -->
+    <template if:true={isOpen}>
+        <section class="modal-backdrop" onclick={handleBackdropClick}>
+            <!-- Modal Container -->
+            <div class="modal-container" onclick={handleModalClick}>
+                
+                <!-- Modal Header -->
+                <header class="modal-header">
+                    <div class="modal-title-section">
+                        <h2 class="modal-title">Register New Application</h2>
+                        <p class="modal-subtitle">Police Application Register · Secure by Design Assessment</p>
+                    </div>
+                    <button class="btn-close" onclick={handleClose} aria-label="Close">
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                </header>
+
+                <!-- Progress Indicator -->
+                <div class="progress-section">
+                    <div class="step-indicator">
+                        <template for:each={steps} for:item="step">
+                            <div key={step.number} class={step.className}>
+                                <div class="step-circle">
+                                    <template if:true={step.isComplete}>
+                                        <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                    </template>
+                                    <template if:false={step.isComplete}>
+                                        <span class="step-number">{step.number}</span>
+                                    </template>
+                                </div>
+                                <span class="step-label">{step.label}</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Modal Body - Steps -->
+                <div class="modal-body">
+                    
+                    <!-- Step 1: Application Basics -->
+                    <template if:true={isStep1}>
+                        <div class="step-content">
+                            <h3 class="step-title">Application Details</h3>
+                            <p class="step-description">Provide the basic information about the application</p>
+                            
+                            <div class="form-grid">
+                                <lightning-input
+                                    label="Application Name"
+                                    value={formData.applicationName}
+                                    onchange={handleFieldChange}
+                                    data-field="applicationName"
+                                    required>
+                                </lightning-input>
+
+                                <lightning-combobox
+                                    label="Application Type"
+                                    value={formData.applicationType}
+                                    placeholder="Select type"
+                                    options={applicationTypeOptions}
+                                    onchange={handleFieldChange}
+                                    data-field="applicationType"
+                                    required>
+                                </lightning-combobox>
+
+                                <lightning-input
+                                    label="Application Version"
+                                    value={formData.applicationVersion}
+                                    onchange={handleFieldChange}
+                                    data-field="applicationVersion"
+                                    class="full-width">
+                                </lightning-input>
+
+                                <lightning-textarea
+                                    label="Application Description"
+                                    value={formData.applicationDescription}
+                                    onchange={handleFieldChange}
+                                    data-field="applicationDescription"
+                                    rows="4"
+                                    class="full-width"
+                                    required>
+                                </lightning-textarea>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Step 2: Technical Details -->
+                    <template if:true={isStep2}>
+                        <div class="step-content">
+                            <h3 class="step-title">Technical Configuration</h3>
+                            <p class="step-description">Deployment and infrastructure details</p>
+                            
+                            <div class="form-grid">
+                                <lightning-combobox
+                                    label="Deployment Type"
+                                    value={formData.deploymentType}
+                                    placeholder="Select deployment"
+                                    options={deploymentTypeOptions}
+                                    onchange={handleFieldChange}
+                                    data-field="deploymentType"
+                                    required>
+                                </lightning-combobox>
+
+                                <lightning-combobox
+                                    label="Data Classification"
+                                    value={formData.dataClassification}
+                                    placeholder="Select classification"
+                                    options={dataClassificationOptions}
+                                    onchange={handleFieldChange}
+                                    data-field="dataClassification"
+                                    required>
+                                </lightning-combobox>
+
+                                <lightning-input
+                                    type="number"
+                                    label="Number of Users"
+                                    value={formData.numberOfUsers}
+                                    onchange={handleFieldChange}
+                                    data-field="numberOfUsers"
+                                    min="1"
+                                    required>
+                                </lightning-input>
+
+                                <lightning-textarea
+                                    label="Primary Use Case"
+                                    value={formData.primaryUseCase}
+                                    onchange={handleFieldChange}
+                                    data-field="primaryUseCase"
+                                    rows="4"
+                                    class="full-width">
+                                </lightning-textarea>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Step 3: Ownership -->
+                    <template if:true={isStep3}>
+                        <div class="step-content">
+                            <h3 class="step-title">Ownership & Governance</h3>
+                            <p class="step-description">Assign responsible parties and ownership</p>
+                            
+                            <div class="form-grid">
+                                <lightning-input
+                                    label="Business Owner Name"
+                                    value={formData.businessOwner}
+                                    onchange={handleFieldChange}
+                                    data-field="businessOwner">
+                                </lightning-input>
+
+                                <lightning-input
+                                    label="Technical Lead Name"
+                                    value={formData.technicalLead}
+                                    onchange={handleFieldChange}
+                                    data-field="technicalLead">
+                                </lightning-input>
+
+                                <lightning-input
+                                    label="SIRO (Senior Information Risk Owner)"
+                                    value={formData.siro}
+                                    onchange={handleFieldChange}
+                                    data-field="siro">
+                                </lightning-input>
+
+                                <lightning-input
+                                    label="Information Asset Owner"
+                                    value={formData.iao}
+                                    onchange={handleFieldChange}
+                                    data-field="iao">
+                                </lightning-input>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Step 4: Target Accreditation -->
+                    <template if:true={isStep4}>
+                        <div class="step-content">
+                            <h3 class="step-title">Accreditation Goals</h3>
+                            <p class="step-description">Define your target accreditation level</p>
+                            
+                            <div class="form-grid">
+                                <lightning-combobox
+                                    label="Target Accreditation Level"
+                                    value={formData.targetLevel}
+                                    placeholder="Select target level"
+                                    options={accreditationLevelOptions}
+                                    onchange={handleFieldChange}
+                                    data-field="targetLevel"
+                                    required>
+                                </lightning-combobox>
+
+                                <lightning-input
+                                    type="date"
+                                    label="Target Registration Date"
+                                    value={formData.targetDate}
+                                    onchange={handleFieldChange}
+                                    data-field="targetDate"
+                                    required>
+                                </lightning-input>
+
+                                <lightning-textarea
+                                    label="Why are you seeking accreditation?"
+                                    value={formData.accreditationReason}
+                                    onchange={handleFieldChange}
+                                    data-field="accreditationReason"
+                                    rows="4"
+                                    class="full-width"
+                                    placeholder="e.g., Required for data sharing with partner forces, regulatory compliance, etc.">
+                                </lightning-textarea>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Step 5: Initial Scoping -->
+                    <template if:true={isStep5}>
+                        <div class="step-content">
+                            <h3 class="step-title">Assessment Scoping</h3>
+                            <p class="step-description">Help us determine which controls are applicable</p>
+                            
+                            <div class="scoping-questions">
+                                <div class="scoping-question">
+                                    <lightning-input
+                                        type="checkbox"
+                                        label="Does this application have physical infrastructure (servers, network equipment)?"
+                                        checked={formData.hasPhysicalInfra}
+                                        onchange={handleFieldChange}
+                                        data-field="hasPhysicalInfra">
+                                    </lightning-input>
+                                </div>
+
+                                <div class="scoping-question">
+                                    <lightning-input
+                                        type="checkbox"
+                                        label="Is this a cloud-only SaaS application?"
+                                        checked={formData.isCloudOnly}
+                                        onchange={handleFieldChange}
+                                        data-field="isCloudOnly">
+                                    </lightning-input>
+                                </div>
+
+                                <div class="scoping-question">
+                                    <lightning-input
+                                        type="checkbox"
+                                        label="Does it integrate with other critical systems?"
+                                        checked={formData.hasIntegrations}
+                                        onchange={handleFieldChange}
+                                        data-field="hasIntegrations">
+                                    </lightning-input>
+                                </div>
+
+                                <div class="scoping-question">
+                                    <lightning-input
+                                        type="checkbox"
+                                        label="Does it store or process sensitive personal data?"
+                                        checked={formData.hasSensitiveData}
+                                        onchange={handleFieldChange}
+                                        data-field="hasSensitiveData">
+                                    </lightning-input>
+                                </div>
+
+                                <div class="estimated-scope">
+                                    <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
+                                    <div class="scope-info">
+                                        <p class="scope-title">Estimated Assessment Scope</p>
+                                        <p class="scope-detail">Based on your answers: approximately <strong>{estimatedControls} applicable controls</strong> out of 124 total NIST CSF 2.0 controls</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Step 6: Review & Submit -->
+                    <template if:true={isStep6}>
+                        <div class="step-content">
+                            <h3 class="step-title">Review & Confirm</h3>
+                            <p class="step-description">Please review your information before submitting</p>
+                            
+                            <div class="review-sections">
+                                <div class="review-section">
+                                    <h4 class="review-heading">Application Details</h4>
+                                    <dl class="review-list">
+                                        <dt>Name:</dt><dd>{formData.applicationName}</dd>
+                                        <dt>Type:</dt><dd>{formData.applicationType}</dd>
+                                        <dt>Version:</dt><dd>{formData.applicationVersion}</dd>
+                                        <dt>Description:</dt><dd>{formData.applicationDescription}</dd>
+                                    </dl>
+                                </div>
+
+                                <div class="review-section">
+                                    <h4 class="review-heading">Technical Configuration</h4>
+                                    <dl class="review-list">
+                                        <dt>Deployment:</dt><dd>{formData.deploymentType}</dd>
+                                        <dt>Classification:</dt><dd>{formData.dataClassification}</dd>
+                                        <dt>Users:</dt><dd>{formData.numberOfUsers}</dd>
+                                    </dl>
+                                </div>
+
+                                <div class="review-section">
+                                    <h4 class="review-heading">Target Accreditation</h4>
+                                    <dl class="review-list">
+                                        <dt>Level:</dt><dd>{formData.targetLevel}</dd>
+                                        <dt>Target Date:</dt><dd>{formData.targetDate}</dd>
+                                    </dl>
+                                </div>
+
+                                <div class="review-section full-width">
+                                    <lightning-input
+                                        type="checkbox"
+                                        label="I confirm that the information provided is accurate and complete"
+                                        checked={formData.confirmAccurate}
+                                        onchange={handleFieldChange}
+                                        data-field="confirmAccurate"
+                                        required>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="modal-footer">
+                    <div class="footer-left">
+                        <template if:false={isStep1}>
+                            <lightning-button
+                                label="Save Draft"
+                                onclick={handleSaveDraft}
+                                variant="neutral">
+                            </lightning-button>
+                        </template>
+                    </div>
+                    <div class="footer-right">
+                        <template if:false={isStep1}>
+                            <lightning-button
+                                label="Back"
+                                onclick={handlePrevious}
+                                icon-name="utility:back"
+                                variant="neutral">
+                            </lightning-button>
+                        </template>
+                        <template if:false={isStep6}>
+                            <lightning-button
+                                label="Next"
+                                onclick={handleNext}
+                                icon-name="utility:forward"
+                                icon-position="right"
+                                variant="brand">
+                            </lightning-button>
+                        </template>
+                        <template if:true={isStep6}>
+                            <lightning-button
+                                label="Submit Registration"
+                                onclick={handleSubmit}
+                                variant="brand"
+                                disabled={submitDisabled}>
+                            </lightning-button>
+                        </template>
+                    </div>
+                </footer>
+
+            </div>
+        </section>
+    </template>
+</template>

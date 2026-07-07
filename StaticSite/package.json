@@ -1,0 +1,23 @@
+{
+  "name": "staticsite",
+  "version": "0.0.1",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf node_modules __lwr_cache__ site",
+    "dev": "lwr dev",
+    "build": "lwr build --clean",
+    "start": "lwr start",
+    "stage": "yarn build && yarn start"
+  },
+  "dependencies": {
+    "lwr": "0.22.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "volta": {
+    "node": "24.13.1"
+  }
+}

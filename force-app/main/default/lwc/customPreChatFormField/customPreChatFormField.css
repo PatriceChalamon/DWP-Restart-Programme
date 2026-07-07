@@ -1,0 +1,43 @@
+:host {
+    display: block;
+}
+
+/* Stylings for the pre chat input fields */
+.slds-form-element__label {
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.custom-input-phone,
+.custom-input-email,
+.custom-input-name
+ {
+    border: 0;
+    padding: 0px;
+    font-size: 1em;
+}
+
+/*
+.custom-input:focus {
+    border-color: #1589ee;
+    box-shadow: 0 0 3px #0070d2;
+}
+*/
+
+.custom-container{
+    display: flex;
+}
+
+.custom-row-left{
+    width: 20%;
+}
+
+.custom-row-right{
+    width: 80%;
+}
+
+.custom-error-msg {
+    font-size: .75rem;
+    margin-top: .125rem;
+    display: block;
+}

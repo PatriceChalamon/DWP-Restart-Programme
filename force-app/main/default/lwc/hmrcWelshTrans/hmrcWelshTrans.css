@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  max-width: 1060px; 
+  margin: 0 auto;
+  /* Reduced top padding, removed bottom padding to let the next component sit closer */
+  padding: 5px 16px 0 16px; 
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.utility-row {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.language-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  color: #0b0c0c;
+  /* Ensure no extra line-height is adding space */
+  line-height: 1.2; 
+}
+
+.language-text {
+  font-weight: 400;
+}
+
+.divider {
+  font-weight: 300;
+  color: #0b0c0c;
+  margin: 0 4px;
+}
+
+.language-link {
+  color: #1d70b8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.language-link:hover {
+  color: #003078;
+  text-decoration-thickness: 2px;
+}
+
+.active-lang {
+  cursor: default;
+}

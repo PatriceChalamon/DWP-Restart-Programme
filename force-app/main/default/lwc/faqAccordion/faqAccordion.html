@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="UK Court Case Proceedings FAQ" icon-name="standard:question_feed">
+        <div class="slds-p-around_medium faq-container">
+            <p class="slds-m-bottom_medium">Find answers to common questions regarding non-emergency court proceedings and timelines.</p>
+            
+            <lightning-accordion allow-multiple-sections-open active-section-name="General">
+                <template for:each={faqData} for:item="faq">
+                    <lightning-accordion-section key={faq.id} name={faq.category} label={faq.question}>
+                        <div class="faq-answer">
+                            <p>{faq.answer}</p>
+                            <template if:true={faq.link}>
+                                <a href={faq.link} class="slds-button slds-button_link">Learn More</a>
+                            </template>
+                        </div>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+        </div>
+    </lightning-card>
+</template>

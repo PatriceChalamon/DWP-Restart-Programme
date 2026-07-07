@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_paymentSource__c</fullName>
+    <description>The source of the payment</description>
+    <inlineHelpText>The source of the payment. Set automatically, unless recorded manually via an agent.</inlineHelpText>
+    <label>Payment Source</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BACS</fullName>
+                <default>false</default>
+                <label>BACS</label>
+            </value>
+            <value>
+                <fullName>CHAPS</fullName>
+                <default>false</default>
+                <label>CHAPS</label>
+            </value>
+            <value>
+                <fullName>Credit/Debit Card - Online</fullName>
+                <default>false</default>
+                <label>Credit/Debit Card - Online</label>
+            </value>
+            <value>
+                <fullName>Credit/Debit Card - via Agent</fullName>
+                <default>false</default>
+                <label>Credit/Debit Card - via Agent</label>
+            </value>
+            <value>
+                <fullName>Faster Payments</fullName>
+                <default>false</default>
+                <label>Faster Payments</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,60 @@
+<template>
+  <!-- Need to be changed to no local for packaging -->
+  <c-gov-c-s-s-provider-local></c-gov-c-s-s-provider-local>
+    
+    <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content" role="main">
+            
+            <!-- Summary Card Section -->     
+            <div class="govuk-summary-card">
+                <div class="govuk-summary-card__title-wrapper">
+                  <h2 class="govuk-summary-card__title">{cardTitle}</h2>
+                  <!-- Card header Actions -->
+                  <ul lwc:if={hasHeaderActions} class="govuk-summary-card__actions">
+                    <template for:each={cardActions} for:item="action" for:index="headInd">
+                      <li key={action} class="govuk-summary-card__action">
+                        <a class="govuk-link" href="#" data-destination={action} onclick={handleChange}>{action}<span class="govuk-visually-hidden">{action} Item</span></a>
+                      </li>
+                    </template>
+                  </ul>
+                </div>
+                <div class="govuk-summary-card__content">
+                  <dl class="govuk-summary-list">
+                    <template for:each={sectionFields} for:item="sectionField">          
+                        <div key={sectionField.key} class="govuk-summary-list__row">
+                        <dt class="govuk-summary-list__key">
+                            {sectionField.label}
+                        </dt>
+                        <dd class="govuk-summary-list__value">
+                            {sectionField.value}
+                        </dd>
+               
+                        <dd lwc:if={hasActions} class="govuk-summary-list__actions"> 
+                          <!-- One Action -->
+                          <template lwc:if={hasOneAction} for:each={sectionField.actions} for:item="action" for:index="actInd">
+                            <a key={action} class="govuk-link" href="#" data-record={sectionField.parentId} data-destination={action} onclick={handleChange}>
+                              {action}<span class="govuk-visually-hidden"> {sectionField.label}</span>
+                            </a>
+                          </template>
+                          <!-- Multi Actions -->
+                          <ul lwc:else class="govuk-summary-list__actions">
+                            <template for:each={sectionField.actions} for:item="action" for:index="actInd">
+                              <li key={action} class="govuk-summary-card__action">
+                                <a class="govuk-link" href="#" data-record={sectionField.parentId} data-destination={action} onclick={handleChange}>{action}<span class="govuk-visually-hidden">{action} Item</span></a>
+                              </li>
+                            </template>
+                          </ul>
+                        </dd>
+
+                        </div>
+                    </template>
+                  </dl>
+
+                  <div class="html-element" lwc:dom="manual"></div>
+                </div>
+            </div>
+           
+        </main>
+    </div>
+
+</template>

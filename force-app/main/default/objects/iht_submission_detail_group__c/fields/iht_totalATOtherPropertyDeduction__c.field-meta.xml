@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_totalATOtherPropertyDeduction__c</fullName>
+    <description>Other land, buildings and rights over land: Total of Value of agricultural, business or woodlands relief or heritage exemption deducted</description>
+    <label>Total:OtherProperty:Deduction</label>
+    <summarizedField>iht_Asset__c.iht_exemptionReliefDeductionValue__c</summarizedField>
+    <summaryFilterItems>
+        <field>iht_Asset__c.iht_isJointlyOwnedAsset__c</field>
+        <operation>equals</operation>
+        <value>False</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>iht_Asset__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Property - Other</value>
+    </summaryFilterItems>
+    <summaryForeignKey>iht_Asset__c.iht_submissionDetailGroup__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,127 @@
+.police-form-container {
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Form Title */
+.form-title {
+    margin: 0 0 24px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #003865; /* Thames Valley Police blue */
+}
+
+/* Form Fields */
+.form-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* Form Field */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-field.half-width {
+    width: calc(50% - 10px);
+}
+
+/* Field Label */
+.field-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #003865;
+}
+
+.required-indicator {
+    color: #c33;
+    margin-left: 4px;
+}
+
+/* Field Input */
+.field-input {
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #003865;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+    background-color: #fff;
+}
+
+.field-input:focus {
+    outline: none;
+    border-color: #002244;
+    box-shadow: 0 0 0 3px rgba(0, 56, 101, 0.1);
+}
+
+.field-input:invalid {
+    border-color: #c33;
+}
+
+/* Textarea specific */
+.field-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Select Dropdown */
+select.field-input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%23003865" d="M6 8L0 0h12z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+/* Submit Button */
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #003865;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    text-align: center;
+}
+
+.submit-button:hover {
+    background-color: #002244;
+}
+
+.submit-button:active {
+    background-color: #001a33;
+    transform: scale(0.98);
+}
+
+/* Error Message */
+.error-message {
+    padding: 12px 16px;
+    background-color: #fee;
+    color: #c33;
+    border-left: 4px solid #c33;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-field.half-width {
+        width: 100%;
+    }
+    
+    .police-form-container {
+        padding: 16px;
+    }
+}

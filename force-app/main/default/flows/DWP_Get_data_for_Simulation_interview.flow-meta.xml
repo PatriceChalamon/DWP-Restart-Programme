@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Agentforce Action - Retrieves all data needed to run a simulation interview: CV summary from the Case, all Job Applications with their Job Vacancy details and required Skills. Input: Case Number. Output: formatted text ready for the agent.</description>
+    <interviewLabel>DWP Get data for Simulation interview {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>DWP Get data for Simulation interview</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+
+    <!-- ============================================================ -->
+    <!--  FORMULAS                                                    -->
+    <!-- ============================================================ -->
+
+    <formulas>
+        <name>f_CaseHeader</name>
+        <dataType>String</dataType>
+        <expression>"=== SIMULATION INTERVIEW DATA ===" &amp; BR() &amp; BR() &amp; "CASE NUMBER: " &amp; {!Get_Case.CaseNumber} &amp; BR() &amp; "CV SUMMARY: " &amp; IF(ISBLANK({!Get_Case.CV_AI_Summary__c}), "No CV summary available yet.", {!Get_Case.CV_AI_Summary__c})</expression>
+    </formulas>
+
+    <formulas>
+        <name>f_SkillLine</name>
+        <dataType>String</dataType>
+        <expression>"- Skill: " &amp; {!Loop_Skills.Skill_name__c} &amp; " | Level: " &amp; TEXT({!Loop_Skills.Level__c}) &amp; " | Recommended Training: " &amp; IF(ISBLANK({!Loop_Skills.Recommended_Training__c}), "N/A", {!Loop_Skills.Recommended_Training__c}) &amp; BR()</expression>
+    </formulas>
+
+    <formulas>
+        <name>f_AppSection</name>
+        <dataType>String</dataType>
+        <expression>BR() &amp; BR() &amp; "--- JOB VACANCY: " &amp; {!Get_Job_Vacancy.Name} &amp; " ---" &amp; BR() &amp; "Gap Analysis: " &amp; IF(ISBLANK({!Loop_Applications.AI_Insights__c}), "No gap analysis available.", {!Loop_Applications.AI_Insights__c}) &amp; BR() &amp; "Required Skills:" &amp; BR() &amp; IF(ISBLANK({!v_CurrentSkillsText}), "No skills found for this vacancy.", {!v_CurrentSkillsText})</expression>
+    </formulas>
+
+    <!-- ============================================================ -->
+    <!--  ASSIGNMENTS                                                 -->
+    <!-- ============================================================ -->
+
+    <assignments>
+        <name>Init_Output</name>
+        <label>Initialise Output with Case Header</label>
+        <locationX>314</locationX>
+        <locationY>360</locationY>
+        <assignmentItems>
+            <assignToReference>v_OutputData</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>f_CaseHeader</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Applications</targetReference>
+        </connector>
+    </assignments>
+
+    <assignments>
+        <name>Reset_Skills_Text</name>
+        <label>Reset Skills Text</label>
+        <locationX>578</locationX>
+        <locationY>600</locationY>
+        <assignmentItems>
+            <assignToReference>v_CurrentSkillsText</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Job_Vacancy</targetReference>
+        </connector>
+    </assignments>
+
+    <assignments>
+        <name>Append_Skill_Line</name>
+        <label>Append Skill to Text</label>
+        <locationX>842</locationX>
+        <locationY>1080</locationY>
+        <assignmentItems>
+            <assignToReference>v_CurrentSkillsText</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>f_SkillLine</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Skills</targetReference>
+        </connector>
+    </assignments>
+
+    <assignments>
+        <name>Append_App_Block</name>
+        <label>Append Application Block to Output</label>
+        <locationX>578</locationX>
+        <locationY>1200</locationY>
+        <assignmentItems>
+            <assignToReference>v_OutputData</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>f_AppSection</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Applications</targetReference>
+        </connector>
+    </assignments>
+
+    <!-- ============================================================ -->
+    <!--  LOOPS                                                       -->
+    <!-- ============================================================ -->
+
+    <loops>
+        <name>Loop_Applications</name>
+        <label>Loop Applications</label>
+        <locationX>314</locationX>
+        <locationY>480</locationY>
+        <collectionReference>Get_Job_Applications</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Reset_Skills_Text</targetReference>
+        </nextValueConnector>
+    </loops>
+
+    <loops>
+        <name>Loop_Skills</name>
+        <label>Loop Skills</label>
+        <locationX>578</locationX>
+        <locationY>960</locationY>
+        <collectionReference>Get_Skills</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Append_Skill_Line</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Append_App_Block</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+
+    <!-- ============================================================ -->
+    <!--  RECORD LOOKUPS                                              -->
+    <!-- ============================================================ -->
+
+    <recordLookups>
+        <name>Get_Case</name>
+        <label>Get Case</label>
+        <locationX>314</locationX>
+        <locationY>120</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Job_Applications</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CaseNumber</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>v_CaseNumber</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+
+    <recordLookups>
+        <name>Get_Job_Applications</name>
+        <label>Get all Job Applications for the Case</label>
+        <locationX>314</locationX>
+        <locationY>240</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Init_Output</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Case__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Job_application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+
+    <!-- Inside Loop_Applications -->
+
+    <recordLookups>
+        <name>Get_Job_Vacancy</name>
+        <label>Get Job Vacancy for current Application</label>
+        <locationX>578</locationX>
+        <locationY>720</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Skills</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Applications.Job_Vacancy__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Job_vacancies__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+
+    <recordLookups>
+        <name>Get_Skills</name>
+        <label>Get Skills for current Vacancy</label>
+        <locationX>578</locationX>
+        <locationY>840</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Skills</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Job_Vacancy__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Applications.Job_Vacancy__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Skill__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+
+    <!-- ============================================================ -->
+    <!--  START ELEMENT                                               -->
+    <!-- ============================================================ -->
+
+    <start>
+        <locationX>314</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Case</targetReference>
+        </connector>
+    </start>
+
+    <!-- ============================================================ -->
+    <!--  VARIABLES                                                   -->
+    <!-- ============================================================ -->
+
+    <variables>
+        <name>v_CaseNumber</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+
+    <variables>
+        <name>v_CurrentSkillsText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+
+    <variables>
+        <name>v_OutputData</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+
+</Flow>

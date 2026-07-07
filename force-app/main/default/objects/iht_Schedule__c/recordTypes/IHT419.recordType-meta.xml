@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IHT419</fullName>
+    <active>true</active>
+    <description>Debts owed by the deceased</description>
+    <label>IHT419</label>
+    <picklistValues>
+        <picklist>iht_scheduleStatus__c</picklist>
+        <values>
+            <fullName>Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finalised</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Review - HMRC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Review - Submitter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

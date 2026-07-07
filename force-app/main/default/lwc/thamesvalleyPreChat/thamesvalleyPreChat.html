@@ -1,0 +1,143 @@
+<template>
+    <div class="prechat-container">
+        <!-- About Button (always visible) -->
+        <div class="about-section">
+            <button class="about-button" onclick={handleAboutClick}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+                About
+            </button>
+        </div>
+
+        <!-- Emergency Check Screen -->
+        <template if:true={showEmergencyCheck}>
+            <div class="screen-container emergency-screen">
+                <div class="icon-header">
+                    <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+
+                <h2 class="screen-title">Is this an emergency?</h2>
+
+                <ul class="emergency-list">
+                    <li>there is an immediate danger to life</li>
+                    <li>someone is using violence or is threatening to be violent</li>
+                    <li>a crime is happening right now</li>
+                    <li>the suspect is still at the scene</li>
+                </ul>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick={handleEmergency}>
+                        Yes, it's an emergency
+                    </button>
+                    <button class="btn-secondary" onclick={handleContinue}>
+                        No, continue
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Contact Details Screen -->
+        <template if:true={showContactForm}>
+            <div class="screen-container contact-screen">
+                <div class="icon-header">
+                    <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+
+                <h2 class="screen-title">Your details</h2>
+
+                <p class="screen-description">
+                    Before we begin I need to take your contact details.
+                </p>
+                <p class="screen-description">
+                    We would only use them if we needed to contact you back about your enquiry.
+                </p>
+
+                <form class="contact-form" onsubmit={handleSubmit}>
+                    <div class="form-group">
+                        <label for="nameInput" class="form-label">Name</label>
+                        <input 
+                            type="text" 
+                            id="nameInput"
+                            class="form-input" 
+                            value={name}
+                            onchange={handleNameChange}
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailInput" class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            id="emailInput"
+                            class="form-input" 
+                            value={email}
+                            onchange={handleEmailChange}
+                        />
+                        <p class="form-helper">and/or</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneInput" class="form-label">Phone</label>
+                        <input 
+                            type="tel" 
+                            id="phoneInput"
+                            class="form-input" 
+                            value={phone}
+                            onchange={handlePhoneChange}
+                        />
+                    </div>
+
+                    <div class="form-actions">
+                        <button 
+                            type="submit" 
+                            class="btn-start"
+                            disabled={isStartDisabled}
+                        >
+                            Start Conversation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </template>
+
+        <!-- Emergency Modal -->
+        <template if:true={showEmergencyModal}>
+            <div class="modal-overlay" onclick={handleCloseModal}>
+                <div class="modal-content" onclick={handleModalContentClick}>
+                    <div class="modal-header">
+                        <svg class="modal-icon emergency" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <h3 class="modal-title">Call 999 immediately</h3>
+                    </div>
+                    <div class="modal-body">
+                        <p>If this is an emergency, please hang up and call <strong>999</strong> now.</p>
+                        <p>This chat service is not monitored 24/7 and should not be used for emergencies.</p>
+                    </div>
+                    <div class="modal-actions">
+                        <a href="tel:999" class="btn-emergency">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            Call 999
+                        </a>
+                        <button class="btn-modal-close" onclick={handleCloseModal}>
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

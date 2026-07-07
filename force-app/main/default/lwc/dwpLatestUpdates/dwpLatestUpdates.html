@@ -1,0 +1,40 @@
+<template>
+    <div class="dwp-updates">
+        <div class="dwp-updates__inner">
+
+            <h2 class="dwp-updates__heading">{sectionTitle}</h2>
+
+            <div class="dwp-updates__grid">
+
+                <!-- Left article -->
+                <div class="dwp-updates__article">
+                    <h3 class="dwp-updates__article-title">{leftTitle}</h3>
+                    <p class="dwp-updates__body">{leftPara1}</p>
+                    <p class="dwp-updates__body">
+                        {leftPara2Before}
+                        <template if:true={leftLinkLabel}>
+                            <a class="dwp-updates__link" href={leftLinkUrl}>{leftLinkLabel}</a>
+                        </template>
+                        {leftPara2After}
+                    </p>
+                    <p class="dwp-updates__body">{leftPara3}</p>
+                </div>
+
+                <!-- Right article -->
+                <div class="dwp-updates__article">
+                    <h3 class="dwp-updates__article-title">{rightTitle}</h3>
+                    <p class="dwp-updates__body">{rightPara1}</p>
+                    <p class="dwp-updates__body">{rightPara2}</p>
+                    <p class="dwp-updates__body">
+                        {rightPara3Before}
+                        <template if:true={rightLinkLabel}>
+                            <a class="dwp-updates__link" href={rightLinkUrl}>{rightLinkLabel}</a>
+                        </template>
+                        {rightPara3After}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</template>

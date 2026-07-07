@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Is_Declarer__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set to designate the Submission Contact Relation as a Declarer</description>
+    <inlineHelpText>If selected, the Contact is also a Declarer</inlineHelpText>
+    <label>Is Declarer</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

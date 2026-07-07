@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>DWP_CV_File_Test</developerName>
+    <masterLabel>DWP CV File Test</masterLabel>
+    <type>einstein_gpt__flex</type>
+    <templateVersions>
+        <content>
+Read the attached file and return a brief summary of its contents.
+
+{!$Input:CVFile}
+        </content>
+        <inputs>
+            <apiName>CVFile</apiName>
+            <definition>File://ContentVersion</definition>
+            <masterLabel>CV File</masterLabel>
+            <referenceName>Input:CVFile</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultAnthropic</primaryModel>
+        <status>Published</status>
+    </templateVersions>
+</GenAiPromptTemplate>

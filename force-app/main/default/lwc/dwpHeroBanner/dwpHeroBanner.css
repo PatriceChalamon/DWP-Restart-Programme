@@ -1,0 +1,62 @@
+/* Full-width blue banner — no horizontal padding; the inner handles alignment */
+.dwp-hero {
+    background-color: #1d70b8;
+    width: 100%;
+}
+
+/* Inner: same 960px max-width + 15px horizontal padding as the tiles wrapper */
+.dwp-hero__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Text side */
+.dwp-hero__text {
+    flex: 1 1 auto;
+}
+
+.dwp-hero__title {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.dwp-hero__subtitle {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Image side */
+.dwp-hero__image-wrapper {
+    flex: 0 0 auto;
+}
+
+.dwp-hero__image {
+    display: block;
+    height: 160px;
+    width: auto;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+    .dwp-hero__inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dwp-hero__image {
+        height: 120px;
+    }
+}

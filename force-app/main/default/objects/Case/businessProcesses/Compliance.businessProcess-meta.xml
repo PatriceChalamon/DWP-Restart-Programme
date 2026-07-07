@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Compliance</fullName>
+    <description>Investigation process for the Compliance team</description>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Closed</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Comparison study</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Escalated</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>New</fullName>
+        <default>true</default>
+    </values>
+    <values>
+        <fullName>Reply Received</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Waiting on Customer</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Working for the strategy</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

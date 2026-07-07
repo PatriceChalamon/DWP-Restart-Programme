@@ -1,0 +1,27 @@
+.dwp-hero {
+    background-color: #1d70b8;
+    width: 100%;
+}
+
+.dwp-hero__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 15px;
+}
+
+.dwp-hero__title {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+    margin: 0;
+}
+
+.dwp-hero__subtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #ffffff;
+    margin: 0;
+}

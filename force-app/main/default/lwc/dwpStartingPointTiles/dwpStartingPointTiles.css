@@ -1,0 +1,117 @@
+/* Wrapper */
+.dwp-tiles-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 15px;
+}
+
+/* Header */
+.dwp-tiles-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.dwp-tiles__title {
+    margin-bottom: 5px !important;
+}
+
+.dwp-tiles__subtitle {
+    color: #505a5f;
+}
+
+/* 2×2 Grid */
+.dwp-tiles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 640px) {
+    .dwp-tiles-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Individual tile — position:relative so the illustration can be absolute */
+.dwp-tile {
+    position: relative;
+    border-radius: 4px;
+    padding: 25px 25px 20px;
+    box-sizing: border-box;
+    /* Enough room for the tallest illustration + button row */
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dwp-tile--yellow { background-color: #fef9c3; }
+.dwp-tile--blue   { background-color: #d5e8f3; }
+.dwp-tile--purple { background-color: #e8e1f5; }
+.dwp-tile--green  { background-color: #d1e8df; }
+
+/* Text content constrained to left ~60% so it never overlaps the illustration */
+.dwp-tile__body {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    height: 100%;
+}
+
+.dwp-tile__heading {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0b0c0c;
+    margin: 0 0 10px;
+}
+
+.dwp-tile__help {
+    margin-bottom: 5px !important;
+    color: #0b0c0c !important;
+}
+
+/* GOV.UK list */
+.dwp-tile .govuk-list--bullet {
+    margin-bottom: 15px !important;
+}
+
+.dwp-tile .govuk-list--bullet li {
+    margin-bottom: 3px;
+}
+
+/* Button pushed to bottom of the text column */
+.dwp-tile__cta-wrapper {
+    margin-top: auto;
+}
+
+/* Illustration — absolute, pinned bottom-right, no overflow */
+.dwp-tile__illustration {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 155px;
+    width: auto;
+    display: block;
+    pointer-events: none;
+}
+
+/* Override govuk-button--inverse colours for coloured tile */
+.dwp-tile .govuk-button--inverse {
+    background-color: #ffffff;
+    color: #1d70b8;
+    box-shadow: 0 2px 0 #003078;
+    margin-bottom: 0 !important;
+}
+
+.dwp-tile .govuk-button--inverse:hover {
+    background-color: #e8f0f8;
+    color: #003078;
+}
+
+.dwp-tile .govuk-button--inverse:focus {
+    color: #0b0c0c;
+    background-color: #fd0;
+    box-shadow: 0 2px 0 #0b0c0c;
+    outline: none;
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Iht_TypeOfReliefClaimed__c</fullName>
+    <label>Element of Estate Relief Claimed</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Gift or other transfer of value made within 7 years of the death of the spouse or civil partner who died first</fullName>
+                <default>false</default>
+                <label>Gift or other transfer of value made within 7 years of the death of the spouse or civil partner who died first</label>
+            </value>
+            <value>
+                <fullName>Legacy or asset passing under the will or intestacy</fullName>
+                <default>false</default>
+                <label>Legacy or asset passing under the will or intestacy</label>
+            </value>
+            <value>
+                <fullName>Jointly owned assets</fullName>
+                <default>false</default>
+                <label>Jointly owned assets</label>
+            </value>
+            <value>
+                <fullName>Assets held in trust to which the spouse or civil partner who died first was entitled to benefit</fullName>
+                <default>false</default>
+                <label>Assets held in trust to which the spouse or civil partner who died first was entitled to benefit</label>
+            </value>
+            <value>
+                <fullName>Gifts with reservation made by the spouse or civil partner who died first</fullName>
+                <default>false</default>
+                <label>Gifts with reservation made by the spouse or civil partner who died first</label>
+            </value>
+            <value>
+                <fullName>Liabilities against jointly owned assets</fullName>
+                <default>false</default>
+                <label>Liabilities against jointly owned assets</label>
+            </value>
+            <value>
+                <fullName>Relief and exemptions against jointly owned assets</fullName>
+                <default>false</default>
+                <label>Relief and exemptions against jointly owned assets</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

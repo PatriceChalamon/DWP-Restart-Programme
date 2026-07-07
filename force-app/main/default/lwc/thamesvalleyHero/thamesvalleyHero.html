@@ -1,0 +1,101 @@
+<template>
+    <section class="tvh-outer">
+        <div class="tvh-container">
+            <div class="hero-container govuk-width-container">
+                <div class="govuk-grid-row hero-content">
+                    <div class="govuk-grid-column-one-third hero-right">
+                        <div class="search-card govuk-!-padding-4 govuk-!-margin-bottom-6">
+                            <div class="search-header-row">
+                                <div class="header-text-group">
+                                    <h1 class="govuk-heading-l govuk-!-margin-bottom-1">Find what you need</h1>
+                                    <p class="govuk-body-s govuk-!-margin-top-1 govuk-!-margin-bottom-2">Search our services and information</p>
+                                </div>
+                            </div>
+
+                    <div class="search-component-wrapper fade-in">
+                        <div class="standard-search-container">
+                            <div class="standard-search-wrapper govuk-input__wrapper">
+                                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                                    <circle cx="9" cy="9" r="6" stroke="#505a5f" stroke-width="2"></circle>
+                                    <path d="M13.5 13.5L17 17" stroke="#505a5f" stroke-width="2" stroke-linecap="round"></path>
+                                </svg>
+                                <input
+                                    type="search"
+                                    class="standard-search-input govuk-input"
+                                    placeholder="Search site content"
+                                    aria-label="Search site content"
+                                    value={searchTerm}
+                                    oninput={handleSearchChange}
+                                />
+                                <button class="standard-search-btn" type="button">
+                                    Search
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="ask-agentforce-button" type="button" onclick={openAgentforceModal}>
+                            Ask Agentforce
+                        </button>
+                    </div>
+
+                    <div class="popular-section">
+                        <p class="popular-label govuk-!-margin-bottom-2 govuk-body-s">Popular:</p>
+                        <div class="popular-tags">
+                            <button class="tag-button govuk-tag govuk-tag--grey" onclick={handleTagClick} data-tag="Self-assessment">
+                                Self-assessment
+                            </button>
+                            <button class="tag-button govuk-tag govuk-tag--grey" onclick={handleTagClick} data-tag="Inheritance tax">
+                                Inheritance tax
+                            </button>
+                            <button class="tag-button govuk-tag govuk-tag--grey" onclick={handleTagClick} data-tag="Tax return">
+                                Tax return
+                            </button>
+                        </div>
+                    </div>
+                        </div> <!-- .search-card -->
+                    </div> <!-- .govuk-grid-column-one-third -->
+                </div> <!-- .govuk-grid-row.hero-content -->
+            </div> <!-- .hero-container.govuk-width-container -->
+        </div> <!-- .tvh-container -->
+    </section>
+
+    <template if:true={isModalOpen}>
+        <section role="dialog" aria-modal="true" class="agentforce-modal-backdrop">
+            <div class="agentforce-modal" role="document" aria-labelledby="agentforce-modal-title">
+                <header class="agentforce-modal__header">
+                    <h2 id="agentforce-modal-title" class="govuk-heading-m agentforce-modal__title">Ask Agentforce</h2>
+                    <button class="agentforce-modal__close govuk-link" type="button" onclick={closeAgentforceModal} aria-label="Close Ask Agentforce dialog">
+                        Close
+                    </button>
+                </header>
+                <div class="agentforce-modal__body">
+                    <c-messenger-chat
+                        agent-id={agentId}
+                        consumer-key={consumerKey}
+                        consumer-secret={consumerSecret}
+                        search-mode="true"
+                        search-mode-welcome-text="How can Agentforce help you today?"
+                        agent-name="Agentforce Virtual Assistant"
+                        theme-color="#203f91"
+                        gradient-start-color="#203f91"
+                        gradient-end-color="#3b5fc7"
+                        allow-voice-mode={allowVoiceMode}
+                        murf-api-key={murfApiKey}>
+                    </c-messenger-chat>
+
+                    <div class="ai-intro-card fade-in-up">
+                        <div class="ai-card-icon" aria-hidden="true">
+                            <img src="https://res.cloudinary.com/dqevjbera/image/upload/v1765913042/police-hat-inverse-trans_wexdem.avif" alt="" />
+                        </div>
+                        <div class="ai-card-content">
+                            <span class="ai-card-title govuk-caption-m">Powered by Agentforce</span>
+                            <p class="ai-card-text govuk-body-s">
+                                Ask questions, get guidance, and find the right HMRC services using our AI assistant.
+                            </p>
+                        </div>
+                    </div>
+                </div> <!-- .agentforce-modal__body -->
+            </div> <!-- .agentforce-modal -->
+        </section>
+    </template>
+</template>

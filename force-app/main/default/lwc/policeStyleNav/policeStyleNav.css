@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #333;
+}
+
+.psc-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.psc-bg {
+  background: url(https://www.police.uk/static/img/homepage-bg.jpg) center/cover no-repeat;
+  filter: blur(4px) brightness(0.8);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.psc-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.psc-card {
+  background: #fff;
+  text-align: center;
+  padding: 2rem 1.25rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.psc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.psc-icon {
+  font-size: 2rem;
+  color: #007ea9;
+  margin-bottom: 0.75rem;
+}
+
+.psc-title {
+  color: #007ea9;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.psc-desc {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.4;
+}

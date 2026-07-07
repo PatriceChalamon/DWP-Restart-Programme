@@ -1,0 +1,90 @@
+<template>
+    <div class="assessment-overview">
+        
+        <!-- Assessment Summary Card -->
+        <lightning-card title="Assessment Summary" icon-name="custom:custom88">
+            
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={hasData}>
+                <div class="summary-content">
+                    
+                    <!-- Two Column Layout -->
+                    <div class="summary-grid">
+                        
+                        <!-- Left Column - Statistics -->
+                        <div class="stats-section">
+                            <div class="stat-row">
+                                <span class="stat-label">Total Questions</span>
+                                <span class="stat-value">{overview.totalQuestions}</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Completed Responses</span>
+                                <span class="stat-value">{overview.completedResponses}</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Fully Compliant Count</span>
+                                <span class="stat-value stat-success">{overview.fullyCompliantCount}</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Partially Compliant Count</span>
+                                <span class="stat-value stat-warning">{overview.partiallyCompliantCount}</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - More Statistics -->
+                        <div class="stats-section">
+                            <div class="stat-row">
+                                <span class="stat-label">Non Compliant Count</span>
+                                <span class="stat-value stat-error">{overview.nonCompliantCount}</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Critical Issues Count</span>
+                                <span class="stat-value stat-error">{overview.criticalIssuesCount}</span>
+                            </div>
+                            <div class="stat-row overall-score">
+                                <span class="stat-label">Overall Compliance Score</span>
+                                <span class="stat-value stat-large">{overallScoreFormatted}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Assessment Progress</span>
+                            <span>{progressPercentage}% Complete</span>
+                        </div>
+                        <lightning-progress-bar 
+                            value={progressPercentage} 
+                            variant={progressVariant}>
+                        </lightning-progress-bar>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-section" slot="actions">
+                        <lightning-button 
+                            label="Complete Assessment" 
+                            onclick={navigateToQuestionnaire}
+                            variant="brand"
+                            icon-name="utility:checklist">
+                        </lightning-button>
+                    </div>
+
+                </div>
+            </template>
+
+            <template if:true={hasError}>
+                <div class="error-message">
+                    <p>Error loading assessment overview. Please refresh the page.</p>
+                </div>
+            </template>
+
+        </lightning-card>
+
+    </div>
+</template>

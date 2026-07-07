@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Upload File" icon-name="utility:upload">
+        <div class="slds-p-around_medium upload-container">
+            <template lwc:if={recordId}>
+                <div class="slds-text-body_regular slds-m-bottom_small">
+                    Please upload your document below.
+                </div>
+                <lightning-file-upload
+                    label="Attach Document"
+                    name="fileUploader"
+                    record-id={recordId}
+                    onuploadfinished={handleUploadFinished}
+                    multiple
+                    disabled={locked}>
+                </lightning-file-upload>
+            </template>
+        </div>
+    </lightning-card>
+</template>

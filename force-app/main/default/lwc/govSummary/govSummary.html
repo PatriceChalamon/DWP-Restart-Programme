@@ -1,0 +1,56 @@
+<template>
+    <c-gov-c-s-s-provider></c-gov-c-s-s-provider>
+    <div class="govuk-width-container">
+        <main class="govuk-main-wrapper " id="main-content" role="main">
+            <div class="govuk-grid-row">
+                <div class="govuk-grid-column-two-thirds">
+                    <div class="govuk-heading-l">{title}</div>
+
+                    <!-- start of a section -->
+                    <dl key={sectionName}  class="govuk-summary-list">
+                        <template for:each={sectionFields} for:item="sectionField">
+                            <div key={sectionField.key} class="govuk-summary-list__row">
+                                <dt class="govuk-summary-list__key">
+                                    {sectionField.label}
+                                </dt>
+                                <dd class="govuk-summary-list__value">
+                                    {sectionField.value}
+                                </dd>
+                                
+                                <!-- <template if:true={sectionField.destination}>
+                                    <dd class="govuk-summary-list__actions">
+                                        <a class="govuk-link" href="#" data-destination={sectionField.destination} onclick={handleChange}>
+                                            Change<span class="govuk-visually-hidden"> {sectionField.label}</span>
+                                        </a>
+                                    </dd>
+                                </template>
+                                <template if:false={sectionField.destination}>
+                                    <dd class="govuk-summary-list__actions">
+                                        <span class="govuk-visually-hidden"> {sectionField.label}</span>
+                                    </dd>
+                                </template> -->
+                            <!-- Row Actions -->
+                                <dd lwc:if={hasActions} class="govuk-summary-list__actions"> 
+                                    <template lwc:if={hasOneAction} for:each={sectionField.actions} for:item="action" for:index="actInd">
+                                        <a key={action} class="govuk-link" href="#" data-record={sectionField.destination} data-destination={action} onclick={handleChange}>
+                                        {action}<span class="govuk-visually-hidden"> {sectionField.label}</span>
+                                        </a>
+                                    </template>
+                                    <ul lwc:else class="govuk-summary-list__actions">
+                                        <template for:each={sectionField.actions} for:item="action" for:index="actInd">
+                                        <li key={action} class="govuk-summary-card__action">
+                                            <a class="govuk-link" href="#" data-record={sectionField.destination} data-destination={action} onclick={handleChange}>{action}<span class="govuk-visually-hidden">{action} Item</span></a>
+                                        </li>
+                                        </template>
+                                    </ul>
+                                </dd>
+                            </div>
+                        </template>
+                    </dl>
+
+                    <div class="html-element" lwc:dom="manual"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</template>

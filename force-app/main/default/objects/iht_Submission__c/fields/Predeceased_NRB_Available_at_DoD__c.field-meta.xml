@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Predeceased_NRB_Available_at_DoD__c</fullName>
+    <description>Lookup nil rate band available at DoD of spouse or civil partner who died first</description>
+    <label>Predeceased:NRB Available at DoD</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

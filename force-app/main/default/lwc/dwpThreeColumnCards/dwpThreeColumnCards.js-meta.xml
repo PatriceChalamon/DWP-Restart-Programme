@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Default</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <property name="card1Title"       type="String" label="Card 1 – Title"       default="Chat your way forward" />
+            <property name="card1Body"        type="String" label="Card 1 – Body text"   default="A quick chat with the AI work assistant can identify where you may need to improve. You'll get clear, personalised advice." />
+            <property name="card1LinkLabel"   type="String" label="Card 1 – Link label"  default="Start chat" />
+            <property name="card1PageApiName" type="String" label="Card 1 – Page API name" default="Ask_Agentforce__c" />
+
+            <property name="card2Title"       type="String" label="Card 2 – Title"       default="Plan your next steps" />
+            <property name="card2Body"        type="String" label="Card 2 – Body text"   default="Stuck in an endless application loop? An action plan breaks everything down into small, practical steps." />
+            <property name="card2LinkLabel"   type="String" label="Card 2 – Link label"  default="Create an action plan" />
+            <property name="card2PageApiName" type="String" label="Card 2 – Page API name" default="Action_Plan__c" />
+
+            <property name="card3Title"       type="String" label="Card 3 – Title"       default="Get your CV noticed" />
+            <property name="card3Body"        type="String" label="Card 3 – Body text"   default="Your CV needs to stand out from the crowd. The following guidance can help." />
+            <property name="card3LinkLabel"   type="String" label="Card 3 – Link label"  default="Learn more" />
+            <property name="card3PageApiName" type="String" label="Card 3 – Page API name" default="Build_a_CV__c" />
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

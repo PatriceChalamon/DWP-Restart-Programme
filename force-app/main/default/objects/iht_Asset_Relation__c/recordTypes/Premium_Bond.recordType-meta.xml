@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Premium_Bond</fullName>
+    <active>true</active>
+    <description>Premium Bond</description>
+    <label>Premium Bond</label>
+    <picklistValues>
+        <picklist>iht_role__c</picklist>
+        <values>
+            <fullName>Joint Owner</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

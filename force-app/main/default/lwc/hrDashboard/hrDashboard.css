@@ -1,0 +1,42 @@
+.white-bg {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    height: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.white-bg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.custom-icon-container {
+    --slds-c-icon-color-background: #3b82f6; /* Matching the blue in the image */
+    padding: 8px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.title-text {
+    color: #1a1a1a;
+    font-size: 1.1rem;
+}
+
+.subtitle-text {
+    color: #666666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.bullet-list {
+    color: #444444;
+    font-size: 0.85rem;
+    margin-left: 1rem;
+}
+
+/* Ensure dots are blue like the screenshot */
+.bullet-list li::marker {
+    color: #3b82f6;
+}

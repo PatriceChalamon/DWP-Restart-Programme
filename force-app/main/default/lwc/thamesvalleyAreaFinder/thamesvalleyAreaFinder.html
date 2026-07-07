@@ -1,0 +1,89 @@
+<template>
+    <div class="area-finder-section">
+        <div class="section-header">
+            <h1 class="main-title">What's happening in your area?</h1>
+            <p class="section-description">
+                Find your local officer, get the latest crime statistics and advice, help us with 
+                appeals for information and find out what we're doing to tackle crime in your area.
+            </p>
+        </div>
+
+        <div class="finder-container">
+            <h2 class="finder-label">Find your area</h2>
+            
+            <div class="search-wrapper">
+                <div class="search-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </div>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    placeholder="Enter postcode or address"
+                    value={searchTerm}
+                    onchange={handleSearchChange}
+                    onkeypress={handleKeyPress}
+                />
+                <button class="search-button" onclick={handleSearch}>
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <span class="divider-text">or</span>
+                <div class="divider-line"></div>
+            </div>
+
+            <button class="location-button" onclick={handleUseLocation}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                    <line x1="12" y1="2" x2="12" y2="6"/>
+                    <line x1="12" y1="18" x2="12" y2="22"/>
+                    <line x1="2" y1="12" x2="6" y2="12"/>
+                    <line x1="18" y1="12" x2="22" y2="12"/>
+                </svg>
+                Use current location
+            </button>
+
+            <div class="quick-links">
+                <p class="quick-links-label">Thames Valley areas:</p>
+                <div class="quick-links-grid">
+                    <a href="#" class="quick-link-card" onclick={handleQuickLinkClick} data-area="Berkshire">
+                        <div class="quick-link-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <span class="quick-link-text">Berkshire</span>
+                    </a>
+                    <a href="#" class="quick-link-card" onclick={handleQuickLinkClick} data-area="Buckinghamshire">
+                        <div class="quick-link-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <span class="quick-link-text">Buckinghamshire</span>
+                    </a>
+                    <a href="#" class="quick-link-card" onclick={handleQuickLinkClick} data-area="Oxfordshire">
+                        <div class="quick-link-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <span class="quick-link-text">Oxfordshire</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

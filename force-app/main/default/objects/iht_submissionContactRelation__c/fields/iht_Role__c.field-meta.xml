@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_Role__c</fullName>
+    <description>The role the Contact plays in relation to the IHT Submission</description>
+    <label>Role</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Requested Access</fullName>
+                <default>false</default>
+                <label>Requested Access</label>
+            </value>
+            <value>
+                <fullName>Agent</fullName>
+                <default>false</default>
+                <label>Agent</label>
+            </value>
+            <value>
+                <fullName>Co-Executor</fullName>
+                <default>false</default>
+                <label>Co-Executor</label>
+            </value>
+            <value>
+                <fullName>Executor</fullName>
+                <default>false</default>
+                <label>Executor</label>
+            </value>
+            <value>
+                <fullName>Deceased Spouse</fullName>
+                <default>false</default>
+                <label>Deceased Spouse</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

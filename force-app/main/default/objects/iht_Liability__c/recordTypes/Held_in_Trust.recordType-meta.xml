@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Held_in_Trust</fullName>
+    <active>true</active>
+    <description>Liability to be recorded against an asset Held in Trust</description>
+    <label>Held in Trust</label>
+</RecordType>

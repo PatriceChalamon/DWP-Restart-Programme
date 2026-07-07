@@ -1,0 +1,78 @@
+:host {
+    --govuk-border-colour: #b1b4b6;
+    --govuk-secondary-text-colour: #505a5f;
+    --govuk-link-colour: #1d70b8;
+}
+
+.govuk-width-container {
+    max-width: 100%;
+    padding: 20px;
+}
+
+.govuk-heading-l {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0b0c0c;
+}
+
+/* The outer box seen in the Case List */
+.table-container {
+    border: 1px solid var(--govuk-border-colour);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.govuk-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.govuk-table__header {
+    padding: 12px 16px;
+    text-align: left;
+    color: var(--govuk-secondary-text-colour);
+    border-bottom: 1px solid var(--govuk-border-colour);
+    font-weight: 700;
+}
+
+.govuk-table__cell {
+    padding: 12px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--govuk-border-colour);
+}
+
+/* Alternating Row Colors (Zebra Striping) */
+.govuk-table__body .govuk-table__row:nth-child(odd) {
+    background-color: #f8f8f8;
+}
+
+.govuk-table__body .govuk-table__row:nth-child(even) {
+    background-color: #ffffff;
+}
+
+/* Removes border from last functional row */
+.footer-row .govuk-table__cell {
+    border-bottom: none;
+    height: 10px;
+}
+
+/* Tag Styles */
+.govuk-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.govuk-tag--green  { background-color: #d3f2e2; color: #006435; }
+.govuk-tag--grey   { background-color: #f3f2f1; color: #383f43; }
+.govuk-tag--blue   { background-color: #d2e2f1; color: #144e81; }
+
+.task-hint {
+    font-size: 14px;
+    color: var(--govuk-secondary-text-colour);
+    margin-top: 4px;
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_405_Property_Tenure__c</fullName>
+    <inlineHelpText>State whether the deceased owned the property outright (freehold) or had a lease
+(leasehold). For leasehold property enter the number of years left on the lease and the
+annual ground rent.</inlineHelpText>
+    <label>ZZ Property Tenure</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

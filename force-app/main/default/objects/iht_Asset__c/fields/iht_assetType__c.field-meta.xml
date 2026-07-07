@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_assetType__c</fullName>
+    <description>The type of the asset; sub-category against the overall record type</description>
+    <inlineHelpText>The type of the asset; sub-category against the overall record type</inlineHelpText>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>House</fullName>
+                <default>false</default>
+                <label>House</label>
+            </value>
+            <value>
+                <fullName>Flat</fullName>
+                <default>false</default>
+                <label>Flat</label>
+            </value>
+            <value>
+                <fullName>Commercial</fullName>
+                <default>false</default>
+                <label>Commercial</label>
+            </value>
+            <value>
+                <fullName>Residence</fullName>
+                <default>false</default>
+                <label>Residence</label>
+            </value>
+            <value>
+                <fullName>Other land, buildings and rights over land</fullName>
+                <default>false</default>
+                <label>Other land, buildings and rights over land</label>
+            </value>
+            <value>
+                <fullName>Jewellery</fullName>
+                <default>false</default>
+                <label>Jewellery</label>
+            </value>
+            <value>
+                <fullName>Bank or building society account</fullName>
+                <default>false</default>
+                <label>Bank or building society account</label>
+            </value>
+            <value>
+                <fullName>National Savings Account</fullName>
+                <default>false</default>
+                <label>National Savings Account</label>
+            </value>
+            <value>
+                <fullName>Premium Bond</fullName>
+                <default>false</default>
+                <label>Premium Bond</label>
+            </value>
+            <value>
+                <fullName>Other National Savings or Investments product</fullName>
+                <default>false</default>
+                <label>Other National Savings or Investments product</label>
+            </value>
+            <value>
+                <fullName>Antique, Work of Art, Collection</fullName>
+                <default>false</default>
+                <label>Antique, Work of Art, Collection</label>
+            </value>
+            <value>
+                <fullName>Vehicles, Boats, Aircraft</fullName>
+                <default>false</default>
+                <label>Vehicles, Boats, Aircraft</label>
+            </value>
+            <value>
+                <fullName>Other Household Goods</fullName>
+                <default>false</default>
+                <label>Other Household Goods</label>
+            </value>
+            <value>
+                <fullName>Vehicle</fullName>
+                <default>false</default>
+                <label>Vehicle</label>
+            </value>
+            <value>
+                <fullName>Boat</fullName>
+                <default>false</default>
+                <label>Boat</label>
+            </value>
+            <value>
+                <fullName>Aircraft</fullName>
+                <default>false</default>
+                <label>Aircraft</label>
+            </value>
+            <value>
+                <fullName>Antique</fullName>
+                <default>false</default>
+                <label>Antique</label>
+            </value>
+            <value>
+                <fullName>Work of Art</fullName>
+                <default>false</default>
+                <label>Work of Art</label>
+            </value>
+            <value>
+                <fullName>Collection</fullName>
+                <default>false</default>
+                <label>Collection</label>
+            </value>
+            <value>
+                <fullName>UK government and municipal securities</fullName>
+                <default>false</default>
+                <label>UK government and municipal securities</label>
+            </value>
+            <value>
+                <fullName>Listed Stocks, Shares and Investments (non controlling)</fullName>
+                <default>false</default>
+                <label>Listed Stocks, Shares and Investments (non controlling)</label>
+            </value>
+            <value>
+                <fullName>Continuing pension payment</fullName>
+                <default>false</default>
+                <label>Continuing pension payment</label>
+            </value>
+            <value>
+                <fullName>Death benefit</fullName>
+                <default>false</default>
+                <label>Death benefit</label>
+            </value>
+            <value>
+                <fullName>Deceased&apos;s Life</fullName>
+                <default>false</default>
+                <label>Deceased&apos;s Life</label>
+            </value>
+            <value>
+                <fullName>Other&apos;s Life</fullName>
+                <default>false</default>
+                <label>Other&apos;s Life</label>
+            </value>
+            <value>
+                <fullName>Continuing Payment</fullName>
+                <default>false</default>
+                <label>Continuing Payment</label>
+            </value>
+            <value>
+                <fullName>Lump Sum Payable</fullName>
+                <default>false</default>
+                <label>Lump Sum Payable</label>
+            </value>
+            <value>
+                <fullName>Transfers, disposals or changes in last 2 years of life</fullName>
+                <default>false</default>
+                <label>Transfers, disposals or changes in last 2 years of life</label>
+            </value>
+            <value>
+                <fullName>Contributions in last 2 years</fullName>
+                <default>false</default>
+                <label>Contributions in last 2 years</label>
+            </value>
+            <value>
+                <fullName>Legacies and Assets</fullName>
+                <default>false</default>
+                <label>Legacies and Assets</label>
+            </value>
+            <value>
+                <fullName>Jointly owned assets</fullName>
+                <default>false</default>
+                <label>Jointly owned assets</label>
+            </value>
+            <value>
+                <fullName>Assets owned jointly only with spouse or civil partner</fullName>
+                <default>false</default>
+                <label>Assets owned jointly only with spouse or civil partner</label>
+            </value>
+            <value>
+                <fullName>Other assets owned jointly</fullName>
+                <default>false</default>
+                <label>Other assets owned jointly</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

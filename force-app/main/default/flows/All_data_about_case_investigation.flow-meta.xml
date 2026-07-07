@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>Main_output</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Main output</label>
+        <locationX>176</locationX>
+        <locationY>842</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>In the investigation of 00001482, two documents were required and have been uploaded: an Energy Bill and an HMRC New Document. The Energy Bill provided details such as a bill date of 7th April 2024 and a payment date of 21st April 2024, linked to MERCHANTS&apos;s residence at FLAT 9, COLLINGTON STREET, GREENWICH, with an account number 694019. The document is less than one year old, meeting the investigation&apos;s criteria for recency. However, the name associated with the document does not match Lauren Bailey, which requires further attention. The HMRC New Document has also been submitted, but details of its content have not been specified here. Both documents are crucial for the ongoing investigation by HMRC, emphasizing the importance of their accuracy and relevance to the case at hand.
+</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Output_per_document_checklist_items</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Output per document checklist items</label>
+        <locationX>440</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>We have the following document checklist items, which are:
+Document name {!Loop_through_document_checklist_items.Name}
+Document category
+{!Loop_through_document_checklist_items.DocumentCategoryId}
+with the description of the documents
+Uploaded document extracted text
+{!Get_extracted_text.LONGTEXT__c}
+</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_extracted_texts</targetReference>
+        </connector>
+    </assignments>
+    <environments>Default</environments>
+    <interviewLabel>*All data about case investigation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>*All data about case investigation</label>
+    <loops>
+        <name>Loop_extracted_texts</name>
+        <label>Loop extracted texts</label>
+        <locationX>352</locationX>
+        <locationY>458</locationY>
+        <collectionReference>Get_document_checklist_items</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Output_per_document_checklist_items</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Loop_through_document_checklist_items</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_through_document_checklist_items</name>
+        <label>Loop through document checklist items</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <collectionReference>Get_document_checklist_items</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Get_extracted_text</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Main_output</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>PromptFlow</processType>
+    <recordLookups>
+        <name>Get_document_checklist_items</name>
+        <label>Get document checklist items</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_through_document_checklist_items</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentRecordId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Input.Case.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>DocumentChecklistItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_extracted_text</name>
+        <label>Get extracted text</label>
+        <locationX>352</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_extracted_texts</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Document_Checklist_Item__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_through_document_checklist_items.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Extracted_text__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <capabilityTypes>
+            <name>FlexTemplate://Compliance_insights</name>
+            <capabilityName>FlexTemplate://Compliance_insights</capabilityName>
+            <inputs>
+                <name>Case</name>
+                <capabilityInputName>Case</capabilityInputName>
+                <dataType>SOBJECT://Case</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+        </capabilityTypes>
+        <connector>
+            <targetReference>Get_document_checklist_items</targetReference>
+        </connector>
+        <triggerType>Capability</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>DWP_CV_Summary</developerName>
+    <masterLabel>DWP CV Summary</masterLabel>
+    <type>einstein_gpt__flex</type>
+    <templateVersions>
+        <content>
+You are a DWP Job Restart advisor reviewing a CV uploaded by a job seeker via the DWP Experience Cloud portal.
+
+CV Content:
+{!$Input:CVContent}
+
+Please provide a structured summary of this CV covering:
+1. **Candidate Overview** - a one-sentence profile of the candidate based on their experience and skills.
+2. **Key Skills** - list up to 8 relevant skills identified in the CV.
+3. **Work Experience** - summarise each role with employer, job title, dates, and key responsibilities (2-3 bullet points per role).
+4. **Education and Qualifications** - list qualifications, institutions, and dates.
+5. **Suitability for Job Restart** - a brief assessment of the candidate's readiness for employment, highlighting any gaps or strengths relevant to a DWP Job Restart adviser.
+
+Keep the summary professional, factual, and concise. Do not invent information not present in the CV.
+        </content>
+        <inputs>
+            <apiName>CVContent</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>CV Content</masterLabel>
+            <referenceName>Input:CVContent</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultAnthropic</primaryModel>
+        <status>Published</status>
+    </templateVersions>
+</GenAiPromptTemplate>

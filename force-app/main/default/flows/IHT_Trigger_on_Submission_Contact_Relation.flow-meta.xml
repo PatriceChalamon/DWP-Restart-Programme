@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Create_Community_User</name>
+        <label>Create Community User</label>
+        <locationX>176</locationX>
+        <locationY>755</locationY>
+        <actionName>IHTCreateCommunityUser</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>originalDeclarerId</name>
+            <value>
+                <elementReference>Get_Person_Account.Owner.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>permissionSetId</name>
+            <value>
+                <elementReference>Get_IHT_Permission_Set_ID.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>personAccount</name>
+            <value>
+                <elementReference>Get_Person_Account</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>profileId</name>
+            <value>
+                <elementReference>Get_Customer_Community_Plus_Login_User_ID.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>IHTCreateCommunityUser</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <description>Triggered when a secondary declarer has been invited.
+Updated user profile to match what is in SIT
+Update the OwnerId field to a user ID that is valid in SIT</description>
+    <environments>Default</environments>
+    <interviewLabel>IHT Trigger on Submission Contact Relation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>IHT Trigger on Submission Contact Relation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Customer_Community_Plus_Login_User_ID</name>
+        <label>Get Customer Community Plus Login User ID</label>
+        <locationX>176</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_IHT_Permission_Set_ID</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Customer Community Plus User</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Profile</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>We will use the IHT_Manager permission set for now but this can be changed later on once we have defined all the different permission sets for secondary declarers.</description>
+        <name>Get_IHT_Permission_Set_ID</name>
+        <label>Get IHT Permission Set ID</label>
+        <locationX>176</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Community_User</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>IHT_Manager</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PermissionSet</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Fetch the person account associate to the submission</description>
+        <name>Get_Person_Account</name>
+        <label>Get Person Account</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Person_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PersonContactId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.iht_relatedBusinessContactOrPerson__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Update ownership of person account</description>
+        <name>Update_Person_Account</name>
+        <label>Update Person Account</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Get_Customer_Community_Plus_Login_User_ID</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Person_Account.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>IHT_Original_Declarer__c</field>
+            <value>
+                <elementReference>Get_Person_Account.Owner.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>005Pv0000031r90IAA</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Person_Account</targetReference>
+        </connector>
+        <object>iht_submissionContactRelation__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

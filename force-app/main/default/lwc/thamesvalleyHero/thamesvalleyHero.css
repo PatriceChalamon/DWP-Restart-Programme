@@ -1,0 +1,771 @@
+.hero-container {
+    position: relative;
+    min-height: 593px;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 40px 20px 40px 20px;
+    color: #0b0c0c; /* GOV.UK body text */
+    margin-top: 0;
+}
+
+.tvh-outer {
+    /* Ensure any parent full-width container doesn't bleed */
+    width: 100%;
+}
+
+.tvh-container {
+    /* Constrain width and center */
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%; /* Ensure it takes full width up to max-width */
+
+    /* Horizontal breathing room that collapses on small screens */
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* Optional: tighten at larger breakpoints where SLDS might add extra gutters */
+@media (min-width: 1280px) {
+    .tvh-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+/* Ensure the hero container doesn't add extra vertical spacing */
+.hero-container {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: auto;
+    margin: 0; /* Remove any default margins */
+}
+
+/* Reduce overall vertical spacing in the component */
+.tvh-outer {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0; /* Remove any default margins */
+}
+
+/* Reduce spacing in hero content */
+.hero-content {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 100%; /* Ensure full width within container */
+}
+
+/* Ensure the entire component is centered */
+section.tvh-outer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* If the nested govuk-width-container or SLDS grid forces full bleed, normalize it */
+.govuk-width-container {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Keep existing hero internals, but avoid double padding on the outer layer */
+.hero-container {
+    /* retain your background, min-height, etc. */
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Optionally ensure inner grid doesn't re-expand width beyond wrapper */
+.hero-content {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Maintain responsiveness: reduce outer padding on very small screens */
+@media (max-width: 480px) {
+    .tvh-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+.hero-content {
+    max-width: 1100px; /* align closer to govuk-width-container */
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    padding-bottom: 8px; /* reduce space after the component */
+}
+
+/* Left Section */
+.hero-left {
+    flex: 1;
+    max-width: 600px;
+}
+
+.branding {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.hero-description {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background-color: white;
+    color: #1e3a8a;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-icon {
+    transition: transform 0.2s ease;
+}
+
+.btn-primary:hover .btn-icon {
+    transform: translateY(2px);
+}
+
+/* NEW: Voice Button Styling */
+.btn-voice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #203f91 0%, #2d4fa8 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-voice::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-voice:hover::before {
+    left: 100%;
+}
+
+.btn-voice:hover {
+    background: linear-gradient(135deg, #1a2f6f 0%, #203f91 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(32, 63, 145, 0.3);
+}
+
+.voice-icon {
+    transition: transform 0.2s ease;
+}
+
+.btn-voice:hover .voice-icon {
+    transform: scale(1.1);
+}
+
+.btn-voice:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    padding: 14px 28px;
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Right Section - Search Card */
+.hero-right {
+    flex: 0 0 650px; 
+    max-width: 100%;
+}
+
+.search-card {
+    background:#ffffff;
+    border-radius: 0; /* GDS uses square corners */
+    padding: 24px;
+    box-shadow: none; /* GDS avoids heavy shadows */
+    border: 1px solid #b1b4b6; /* GOV.UK border colour */
+}
+
+/* Header Row to align Title and Toggle */
+.search-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.search-title,
+.govuk-heading-l {
+    color: #0b0c0c;
+}
+
+.search-subtitle {
+    color: #505a5f; /* GOV.UK secondary text */
+    margin: 0;
+}
+
+/* Toggle Switch Styles */
+.search-mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 30px;
+    border: 1px solid #e2e8f0;
+}
+
+.ai-label-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-new {
+    background-color: #203f91;
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    animation: pulseBadge 2s infinite;
+}
+
+@keyframes pulseBadge {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(32, 63, 145, 0.4); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 4px rgba(32, 63, 145, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(32, 63, 145, 0); }
+}
+
+.toggle-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.toggle-label.active {
+    color: #1e3a8a;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .4s;
+}
+
+.slider.round {
+    border-radius: 22px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+    background-color: #203f91;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #203f91;
+}
+
+input:checked + .slider:before {
+    transform: translateX(18px);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.4s ease;
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Search Wrapper Spacing */
+.search-component-wrapper {
+    margin-bottom: 16px;
+    min-height: auto; 
+}
+
+/* AI Feature Intro Card */
+.ai-intro-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-left: 4px solid #203f91;
+    margin-top: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.ai-card-icon {
+    background: #203f91;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ai-card-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.ai-card-content {
+    flex: 1;
+}
+
+.ai-card-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+}
+
+.ai-card-text {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Remove extra spacing after popular section */
+.search-card > :last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Ensure no extra spacing in the search component wrapper */
+.search-component-wrapper {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Standard Search Styles */
+.standard-search-container {
+    width: 100%;
+}
+
+.standard-search-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 0;
+    border: 2px solid #0b0c0c; /* GOV.UK input border weight */
+}
+
+.standard-search-wrapper:focus-within {
+    outline: 3px solid transparent;
+    box-shadow: 0 0 0 3px #fd0; /* GOV.UK focus yellow */
+    border-color: #0b0c0c;
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    pointer-events: none;
+    /* Improve visibility of the search icon */
+    fill: #505a5f;
+    stroke: #505a5f;
+}
+
+.standard-search-input {
+    flex: 1;
+    height: 44px;
+    border: none;
+    outline: none;
+    padding: 0 110px 0 48px;
+    font-size: 19px; /* GOV.UK base size */
+    line-height: 1.31579;
+    background: transparent;
+    color: #0b0c0c;
+    border-radius: 0;
+}
+
+.standard-search-input::placeholder {
+    color: #505a5f;
+}
+
+.standard-search-btn {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    bottom: 6px;
+    background-color: #00703c; /* GOV.UK green button */
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 0;
+    padding: 0 18px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    /* Ensure it's visible and properly styled */
+    min-width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.standard-search-btn:hover {
+    background-color: #005a30; /* darker green hover */
+}
+
+/* Reduce spacing */
+.search-card {
+    padding: 16px;
+}
+
+.search-header-row {
+    margin-bottom: 16px;
+}
+
+.popular-section {
+    margin-top: 16px;
+}
+
+.popular-tags {
+    gap: 8px;
+}
+
+.tag-button {
+    padding: 2px 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Ensure proper spacing between tags */
+.tag-button:not(:first-child) {
+    margin-left: 4px;
+}
+
+/* Messenger Chat Integration */
+.search-card c-messenger-chat {
+    width: 100%;
+    display: block;
+}
+
+.ask-agentforce-button {
+    margin-top: 16px;
+    padding: 10px 18px;
+    border-radius: 0;
+    border: 2px solid #1d70b8;
+    background: #ffffff;
+    color: #1d70b8;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ask-agentforce-button:hover {
+    background: #f3f2f1;
+}
+
+.ask-agentforce-button:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 14px rgba(32, 63, 145, 0.25);
+}
+
+/* Modal GDS Styling */
+.agentforce-modal {
+    background: #ffffff;
+    border-radius: 0; /* GDS uses square corners */
+    max-width: 900px;
+    width: 100%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Lighter shadow for GDS */
+    overflow: hidden;
+    border: 1px solid #b1b4b6; /* GOV.UK border color */
+}
+
+.agentforce-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid #b1b4b6;
+    background: #f3f2f1;
+}
+
+.agentforce-modal__title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0b0c0c;
+    margin: 0;
+}
+
+.agentforce-modal__close {
+    border: none;
+    background: transparent;
+    color: #1d70b8;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 0;
+}
+
+.agentforce-modal__close:hover {
+    text-decoration: underline;
+    background: transparent;
+    color: #1d70b8;
+}
+
+.agentforce-modal__body {
+    padding: 16px 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+
+.agentforce-modal__body c-messenger-chat {
+    width: 100%;
+    display: block;
+    flex: 1 1 auto;
+}
+
+/* Ensure modal is properly centered and respects GDS branding */
+.agentforce-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    /* Ensure it covers the entire viewport */
+    width: 100vw;
+    height: 100vh;
+}
+
+.agentforce-modal {
+    background: #ffffff;
+    border-radius: 0; /* GDS uses square corners */
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Lighter shadow for GDS */
+    overflow: hidden;
+    border: 1px solid #b1b4b6; /* GOV.UK border color */
+    /* Ensure it's always centered */
+    margin: auto;
+}
+
+/* GDS-compliant header styling */
+.agentforce-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid #b1b4b6;
+    background: #f3f2f1;
+    /* Ensure header is properly aligned */
+    width: 100%;
+}
+
+/* GDS-compliant close button styling */
+.agentforce-modal__close {
+    border: none;
+    background: transparent;
+    color: #1d70b8;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 0;
+    text-decoration: none;
+}
+
+.agentforce-modal__close:hover {
+    text-decoration: underline;
+    background: transparent;
+    color: #1d70b8;
+}
+
+/* GDS-compliant body styling */
+.agentforce-modal__body {
+    padding: 16px 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    /* Ensure body fills available space */
+    flex: 1;
+}
+
+/* Ensure messenger chat fills the modal body */
+.agentforce-modal__body c-messenger-chat {
+    width: 100%;
+    display: block;
+    flex: 1 1 auto;
+}
+
+/* GDS-compliant styling for AI intro card */
+.ai-intro-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-left: 4px solid #203f91;
+    margin-top: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.ai-card-icon {
+    background: #203f91;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ai-card-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.ai-card-content {
+    flex: 1;
+}
+
+.ai-card-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+}
+
+.ai-card-text {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0;
+}

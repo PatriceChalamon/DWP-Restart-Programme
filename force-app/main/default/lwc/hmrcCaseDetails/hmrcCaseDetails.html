@@ -1,0 +1,85 @@
+<template>
+    <div class="gov-wrapper">
+
+        <!-- Header -->
+        <div class="govuk-header">
+            <div class="govuk-header__container">
+                <span class="govuk-header__product-name">GOV.UK</span>
+                <span class="govuk-header__service-name">Case Management Service</span>
+            </div>
+        </div>
+
+        <div class="govuk-width-container">
+
+            <!-- Loading -->
+            <template if:false={hasLoaded}>
+                <p class="govuk-body">Loading tasks...</p>
+            </template>
+
+            <!-- Error -->
+            <template if:true={hasError}>
+                <div class="govuk-error-summary" role="alert">
+                    <h2 class="govuk-error-summary__title">There is a problem</h2>
+                    <div class="govuk-error-summary__body">
+                        <p class="govuk-body">{errorMessage}</p>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Main content -->
+            <template if:true={hasLoaded}>
+                <div class="govuk-phase-banner">
+                    <p class="govuk-phase-banner__content">
+                        <strong class="govuk-tag govuk-phase-banner__content__tag">BETA</strong>
+                        <span class="govuk-phase-banner__text">This is a new service</span>
+                    </p>
+                </div>
+
+                <a href="#" class="govuk-back-link">Back</a>
+
+                <h1 class="govuk-heading-xl">{accountName}</h1>
+                <h2 class="govuk-heading-m">Application incomplete</h2>
+                <p class="govuk-body">You have completed {completedCount} of {totalCount} tasks.</p>
+
+                <ul class="govuk-task-list">
+                    <template for:each={tasks} for:item="task">
+                        <li key={task.id} class="govuk-task-list__item">
+                            <div class="govuk-task-list__name-and-hint">
+                                <a class="govuk-link govuk-task-list__link" href="#">
+                                    {task.subject}
+                                </a>
+                                <template if:true={task.description}>
+                                    <div class="govuk-task-list__hint">
+                                        {task.description}
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="govuk-task-list__status">
+                                <template if:true={task.isCompleted}>
+                                    <span class="govuk-task-list__status--completed">Completed</span>
+                                </template>
+                                <template if:false={task.isCompleted}>
+                                    <strong class={task.tagClass}>{task.statusLabel}</strong>
+                                </template>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+
+            </template>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="govuk-footer">
+            <div class="govuk-width-container">
+                <span class="govuk-footer__licence-description">
+                    All content is available under the
+                    <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>,
+                    except where otherwise stated
+                </span>
+            </div>
+        </footer>
+
+    </div>
+</template>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Default</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <property name="sectionTitle"    type="String" label="Section Title"    default="Not sure where to start?" />
+            <property name="sectionSubtitle" type="String" label="Section Subtitle" default="Try one of these options" />
+
+            <property name="tile1Title"        type="String" label="Tile 1 – Title"          default="I've applied for so many jobs, I'm not getting anywhere." />
+            <property name="tile1BulletPoint1" type="String" label="Tile 1 – Bullet point 1" default="plan your next steps" />
+            <property name="tile1BulletPoint2" type="String" label="Tile 1 – Bullet point 2" default="stay motivated" />
+            <property name="tile1BulletPoint3" type="String" label="Tile 1 – Bullet point 3" default="feel more confident" />
+            <property name="tile1PageApiName"  type="String" label="Tile 1 – Page API name"  default="applied_for_jobs__c" />
+
+            <property name="tile2Title"        type="String" label="Tile 2 – Title"          default="I'm in a rut. I want a change but I don't know how." />
+            <property name="tile2BulletPoint1" type="String" label="Tile 2 – Bullet point 1" default="explore different roles" />
+            <property name="tile2BulletPoint2" type="String" label="Tile 2 – Bullet point 2" default="identify your skills" />
+            <property name="tile2BulletPoint3" type="String" label="Tile 2 – Bullet point 3" default="build a strong CV" />
+            <property name="tile2PageApiName"  type="String" label="Tile 2 – Page API name"  default="in_a_rut__c" />
+
+            <property name="tile3Title"        type="String" label="Tile 3 – Title"          default="I look at plenty of jobs but I rarely apply." />
+            <property name="tile3BulletPoint1" type="String" label="Tile 3 – Bullet point 1" default="remain positive" />
+            <property name="tile3BulletPoint2" type="String" label="Tile 3 – Bullet point 2" default="overcome setbacks" />
+            <property name="tile3BulletPoint3" type="String" label="Tile 3 – Bullet point 3" default="find training courses" />
+            <property name="tile3PageApiName"  type="String" label="Tile 3 – Page API name"  default="rarely_apply__c" />
+
+            <property name="tile4Title"        type="String" label="Tile 4 – Title"          default="How do I stand out from other applicants?" />
+            <property name="tile4BulletPoint1" type="String" label="Tile 4 – Bullet point 1" default="prepare for interviews" />
+            <property name="tile4BulletPoint2" type="String" label="Tile 4 – Bullet point 2" default="refine job applications" />
+            <property name="tile4BulletPoint3" type="String" label="Tile 4 – Bullet point 3" default="communicate your skillset" />
+            <property name="tile4PageApiName"  type="String" label="Tile 4 – Page API name"  default="stand_out__c" />
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

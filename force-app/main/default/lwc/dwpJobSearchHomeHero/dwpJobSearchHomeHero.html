@@ -1,0 +1,51 @@
+<template>
+    <!-- Blue banner — title only, with extra bottom padding to create the overlap zone -->
+    <div class="dwp-hero-bg">
+        <div class="dwp-hero-bg__inner">
+            <h1 class="dwp-hero__title">{pageTitle}</h1>
+        </div>
+    </div>
+
+    <!-- Card row — pulled up into the blue zone via negative margin-top -->
+    <div class="dwp-hero-card-row">
+        <div class="dwp-hero-card">
+            <div class="dwp-hero-card__fields">
+
+                <div class="dwp-hero-card__field-group">
+                    <label class="dwp-hero-card__label" for="roleInput">What job are you looking for?</label>
+                    <input
+                        id="roleInput"
+                        class="dwp-hero-card__input"
+                        type="text"
+                        value={role}
+                        onchange={handleRoleChange}
+                        onkeydown={handleKeyDown}
+                        autocomplete="off"
+                    />
+                </div>
+
+                <div class="dwp-hero-card__field-group">
+                    <label class="dwp-hero-card__label" for="locationInput">City or postcode</label>
+                    <input
+                        id="locationInput"
+                        class="dwp-hero-card__input"
+                        type="text"
+                        value={location}
+                        onchange={handleLocationChange}
+                        onkeydown={handleKeyDown}
+                        autocomplete="off"
+                    />
+                </div>
+
+                <div class="dwp-hero-card__btn-wrapper">
+                    <button class="dwp-hero-card__btn" onclick={handleSearch}>Search</button>
+                </div>
+
+            </div>
+
+            <div class="dwp-hero-card__illustration" aria-hidden="true">
+                <img src={searchImg} alt="" />
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default,lightning__AppPage,lightning__RecordPage,lightning__HomePage">
+            <property name="agentName"           type="String"  default="Agent Hope"    label="Agent Name" />
+            <property name="agentId"             type="String"  default=""              label="Agent ID" />
+            <property name="consumerKey"         type="String"  default=""              label="Consumer Key" />
+            <property name="consumerSecret"      type="String"  default=""              label="Consumer Secret" />
+            <property name="themeColor"          type="String"  default="#1d70b8"       label="Theme Colour (hex)" />
+            <property name="gradientStartColor"  type="String"  default=""              label="Header Gradient Start" />
+            <property name="gradientEndColor"    type="String"  default=""              label="Header Gradient End" />
+            <property name="welcomeMessage"      type="String"  default="Hello! How can I assist you today?" label="Welcome Message" />
+            <property name="allowVoiceMode"      type="Boolean" default="true"          label="Allow Voice Mode" />
+            <property name="defaultDarkMode"     type="Boolean" default="false"         label="Default Dark Mode" />
+            <property name="murfApiKey"          type="String"  default=""              label="Murf API Key (optional)" />
+            <property name="avatarStaticSrc"     type="String"  default=""              label="Avatar Static Image URL (idle)" />
+            <property name="avatarIdleSrc"       type="String"  default=""              label="Avatar Idle Video URL (unused)" />
+            <property name="avatarSpeakingSrc"   type="String"  default=""              label="Avatar Speaking Video URL" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

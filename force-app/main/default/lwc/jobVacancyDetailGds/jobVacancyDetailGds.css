@@ -1,0 +1,195 @@
+@font-face {
+    font-family: "GDS Transport";
+    src: url(/sfsites/c/resource/uxgovuk__light_94a07e06a1_v2) format("woff2"),
+         url(/sfsites/c/resource/uxgovuk__light_f591b13f7d_v2) format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: fallback;
+}
+
+@font-face {
+    font-family: "GDS Transport";
+    src: url(/sfsites/c/resource/uxgovuk__bold_b542beb274_v2) format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: fallback;
+}
+
+:host {
+    display: block;
+    font-family: "GDS Transport", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #0b0c0c;
+}
+
+.govuk-width-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.govuk-main-wrapper {
+    padding-top: 5px;
+    padding-bottom: 20px;
+}
+
+.govuk-grid-row {
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.govuk-grid-column-full {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 15px;
+}
+
+.govuk-caption-m {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #505a5f;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.govuk-heading-l {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.04167;
+    color: #0b0c0c;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.govuk-body {
+    font-size: 1rem;
+    line-height: 1.25;
+    color: #0b0c0c;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.tag-row {
+    margin-top: 0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Summary list */
+.govuk-summary-list {
+    font-family: "GDS Transport", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: #0b0c0c;
+    margin: 0 0 20px;
+}
+
+.govuk-summary-list__row {
+    border-bottom: 1px solid #b1b4b6;
+}
+
+.govuk-summary-list__row:last-of-type {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.govuk-summary-list__key,
+.govuk-summary-list__value {
+    border-bottom: none;
+}
+
+@media (min-width: 40.0625em) {
+    .govuk-summary-list {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        font-size: 1.1875rem;
+        line-height: 1.31579;
+    }
+
+    .govuk-summary-list__row {
+        display: table-row;
+    }
+
+    .govuk-summary-list__key {
+        width: 40%;
+    }
+
+    .govuk-summary-list__key,
+    .govuk-summary-list__value {
+        display: table-cell;
+        padding-top: 15px;
+        padding-right: 20px;
+        padding-bottom: 15px;
+    }
+}
+
+.govuk-summary-list__key {
+    font-weight: 700;
+    overflow-wrap: break-word;
+    margin-bottom: 5px;
+}
+
+.govuk-summary-list__value {
+    font-size: 1.25rem;
+    word-break: break-word;
+}
+
+.govuk-summary-list__value--multiline {
+    white-space: pre-wrap;
+}
+
+/* Tags */
+.govuk-tag {
+    display: inline-block;
+    padding: 2px 8px 3px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    background-color: #1d70b8;
+}
+
+.govuk-tag--green  { background-color: #00703c; color: #fff; }
+.govuk-tag--blue   { background-color: #1d70b8; color: #fff; }
+.govuk-tag--yellow { background-color: #fd0;    color: #0b0c0c; }
+.govuk-tag--red    { background-color: #d4351c; color: #fff; }
+.govuk-tag--grey   { background-color: #505a5f; color: #fff; }
+.govuk-tag--purple { background-color: #4c2c92; color: #fff; }
+
+.disability-tag {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.875rem;
+}
+
+/* Error summary */
+.govuk-error-summary {
+    color: #0b0c0c;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 5px solid #d4351c;
+}
+
+.govuk-error-summary__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.govuk-error-summary__body {
+    font-size: 1rem;
+}

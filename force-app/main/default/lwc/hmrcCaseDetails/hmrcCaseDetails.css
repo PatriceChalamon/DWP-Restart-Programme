@@ -1,0 +1,222 @@
+/* ============================================================
+   GOV.UK Design System — Task List LWC
+   Modelled on working CaseDetail LWC patterns
+   ============================================================ */
+
+/* ── Base ──────────────────────────────────────────────────── */
+.gov-wrapper {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #0b0c0c;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+.govuk-header {
+    background-color: #0b0c0c;
+    border-bottom: 10px solid #1d70b8;
+    padding: 10px 0;
+}
+
+.govuk-header__container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.govuk-header__product-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.govuk-header__service-name {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* ── Width container ───────────────────────────────────────── */
+.govuk-width-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* ── Phase banner ──────────────────────────────────────────── */
+.govuk-phase-banner {
+    padding: 10px 0;
+    border-bottom: 1px solid #b1b4b6;
+    margin-bottom: 20px;
+}
+
+.govuk-phase-banner__content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.govuk-phase-banner__text {
+    font-size: 0.875rem;
+}
+
+/* ── Back link ─────────────────────────────────────────────── */
+.govuk-back-link {
+    font-size: 0.875rem;
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #0b0c0c;
+    text-decoration: underline;
+}
+
+.govuk-back-link::before {
+    content: "‹ ";
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+.govuk-heading-xl {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0b0c0c;
+    margin: 0 0 30px 0;
+    line-height: 1.09375;
+}
+
+.govuk-heading-m {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #0b0c0c;
+    margin: 0 0 20px 0;
+}
+
+.govuk-body {
+    font-size: 1rem;
+    color: #0b0c0c;
+    margin: 0 0 20px 0;
+}
+
+/* ── Links ─────────────────────────────────────────────────── */
+.govuk-link {
+    color: #1d70b8;
+    text-decoration: underline;
+}
+
+.govuk-link:hover {
+    color: #003078;
+}
+
+/* ── Tags ──────────────────────────────────────────────────── */
+.govuk-tag {
+    display: inline-block;
+    color: #fff;
+    background-color: #1d70b8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1;
+    padding: 4px 8px 3px;
+}
+
+.govuk-tag--grey   { color: #383f43; background-color: #eeefef; }
+.govuk-tag--blue   { color: #144e81; background-color: #d2e2f1; }
+.govuk-tag--green  { color: #005a30; background-color: #cce2d8; }
+.govuk-tag--yellow { color: #594d00; background-color: #fff7bf; }
+.govuk-tag--orange { color: #6e3619; background-color: #fcd6c3; }
+.govuk-tag--red    { color: #6e0f10; background-color: #f6d7d2; }
+.govuk-tag--purple { color: #3d2375; background-color: #dbd5e9; }
+.govuk-tag--pink   { color: #6b1c5b; background-color: #f7daf4; }
+
+/* ── Task list ─────────────────────────────────────────────── */
+.govuk-task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.govuk-task-list__item {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-bottom: 1px solid #b1b4b6;
+    padding: 10px 0;
+}
+
+.govuk-task-list__item:first-child {
+    border-top: 1px solid #b1b4b6;
+}
+
+.govuk-task-list__name-and-hint {
+    display: table-cell;
+    vertical-align: top;
+    width: 70%;
+    padding-right: 20px;
+}
+
+.govuk-task-list__link {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.govuk-task-list__hint {
+    color: #505a5f;
+    font-size: 0.875rem;
+    margin-top: 5px;
+}
+
+.govuk-task-list__status {
+    display: table-cell;
+    vertical-align: top;
+    width: 30%;
+    text-align: right;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.govuk-task-list__status--completed {
+    color: #0b0c0c;
+    font-size: 1rem;
+}
+
+/* ── Error summary ─────────────────────────────────────────── */
+.govuk-error-summary {
+    border: 5px solid #d4351c;
+    padding: 15px;
+    margin-bottom: 30px;
+}
+
+.govuk-error-summary__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+}
+
+/* ── Footer ────────────────────────────────────────────────── */
+.govuk-footer {
+    font-size: 0.875rem;
+    padding: 25px 0 15px;
+    background: #f3f2f1;
+    border-top: 1px solid #b1b4b6;
+    margin-top: 40px;
+}
+
+.govuk-footer .govuk-width-container {
+    padding: 0 30px;
+}
+
+.govuk-footer__licence-description {
+    font-size: 0.875rem;
+    color: #0b0c0c;
+}
+
+.govuk-footer__link {
+    color: #0b0c0c;
+    text-decoration: underline;
+}

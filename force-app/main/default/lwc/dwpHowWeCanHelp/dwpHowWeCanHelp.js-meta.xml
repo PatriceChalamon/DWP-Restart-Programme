@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Default</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <property name="sectionTitle"     type="String" label="Section Title"           default="How we can help:" />
+
+            <property name="link1Label"       type="String" label="Link 1 – Label"          default="Explore with AI work assistant" />
+            <property name="link1PageApiName" type="String" label="Link 1 – Page API name"  default="Ask_Agentforce__c" />
+
+            <property name="link2Label"       type="String" label="Link 2 – Label"          default="Build a CV" />
+            <property name="link2PageApiName" type="String" label="Link 2 – Page API name"  default="Build_a_CV__c" />
+
+            <property name="link3Label"       type="String" label="Link 3 – Label"          default="Find a job" />
+            <property name="link3PageApiName" type="String" label="Link 3 – Page API name"  default="Find_a_Job__c" />
+
+            <property name="link4Label"       type="String" label="Link 4 – Label (optional)"         default="" />
+            <property name="link4PageApiName" type="String" label="Link 4 – Page API name (optional)" default="" />
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

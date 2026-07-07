@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>iht_reservationOfBenefit__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Records whether Reservation of Benefit is applicable to this Gift.</description>
+    <inlineHelpText>Records whether Reservation of Benefit is applicable to this Gift.</inlineHelpText>
+    <label>Reservation of Benefit?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

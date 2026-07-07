@@ -1,0 +1,42 @@
+<template>
+  <div class="govuk-width-container reg-wrap">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+      
+      <h1 class="govuk-heading-xl">HMRC Business Account online services: sign in or set up an account</h1>
+
+      <div class="contents-section">
+        <h2 class="govuk-heading-m">Contents</h2>
+        <ul class="govuk-list">
+          <li>— <a href="#signin" class="govuk-link">Sign in to HMRC online services</a></li>
+          <li>— <a href="javascript:void(0);" onclick={handleSetUpAccount} class="govuk-link">Set up an account for HMRC online services</a></li>
+          <li>— <a href="javascript:void(0);" class="govuk-link">Get help with signing in to HMRC online services</a></li>
+        </ul>
+      </div>
+
+      <h2 id="signin" class="govuk-heading-xl">Sign in to HMRC online services</h2>
+
+      <p class="govuk-body">
+        Once you've <a href="javascript:void(0);" onclick={handleSetUpAccount} class="govuk-link">set up an account</a>, you can sign in for things like your personal or
+        business tax account, Self Assessment, Corporation Tax, PAYE for employers and VAT.
+      </p>
+
+      <div class="govuk-inset-text callout-border">
+        This guide is also available <a href="javascript:void(0);" class="govuk-link">in Welsh (Cymraeg)</a>.
+      </div>
+      
+      <button class="govuk-button sign-in-button" type="button" onclick={handleSignIn}>
+        Sign in
+        <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"></path>
+        </svg>
+      </button>
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-4">If you cannot sign in to your account</h2>
+      <p class="govuk-body">
+        Get help if you're having <a href="javascript:void(0);" class="govuk-link">problems signing in to your account</a>.
+      </p>
+
+      <h2 class="govuk-heading-m">Services with a different login</h2>
+      </main>
+  </div>
+</template>

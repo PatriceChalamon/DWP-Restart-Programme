@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Thames Valley Police Footer</masterLabel>
+    <description>Footer component for Thames Valley Police Experience Cloud site with customizable social media links</description>
+    
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property 
+                name="facebookUrl" 
+                type="String" 
+                default="https://www.facebook.com/thamesvalleypolice" 
+                label="Facebook URL"
+                description="URL for Facebook social media link"
+            />
+            <property 
+                name="twitterUrl" 
+                type="String" 
+                default="https://twitter.com/thamesvalley" 
+                label="Twitter/X URL"
+                description="URL for Twitter/X social media link"
+            />
+            <property 
+                name="instagramUrl" 
+                type="String" 
+                default="https://www.instagram.com/thamesvalleypolice" 
+                label="Instagram URL"
+                description="URL for Instagram social media link"
+            />
+            <property 
+                name="youtubeUrl" 
+                type="String" 
+                default="https://www.youtube.com/user/ThamesValleyPolice" 
+                label="YouTube URL"
+                description="URL for YouTube social media link"
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

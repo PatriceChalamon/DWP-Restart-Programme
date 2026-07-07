@@ -1,0 +1,52 @@
+<template>
+  <section class="container" aria-labelledby="page-title">
+    <h1 id="page-title" class="govuk-heading-l">Messages</h1>
+
+    <p class="govuk-body">These messages are for this account:</p>
+
+    <div class="govuk-body"><strong>Mr.Andy Peterson</strong></div>
+    <div class="govuk-body">National Insurance Number: <strong>QQ 12 34 56 C</strong></div>
+
+    <h2 class="govuk-heading-m">Your inbox</h2>
+
+    <template if:true={error}>
+      <div class="govuk-error-summary" role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <p class="govuk-body">{error}</p>
+        </div>
+      </div>
+    </template>
+
+    <template if:true={formattedMessages.length}>
+      <div class="message-list" role="table" aria-label="Inbox Messages">
+        <div class="message-row header-row" role="row"> 
+          <div class="message-sender" role="columnheader">Sender</div>
+          <div class="message-content" role="columnheader">Message</div>
+          <div class="message-date" role="columnheader">Date</div>
+        </div>
+
+        <template for:each={formattedMessages} for:item="msg">
+          <div class="message-row" role="row" key={msg.messageId}>
+            <div class="message-sender" role="rowheader">{msg.sender}</div>
+            <div class="message-content" role="cell">
+              <a href="javascript:void(0)" 
+                 onclick={handleMessageClick}
+                 data-id={msg.messageId}
+                 class="govuk-link"
+              >
+                {msg.subject}
+              </a>
+            </div>
+            <div class="message-date" role="cell">{msg.formattedDate}</div> 
+          </div>
+        </template>
+      </div>
+    </template>
+    
+    <template if:true={isEmpty}>
+        <p class="govuk-body">You have no messages in your inbox.</p>
+    </template>
+    
+  </section>
+</template>

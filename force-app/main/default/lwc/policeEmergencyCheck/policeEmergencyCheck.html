@@ -1,0 +1,64 @@
+<template>
+    <!-- Initial Emergency Check -->
+    <template if:true={showInitialCheck}>
+        <div class="emergency-check-container">
+            <h3 class="emergency-title">Quick check - is this an emergency?</h3>
+            
+            <p class="emergency-criteria">
+                If there's immediate danger, someone is being violent, or a crime is happening right now, you should call 999.
+            </p>
+            
+            <div class="alert-box">
+                <svg class="alert-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="#DC2626" stroke-width="2"/>
+                    <path d="M12 8v5M12 16h.01" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Call 999 for emergencies</span>
+            </div>
+            
+            <!-- Yes/No Buttons -->
+            <div class="button-container">
+                <button class="emergency-button yes-button" onclick={handleYes}>
+                    Yes, emergency
+                </button>
+                <button class="emergency-button no-button" onclick={handleNo}>
+                    No, continue
+                </button>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Call 999 Warning (shown after clicking Yes) -->
+    <template if:true={showEmergencyWarning}>
+        <div class="emergency-warning-container">
+            <!-- Stop Icon -->
+            <div class="stop-icon-container">
+                <svg class="stop-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="#DC2626" stroke-width="2"/>
+                    <line x1="7" y1="7" x2="17" y2="17" stroke="#DC2626" stroke-width="2"/>
+                    <line x1="17" y1="7" x2="7" y2="17" stroke="#DC2626" stroke-width="2"/>
+                </svg>
+            </div>
+            
+            <!-- Warning Title -->
+            <h2 class="warning-title">Please Call 999 Immediately</h2>
+            
+            <!-- Warning Message -->
+            <p class="warning-message">
+                This service is for non-emergency guidance only. If a crime is happening now or there is danger to life, you must call 999.
+            </p>
+            
+            <!-- Note: "Close Chat" is just text, not a button -->
+            <div class="close-instruction">
+                Close Chat
+            </div>
+        </div>
+    </template>
+    
+    <!-- Error message -->
+    <template if:true={errorMessage}>
+        <div class="error-message">
+            {errorMessage}
+        </div>
+    </template>
+</template>

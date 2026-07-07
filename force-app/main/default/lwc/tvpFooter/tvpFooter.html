@@ -1,0 +1,101 @@
+<template>
+    <footer class="tvp-footer">
+        
+        <!-- Top Footer Section with Columns -->
+        <div class="footer-top">
+            
+            <!-- Column 1: About Us -->
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="/about/who-we-are">Who We Are</a></li>
+                    <li><a href="/about/strategy">Our Strategy</a></li>
+                    <li><a href="/about/leadership">Leadership Team</a></li>
+                    <li><a href="/about/communities">Working with Communities</a></li>
+                    <li><a href="/about/performance">Our Performance</a></li>
+                    <li><a href="/about/annual-report">Annual Report</a></li>
+                    <li><a href="/about/foi">Freedom of Information</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 2: Services -->
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="/report-crime">Report a Crime</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                    <li><a href="/your-area">Your Area</a></li>
+                    <li><a href="/advice">Crime Prevention Advice</a></li>
+                    <li><a href="/victim-support">Victim Support</a></li>
+                    <li><a href="/road-safety">Road Safety</a></li>
+                    <li><a href="/firearms">Firearms Licensing</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3: Get Involved -->
+            <div class="footer-column">
+                <h3>Get Involved</h3>
+                <ul>
+                    <li><a href="/careers">Join Us</a></li>
+                    <li><a href="/volunteering">Volunteering</a></li>
+                    <li><a href="/special-constabulary">Special Constabulary</a></li>
+                    <li><a href="/cadets">Police Cadets</a></li>
+                    <li><a href="/work-experience">Work Experience</a></li>
+                    <li><a href="/neighbourhood-watch">Neighbourhood Watch</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 4: Contact Information -->
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p><strong>Non-Emergency:</strong><br/>Tel: 101</p>
+                    <p><strong>Emergency:</strong><br/>Always dial 999</p>
+                    <p><strong>Email:</strong><br/>enquiries@thamesvalley.police.uk</p>
+                    
+                    <div class="emergency-number">
+                        🚨 EMERGENCY: 999
+                    </div>
+                    
+                    <div class="social-media">
+                        <a href={facebookUrl} class="social-icon" aria-label="Facebook" target="_blank" rel="noopener">f</a>
+                        <a href={twitterUrl} class="social-icon" aria-label="Twitter" target="_blank" rel="noopener">𝕏</a>
+                        <a href={instagramUrl} class="social-icon" aria-label="Instagram" target="_blank" rel="noopener">📷</a>
+                        <a href={youtubeUrl} class="social-icon" aria-label="YouTube" target="_blank" rel="noopener">▶</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Middle Footer Section - Partner Organizations -->
+        <div class="footer-middle">
+            <div class="footer-middle-content">
+                <span class="partner-text">Working in partnership with:</span>
+                <div class="partner-logos">
+                    <span class="partner-badge">NPCC</span>
+                    <span class="partner-badge">College of Policing</span>
+                    <span class="partner-badge">Crime Stoppers</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Footer Section - Copyright & Legal Links -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <div class="copyright">
+                    © {currentYear} Thames Valley Police. All rights reserved.
+                </div>
+                <div class="legal-links">
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/cookies">Cookie Policy</a>
+                    <a href="/terms">Terms & Conditions</a>
+                    <a href="/accessibility">Accessibility</a>
+                    <a href="/complaints">Complaints</a>
+                    <a href="/sitemap">Sitemap</a>
+                </div>
+            </div>
+        </div>
+        
+    </footer>
+</template>
