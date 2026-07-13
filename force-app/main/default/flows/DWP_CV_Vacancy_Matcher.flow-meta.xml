@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <description>Agentforce action: ANALYSE mode returns active Job Vacancies with skills vs CV AI Summary. CREATE mode creates a Job Application record.</description>
+    <environments>Default</environments>
+    <interviewLabel>DWP CV Vacancy Matcher {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>DWP CV Vacancy Matcher</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>576</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_CheckMode</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <assignments>
+        <name>Assign_No_Vacancies</name>
+        <label>Set No Vacancies Message</label>
+        <locationX>752</locationX>
+        <locationY>600</locationY>
+        <assignmentItems>
+            <assignToReference>ResultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>tmplNoVacancies</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Init_ResultMessage</name>
+        <label>Initialise Result with CV Summary</label>
+        <locationX>400</locationX>
+        <locationY>600</locationY>
+        <connector>
+            <targetReference>Loop_Vacancies</targetReference>
+        </connector>
+        <assignmentItems>
+            <assignToReference>ResultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>tmplAnalyseHeader</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Reset_SkillsText</name>
+        <label>Reset Skills Text</label>
+        <locationX>224</locationX>
+        <locationY>960</locationY>
+        <connector>
+            <targetReference>Loop_Skills</targetReference>
+        </connector>
+        <assignmentItems>
+            <assignToReference>varSkillsText</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Build_SkillText</name>
+        <label>Build Skills Text</label>
+        <locationX>48</locationX>
+        <locationY>1200</locationY>
+        <connector>
+            <targetReference>Loop_Skills</targetReference>
+        </connector>
+        <assignmentItems>
+            <assignToReference>varSkillsText</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>tmplSkillLine</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Build_VacancyBlock</name>
+        <label>Build Vacancy Block</label>
+        <locationX>224</locationX>
+        <locationY>1200</locationY>
+        <connector>
+            <targetReference>Assign_Append_VacancyBlock</targetReference>
+        </connector>
+        <assignmentItems>
+            <assignToReference>varVacancyBlock</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>tmplVacancyBlock</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Append_VacancyBlock</name>
+        <label>Append Vacancy to Result</label>
+        <locationX>224</locationX>
+        <locationY>1320</locationY>
+        <connector>
+            <targetReference>Loop_Vacancies</targetReference>
+        </connector>
+        <assignmentItems>
+            <assignToReference>ResultMessage</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varVacancyBlock</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Append_Footer</name>
+        <label>Append Footer Message</label>
+        <locationX>400</locationX>
+        <locationY>840</locationY>
+        <assignmentItems>
+            <assignToReference>ResultMessage</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>
+
+Review the vacancies above against the CV AI Summary and identify the best matches. Present your top recommendations to the adviser and ask if they would like to create job applications.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Confirmation</name>
+        <label>Set Confirmation Message</label>
+        <locationX>928</locationX>
+        <locationY>480</locationY>
+        <assignmentItems>
+            <assignToReference>ResultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>tmplConfirmation</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Decision_CheckMode</name>
+        <label>Check Mode</label>
+        <locationX>576</locationX>
+        <locationY>120</locationY>
+        <defaultConnector>
+            <targetReference>Get_Vacancy_CREATE</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>CREATE</defaultConnectorLabel>
+        <rules>
+            <name>Rule_Analyse</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ANALYSE</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Case_ANALYSE</targetReference>
+            </connector>
+            <label>ANALYSE</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Decision_VacanciesFound</name>
+        <label>Vacancies Found?</label>
+        <locationX>400</locationX>
+        <locationY>480</locationY>
+        <defaultConnector>
+            <targetReference>Assign_No_Vacancies</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Vacancies</defaultConnectorLabel>
+        <rules>
+            <name>Rule_HasVacancies</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Active_Vacancies</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Init_ResultMessage</targetReference>
+            </connector>
+            <label>Has Vacancies</label>
+        </rules>
+    </decisions>
+    <loops>
+        <name>Loop_Vacancies</name>
+        <label>Loop Through Vacancies</label>
+        <locationX>400</locationX>
+        <locationY>720</locationY>
+        <assignNextValueToReference>varCurrentVacancy</assignNextValueToReference>
+        <collectionReference>Get_Active_Vacancies</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Get_Skills_For_Vacancy</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Assign_Append_Footer</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Skills</name>
+        <label>Loop Through Skills</label>
+        <locationX>224</locationX>
+        <locationY>1080</locationY>
+        <assignNextValueToReference>varCurrentSkill</assignNextValueToReference>
+        <collectionReference>Get_Skills_For_Vacancy</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Build_SkillText</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Assign_Build_VacancyBlock</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <recordCreates>
+        <name>Create_Job_Application</name>
+        <label>Create Job Application</label>
+        <locationX>928</locationX>
+        <locationY>360</locationY>
+        <connector>
+            <targetReference>Assign_Confirmation</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Case__c</field>
+            <value>
+                <elementReference>CaseId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Job_Vacancy__c</field>
+            <value>
+                <elementReference>VacancyId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Match_Status__c</field>
+            <value>
+                <stringValue>AI Matched</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AI_Insights__c</field>
+            <value>
+                <stringValue>Application created by Agentforce based on CV AI Summary analysis.</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Job_application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Case_ANALYSE</name>
+        <label>Get Case for Analysis</label>
+        <locationX>400</locationX>
+        <locationY>240</locationY>
+        <connector>
+            <targetReference>Get_Active_Vacancies</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>CaseId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Active_Vacancies</name>
+        <label>Get Active Job Vacancies</label>
+        <locationX>400</locationX>
+        <locationY>360</locationY>
+        <connector>
+            <targetReference>Decision_VacanciesFound</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Job_vacancies__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Skills_For_Vacancy</name>
+        <label>Get Skills for Vacancy</label>
+        <locationX>224</locationX>
+        <locationY>840</locationY>
+        <connector>
+            <targetReference>Assign_Reset_SkillsText</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Job_Vacancy__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varCurrentVacancy.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Skill__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Vacancy_CREATE</name>
+        <label>Get Job Vacancy</label>
+        <locationX>928</locationX>
+        <locationY>240</locationY>
+        <connector>
+            <targetReference>Create_Job_Application</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>VacancyId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Job_vacancies__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <textTemplates>
+        <name>tmplSkillLine</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!varCurrentSkill.Skill_name__c} ({!varCurrentSkill.Level__c}) </text>
+    </textTemplates>
+    <textTemplates>
+        <name>tmplVacancyBlock</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>
+VACANCY ID: {!varCurrentVacancy.Id}
+Title: {!varCurrentVacancy.Job_title__c}
+Location: {!varCurrentVacancy.City__c} {!varCurrentVacancy.Postcode__c}
+Contract: {!varCurrentVacancy.Contract_Type__c} | Pattern: {!varCurrentVacancy.Working_Pattern__c}
+Salary: {!varCurrentVacancy.Salary_Range__c}
+Disability Confident: {!varCurrentVacancy.Is_Disability_Confident__c}
+Required Skills: {!varSkillsText}
+---</text>
+    </textTemplates>
+    <textTemplates>
+        <name>tmplConfirmation</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Application successfully created for {!Get_Vacancy_CREATE.Job_title__c} in {!Get_Vacancy_CREATE.City__c}. Status: Pending. Match Status: AI Matched.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>tmplNoVacancies</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>CV AI SUMMARY:
+
+{!Get_Case_ANALYSE.CV_AI_Summary__c}
+
+=== ACTIVE JOB VACANCIES ===
+
+No active job vacancies are currently available in the system.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>tmplAnalyseHeader</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>CV AI SUMMARY:
+
+{!Get_Case_ANALYSE.CV_AI_Summary__c}
+
+=== ACTIVE JOB VACANCIES ===
+</text>
+    </textTemplates>
+    <variables>
+        <name>CaseId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <description>The Id of the Case record to analyse or create an application against.</description>
+    </variables>
+    <variables>
+        <name>Mode</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <description>ANALYSE to return vacancy list. CREATE to create a Job Application record.</description>
+    </variables>
+    <variables>
+        <name>VacancyId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <description>The Id of the Job Vacancy to apply for (required when Mode = CREATE).</description>
+    </variables>
+    <variables>
+        <name>ResultMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <description>Output message returned to the Agentforce agent.</description>
+    </variables>
+    <variables>
+        <name>varCurrentVacancy</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Job_vacancies__c</objectType>
+    </variables>
+    <variables>
+        <name>varCurrentSkill</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Skill__c</objectType>
+    </variables>
+    <variables>
+        <name>varSkillsText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue></stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>varVacancyBlock</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue></stringValue>
+        </value>
+    </variables>
+</Flow>
