@@ -1198,8 +1198,8 @@
         <label>Contact Details - Contact Preferences</label>
         <locationX>396</locationX>
         <locationY>998</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Save_Contact_Details</targetReference>
@@ -1212,20 +1212,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>ContactPrefs</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Contact_Prefs_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1414,7 +1400,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>After_Task_List_Nav</targetReference>
+            <targetReference>Screen_Task_List</targetReference>
         </connector>
         <fields>
             <name>Contact_Success_Markup</name>
@@ -1618,8 +1604,8 @@
         <label>Work History - Employer and Dates</label>
         <locationX>616</locationX>
         <locationY>998</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Save_Work_History</targetReference>
@@ -1632,20 +1618,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>WorkEmployer</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Work_Employer_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1810,7 +1782,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>After_Task_List_Nav</targetReference>
+            <targetReference>Screen_Task_List</targetReference>
         </connector>
         <fields>
             <name>Work_Success_Markup</name>

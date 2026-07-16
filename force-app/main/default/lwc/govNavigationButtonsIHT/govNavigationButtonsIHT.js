@@ -1,10 +1,10 @@
 import {LightningElement, api, track, wire} from 'lwc';
 import { FlowNavigationBackEvent, FlowNavigationNextEvent, FlowNavigationFinishEvent } from 'lightning/flowSupport';
 import { MessageContext, publish, subscribe, unsubscribe } from 'lightning/messageService';
-import REGISTER_MC from '@salesforce/messageChannel/registrationMessage__c';
-import UNREGISTER_MC from '@salesforce/messageChannel/unregistrationMessage__c';
-import VALIDATE_MC from '@salesforce/messageChannel/validateMessage__c';
-import VALIDATION_STATE_MC from '@salesforce/messageChannel/validationStateMessage__c';
+import REGISTER_MC from '@salesforce/messageChannel/uxgovuk__registrationMessage__c';
+import UNREGISTER_MC from '@salesforce/messageChannel/uxgovuk__unregistrationMessage__c';
+import VALIDATE_MC from '@salesforce/messageChannel/uxgovuk__validateMessage__c';
+import VALIDATION_STATE_MC from '@salesforce/messageChannel/uxgovuk__validationStateMessage__c';
 
 export default class GovNavigationButtonsIHT extends LightningElement {
     // flow actions
@@ -252,9 +252,11 @@ export default class GovNavigationButtonsIHT extends LightningElement {
                 this.availableActions.find(action => action === 'FINISH')) {
                 const event = new FlowNavigationFinishEvent();
                 this.dispatchEvent(event);
-            } else {
-                // catch all for actions other than NEXT and FINISH to progress forward
+            } else if (this.availableActions.find(action => action === 'NEXT')) {
                 const event = new FlowNavigationNextEvent();
+                this.dispatchEvent(event);
+            } else if (this.availableActions.find(action => action === 'FINISH')) {
+                const event = new FlowNavigationFinishEvent();
                 this.dispatchEvent(event);
             }
         } else {
