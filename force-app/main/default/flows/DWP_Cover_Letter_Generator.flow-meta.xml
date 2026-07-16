@@ -1,97 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Generate_Cover_Letter</name>
+        <label>Generate Cover Letter</label>
+        <locationX>50</locationX>
+        <locationY>974</locationY>
+        <actionName>DWP_Cover_Letter_Generator</actionName>
+        <actionType>generatePromptResponse</actionType>
+        <connector>
+            <targetReference>Assign_Result</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>Input:CVSummary</name>
+            <value>
+                <elementReference>Get_Case.CV_AI_Summary__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Input:VacancyDetails</name>
+            <value>
+                <elementReference>varVacancyDetailsText</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>DWP_Cover_Letter_Generator</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>varGeneratedLetter</assignToReference>
+            <name>promptResponse</name>
+        </outputParameters>
+    </actionCalls>
     <apiVersion>63.0</apiVersion>
-    <description>Agentforce action: generates a tailored cover letter for a job seeker by combining their Case CV AI Summary with a specific Job Vacancy record.</description>
-    <environments>Default</environments>
-    <interviewLabel>DWP Cover Letter Generator {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>DWP Cover Letter Generator</label>
-    <processType>AutoLaunchedFlow</processType>
-    <start>
-        <locationX>176</locationX>
-        <locationY>0</locationY>
-        <connector>
-            <targetReference>Get_Case</targetReference>
-        </connector>
-    </start>
-    <status>Active</status>
-
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- RECORD LOOKUPS                              -->
-    <!-- ═══════════════════════════════════════════ -->
-    <recordLookups>
-        <name>Get_Case</name>
-        <label>Get Case Record</label>
-        <locationX>176</locationX>
-        <locationY>120</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_Vacancy</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
+    <assignments>
+        <name>Assign_Build_SkillText</name>
+        <label>Build Skills Text</label>
+        <locationX>138</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>varSkillsText</assignToReference>
+            <operator>Add</operator>
             <value>
-                <elementReference>CaseId</elementReference>
+                <elementReference>tmplSkillLine</elementReference>
             </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Case</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-
-    <recordLookups>
-        <name>Get_Vacancy</name>
-        <label>Get Job Vacancy</label>
-        <locationX>176</locationX>
-        <locationY>240</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        </assignmentItems>
         <connector>
-            <targetReference>Get_Skills_For_Vacancy</targetReference>
+            <targetReference>Loop_Skills</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
+    </assignments>
+    <assignments>
+        <name>Assign_Build_VacancyDetails</name>
+        <label>Build Vacancy Details Block</label>
+        <locationX>50</locationX>
+        <locationY>866</locationY>
+        <assignmentItems>
+            <assignToReference>varVacancyDetailsText</assignToReference>
+            <operator>Assign</operator>
             <value>
-                <elementReference>VacancyId</elementReference>
+                <elementReference>tmplVacancyDetails</elementReference>
             </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Job_vacancies__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-
-    <recordLookups>
-        <name>Get_Skills_For_Vacancy</name>
-        <label>Get Skills for Vacancy</label>
-        <locationX>176</locationX>
-        <locationY>360</locationY>
-        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        </assignmentItems>
         <connector>
-            <targetReference>Decision_Has_CV_Summary</targetReference>
+            <targetReference>Generate_Cover_Letter</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Job_Vacancy__c</field>
-            <operator>EqualTo</operator>
+    </assignments>
+    <assignments>
+        <name>Assign_No_CV_Summary</name>
+        <label>Set No CV Summary Message</label>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>ResultMessage</assignToReference>
+            <operator>Assign</operator>
             <value>
-                <elementReference>VacancyId</elementReference>
+                <stringValue>ERROR: No CV AI Summary found on this case. Please generate the CV summary first before requesting a cover letter.</stringValue>
             </value>
-        </filters>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>Skill__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- DECISIONS                                   -->
-    <!-- ═══════════════════════════════════════════ -->
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Result</name>
+        <label>Set Result Message</label>
+        <locationX>50</locationX>
+        <locationY>1082</locationY>
+        <assignmentItems>
+            <assignToReference>ResultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>tmplResult</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
     <decisions>
         <name>Decision_Has_CV_Summary</name>
         <label>Has CV AI Summary?</label>
-        <locationX>176</locationX>
-        <locationY>480</locationY>
+        <locationX>182</locationX>
+        <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Assign_No_CV_Summary</targetReference>
         </defaultConnector>
@@ -119,15 +121,15 @@
             <label>Has Summary</label>
         </rules>
     </decisions>
-
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- LOOP: build skills text                     -->
-    <!-- ═══════════════════════════════════════════ -->
+    <description>Agentforce action: generates a tailored cover letter for a job seeker by combining their Case CV AI Summary with a specific Job Vacancy record.</description>
+    <environments>Default</environments>
+    <interviewLabel>DWP Cover Letter Generator {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>DWP Cover Letter Generator</label>
     <loops>
         <name>Loop_Skills</name>
         <label>Loop Through Skills</label>
-        <locationX>176</locationX>
-        <locationY>600</locationY>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignNextValueToReference>varCurrentSkill</assignNextValueToReference>
         <collectionReference>Get_Skills_For_Vacancy</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -138,116 +140,105 @@
             <targetReference>Assign_Build_VacancyDetails</targetReference>
         </noMoreValuesConnector>
     </loops>
-
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- ASSIGNMENTS                                 -->
-    <!-- ═══════════════════════════════════════════ -->
-    <assignments>
-        <name>Assign_Build_SkillText</name>
-        <label>Build Skills Text</label>
-        <locationX>0</locationX>
-        <locationY>720</locationY>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Case</name>
+        <label>Get Case Record</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Loop_Skills</targetReference>
+            <targetReference>Get_Vacancy</targetReference>
         </connector>
-        <assignmentItems>
-            <assignToReference>varSkillsText</assignToReference>
-            <operator>Add</operator>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CaseNumber</field>
+            <operator>EqualTo</operator>
             <value>
-                <elementReference>tmplSkillLine</elementReference>
+                <elementReference>CaseId</elementReference>
             </value>
-        </assignmentItems>
-    </assignments>
-
-    <assignments>
-        <name>Assign_Build_VacancyDetails</name>
-        <label>Build Vacancy Details Block</label>
-        <locationX>176</locationX>
-        <locationY>720</locationY>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Skills_For_Vacancy</name>
+        <label>Get Skills for Vacancy</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Generate_Cover_Letter</targetReference>
+            <targetReference>Decision_Has_CV_Summary</targetReference>
         </connector>
-        <assignmentItems>
-            <assignToReference>varVacancyDetailsText</assignToReference>
-            <operator>Assign</operator>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Job_Vacancy__c</field>
+            <operator>EqualTo</operator>
             <value>
-                <elementReference>tmplVacancyDetails</elementReference>
+                <elementReference>Get_Vacancy.Id</elementReference>
             </value>
-        </assignmentItems>
-    </assignments>
-
-    <assignments>
-        <name>Assign_No_CV_Summary</name>
-        <label>Set No CV Summary Message</label>
-        <locationX>400</locationX>
-        <locationY>600</locationY>
-        <assignmentItems>
-            <assignToReference>ResultMessage</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>ERROR: No CV AI Summary found on this case. Please generate the CV summary first before requesting a cover letter.</stringValue>
-            </value>
-        </assignmentItems>
-    </assignments>
-
-    <assignments>
-        <name>Assign_Result</name>
-        <label>Set Result Message</label>
-        <locationX>176</locationX>
-        <locationY>960</locationY>
-        <assignmentItems>
-            <assignToReference>ResultMessage</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>tmplResult</elementReference>
-            </value>
-        </assignmentItems>
-    </assignments>
-
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- ACTION: call prompt template                -->
-    <!-- ═══════════════════════════════════════════ -->
-    <actionCalls>
-        <name>Generate_Cover_Letter</name>
-        <label>Generate Cover Letter</label>
-        <locationX>176</locationX>
-        <locationY>840</locationY>
-        <actionName>DWP_Cover_Letter_Generator</actionName>
-        <actionType>generatePromptResponse</actionType>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Skill__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Vacancy</name>
+        <label>Get Job Vacancy</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Assign_Result</targetReference>
+            <targetReference>Get_Skills_For_Vacancy</targetReference>
         </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>Input:CVSummary</name>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
             <value>
-                <elementReference>Get_Case.CV_AI_Summary__c</elementReference>
+                <elementReference>VacancyId</elementReference>
             </value>
-        </inputParameters>
-        <inputParameters>
-            <name>Input:VacancyDetails</name>
-            <value>
-                <elementReference>varVacancyDetailsText</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>DWP_Cover_Letter_Generator</nameSegment>
-        <offset>0</offset>
-        <outputParameters>
-            <assignToReference>varGeneratedLetter</assignToReference>
-            <name>promptResponse</name>
-        </outputParameters>
-    </actionCalls>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Job_vacancies__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Case</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>tmplResult</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>VACANCY: {!Get_Vacancy.Job_title__c} — {!Get_Vacancy.City__c}
 
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- TEXT TEMPLATES                              -->
-    <!-- ═══════════════════════════════════════════ -->
+COVER LETTER:
+
+{!varGeneratedLetter}</text>
+    </textTemplates>
     <textTemplates>
         <name>tmplSkillLine</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>- {!varCurrentSkill.Skill_name__c} ({!varCurrentSkill.Level__c})
-</text>
+        <text>- {!varCurrentSkill.Skill_name__c} ({!varCurrentSkill.Level__c})</text>
     </textTemplates>
-
     <textTemplates>
         <name>tmplVacancyDetails</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
@@ -258,43 +249,29 @@ Salary: {!Get_Vacancy.Salary_Range__c}
 Required Skills:
 {!varSkillsText}</text>
     </textTemplates>
-
-    <textTemplates>
-        <name>tmplResult</name>
-        <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>VACANCY: {!Get_Vacancy.Job_title__c} — {!Get_Vacancy.City__c}
-
-COVER LETTER:
-
-{!varGeneratedLetter}</text>
-    </textTemplates>
-
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- VARIABLES                                   -->
-    <!-- ═══════════════════════════════════════════ -->
     <variables>
+        <description>The Id of the Case record containing the CV AI Summary.</description>
         <name>CaseId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <description>The Id of the Case record containing the CV AI Summary.</description>
     </variables>
     <variables>
-        <name>VacancyId</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-        <description>The Id of the Job Vacancy to write the cover letter for.</description>
-    </variables>
-    <variables>
+        <description>Output message returned to the Agentforce agent: vacancy details + generated cover letter.</description>
         <name>ResultMessage</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>true</isOutput>
-        <description>Output message returned to the Agentforce agent: vacancy details + generated cover letter.</description>
+    </variables>
+    <variables>
+        <description>The Id of the Job Vacancy to write the cover letter for.</description>
+        <name>VacancyId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>varCurrentSkill</name>
@@ -303,6 +280,16 @@ COVER LETTER:
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Skill__c</objectType>
+    </variables>
+    <variables>
+        <name>varGeneratedLetter</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue></stringValue>
+        </value>
     </variables>
     <variables>
         <name>varSkillsText</name>
@@ -316,16 +303,6 @@ COVER LETTER:
     </variables>
     <variables>
         <name>varVacancyDetailsText</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <value>
-            <stringValue></stringValue>
-        </value>
-    </variables>
-    <variables>
-        <name>varGeneratedLetter</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
