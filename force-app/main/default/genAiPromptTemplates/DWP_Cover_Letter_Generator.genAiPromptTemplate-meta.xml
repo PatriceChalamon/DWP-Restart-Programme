@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>DWP_Cover_Letter_Generator</developerName>
+    <masterLabel>DWP Cover Letter Generator</masterLabel>
+    <type>einstein_gpt__flex</type>
+    <templateVersions>
+        <content>
+You are a professional career adviser helping a job seeker on the DWP Restart Programme write a tailored cover letter.
+
+CANDIDATE CV SUMMARY:
+{!$Input:CVSummary}
+
+TARGET JOB VACANCY:
+{!$Input:VacancyDetails}
+
+Write a professional cover letter (3–4 paragraphs, approximately 250–350 words) that:
+1. Opens with enthusiasm for the specific role and organisation based on the job title and location.
+2. Highlights 2–3 skills or experiences from the CV summary that directly match the required skills listed for this vacancy.
+3. Briefly demonstrates understanding of what the role involves.
+4. Closes with a confident, professional call to action.
+
+Guidelines:
+- Use plain, professional UK English.
+- Do not use bullet points in the letter itself.
+- Address it &quot;Dear Hiring Manager&quot; and sign off &quot;Yours sincerely&quot; followed by the candidate&apos;s name (from the CV summary if available, otherwise use &quot;[Candidate Name]&quot;).
+- Do not invent qualifications, employers, or experience not present in the CV summary.
+- If the CV summary contains a gap in employment, do not draw attention to it.
+        </content>
+        <inputs>
+            <apiName>CVSummary</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>CV Summary</masterLabel>
+            <referenceName>Input:CVSummary</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>VacancyDetails</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Vacancy Details</masterLabel>
+            <referenceName>Input:VacancyDetails</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultAnthropic</primaryModel>
+        <status>Published</status>
+    </templateVersions>
+</GenAiPromptTemplate>
