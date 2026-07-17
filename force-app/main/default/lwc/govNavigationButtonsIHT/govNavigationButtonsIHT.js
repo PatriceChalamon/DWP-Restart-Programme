@@ -150,8 +150,9 @@ export default class GovNavigationButtonsIHT extends LightningElement {
     _doNavigate() {
         if (this.action === 'NEXT' && this.availableActions.find(action => action === 'NEXT')) {
             this.dispatchEvent(new FlowNavigationNextEvent());
-        } else if (this.action === 'NEXT' && this.availableActions.find(action => action === 'FINISH')) {
-            this.dispatchEvent(new FlowNavigationFinishEvent());
+        } else if (this.action === 'NEXT' && this.availableActions.find(action => action === 'BACK')) {
+            // Screen revisited via back-nav — NEXT is stripped; go back to re-enter from task list
+            this.dispatchEvent(new FlowNavigationBackEvent());
         } else if (this.action === 'FINISH' && this.availableActions.find(action => action === 'FINISH')) {
             this.dispatchEvent(new FlowNavigationFinishEvent());
         } else if (this.availableActions.find(action => action === 'NEXT')) {

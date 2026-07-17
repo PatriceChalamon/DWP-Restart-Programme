@@ -1,7 +1,5 @@
 <template>
     <div class="govuk-width-container">
-    <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
     <div class="dwp-tasklist">
         <h1 class="govuk-heading-l">Build a CV</h1>
 
@@ -63,7 +61,7 @@
                         <a href="#" class="govuk-link govuk-task-list__link" onclick={handleCheckClick}>Check what you entered</a>
                     </template>
                     <template if:false={checkEnabled}>
-                        <span class="govuk-task-list__name-and-hint govuk-body">Check what you entered</span>
+                        <span class="govuk-body">Check what you entered</span>
                     </template>
                 </div>
                 <div class="govuk-task-list__status">
@@ -72,15 +70,18 @@
             </li>
             <li class="govuk-task-list__item">
                 <div class="govuk-task-list__name-and-hint">
-                    <span class="govuk-body">Download your CV</span>
+                    <template if:true={downloadEnabled}>
+                        <a href="#" class="govuk-link govuk-task-list__link" onclick={handleDownloadClick}>Download your CV</a>
+                    </template>
+                    <template if:false={downloadEnabled}>
+                        <span class="govuk-body">Download your CV</span>
+                    </template>
                 </div>
                 <div class="govuk-task-list__status">
-                    <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+                    <strong class={downloadTagClass}>{downloadStatus}</strong>
                 </div>
             </li>
         </ul>
-    </div>
-    </div>
     </div>
     </div>
 </template>

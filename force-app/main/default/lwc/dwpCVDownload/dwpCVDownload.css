@@ -1,0 +1,110 @@
+:host {
+    font-family: "GDS Transport", arial, sans-serif;
+    display: block;
+}
+
+
+.govuk-width-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.govuk-heading-l {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #0b0c0c;
+    margin-bottom: 20px;
+}
+
+/* CV preview card */
+.cv-preview {
+    border: 2px solid #b1b4b6;
+    padding: 30px 40px;
+    margin-bottom: 30px;
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.cv-header {
+    border-bottom: 3px solid #0b0c0c;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.cv-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0b0c0c;
+    margin: 0 0 6px 0;
+}
+
+.cv-contact {
+    font-size: 14px;
+    color: #505a5f;
+    margin: 0;
+}
+
+.cv-section {
+    border-bottom: 1px solid #b1b4b6;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+}
+
+.cv-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.cv-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #0b0c0c;
+    margin: 0 0 8px 0;
+}
+
+.cv-section p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #0b0c0c;
+    margin: 0 0 4px 0;
+}
+
+.cv-role { font-weight: 700; }
+.cv-hint { color: #505a5f; font-size: 13px; }
+
+/* Buttons */
+.govuk-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.govuk-button {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 8px 22px 7px;
+    border: 2px solid transparent;
+    border-radius: 0;
+    cursor: pointer;
+    text-decoration: none;
+    background-color: #00703c;
+    color: #fff;
+    box-shadow: 0 2px 0 #002d18;
+}
+
+.govuk-button:hover { background-color: #005a30; }
+
+.govuk-button--secondary {
+    background-color: #f3f2f1;
+    color: #0b0c0c;
+    box-shadow: 0 2px 0 #929191;
+}
+
+.govuk-button--secondary:hover { background-color: #dbdad9; }

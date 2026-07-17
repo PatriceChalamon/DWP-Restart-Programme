@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>61.0</apiVersion>
-    <description>CV Builder flow - mirrors the GOV.UK jobs.service.gov.uk CV creation journey. All section screens use allowBack=false/allowFinish=true with c:govNavigationButtonsIHT. Success screens route directly through After_Task_List_Nav via vNavSelection.</description>
+    <description>CV Builder flow v11 - Blob-based PDF download, vDownloadDone tracked, Download your CV shows Completed after visiting screen.</description>
     <environments>Default</environments>
     <interviewLabel>DWP CV Builder {!$Flow.CurrentDateTime}</interviewLabel>
     <label>DWP CV Builder</label>
@@ -127,6 +127,26 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>vCheckDone</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>vDownloadDone</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
     <formulas>
         <name>fContactStatus</name>
@@ -288,6 +308,21 @@
                 <targetReference>Populate_Summary</targetReference>
             </connector>
             <label>Check</label>
+        </rules>
+        <rules>
+            <name>TL_Go_Download</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>vNavSelection</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>DOWNLOAD</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Download_Done</targetReference>
+            </connector>
+            <label>Download</label>
         </rules>
     </decisions>
     <recordLookups>
@@ -987,6 +1022,45 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Set_Download_Done</name>
+        <label>Mark Download Complete</label>
+        <locationX>1496</locationX>
+        <locationY>1060</locationY>
+        <assignmentItems>
+            <assignToReference>vDownloadDone</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Screen_CV_Download</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Check_Done</name>
+        <label>Mark Check Complete and Return to Task List</label>
+        <locationX>1496</locationX>
+        <locationY>998</locationY>
+        <assignmentItems>
+            <assignToReference>vCheckDone</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vNavSelection</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>NONE</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Screen_Task_List</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Set_Work_Success_Nav</name>
         <label>Set Nav Selection from Work Success</label>
         <locationX>176</locationX>
@@ -1047,6 +1121,18 @@
                     <elementReference>vCustomSectionDone</elementReference>
                 </value>
             </inputParameters>
+            <inputParameters>
+                <name>checkDone</name>
+                <value>
+                    <elementReference>vCheckDone</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>downloadDone</name>
+                <value>
+                    <elementReference>vDownloadDone</elementReference>
+                </value>
+            </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -1059,7 +1145,7 @@
         <label>Contact Details - Full Name</label>
         <locationX>396</locationX>
         <locationY>890</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -1073,6 +1159,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>ContactName</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Contact_Name_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1179,7 +1279,7 @@
         <label>Contact Details - Contact Preferences</label>
         <locationX>396</locationX>
         <locationY>998</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -1193,6 +1293,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>ContactPrefs</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Contact_Prefs_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1431,6 +1545,18 @@
                     <elementReference>vCustomSectionDone</elementReference>
                 </value>
             </inputParameters>
+            <inputParameters>
+                <name>checkDone</name>
+                <value>
+                    <elementReference>vCheckDone</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>downloadDone</name>
+                <value>
+                    <elementReference>vDownloadDone</elementReference>
+                </value>
+            </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -1443,7 +1569,7 @@
         <label>Work History - Job Title</label>
         <locationX>616</locationX>
         <locationY>890</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -1457,6 +1583,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>WorkTitle</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Work_Title_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1563,7 +1703,7 @@
         <label>Work History - Employer and Dates</label>
         <locationX>616</locationX>
         <locationY>998</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -1577,6 +1717,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>WorkEmployer</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Work_Employer_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1791,6 +1945,18 @@
                     <elementReference>vCustomSectionDone</elementReference>
                 </value>
             </inputParameters>
+            <inputParameters>
+                <name>checkDone</name>
+                <value>
+                    <elementReference>vCheckDone</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>downloadDone</name>
+                <value>
+                    <elementReference>vDownloadDone</elementReference>
+                </value>
+            </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -1803,7 +1969,7 @@
         <label>Personal Profile</label>
         <locationX>836</locationX>
         <locationY>890</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -1817,6 +1983,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>PersonalProfile</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Profile_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1917,7 +2097,7 @@
         <label>Education and Training</label>
         <locationX>1056</locationX>
         <locationY>890</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -1931,6 +2111,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>Education</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Edu_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -2133,7 +2327,7 @@
         <label>Add a Section</label>
         <locationX>1276</locationX>
         <locationY>890</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -2147,6 +2341,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>CustomSection</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Custom_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -2291,11 +2499,11 @@
         <label>Check What You Entered</label>
         <locationX>1496</locationX>
         <locationY>890</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Screen_CV_Download</targetReference>
+            <targetReference>Set_Check_Done</targetReference>
         </connector>
         <fields>
             <name>Check_History</name>
@@ -2305,6 +2513,20 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>CheckAnswers</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Check_Back</name>
+            <extensionName>uxgovuk:govBackLink</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>backAction</name>
+                <value>
+                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -2396,46 +2618,93 @@
         <name>Screen_CV_Download</name>
         <label>Download Your CV</label>
         <locationX>1496</locationX>
-        <locationY>998</locationY>
-        <allowBack>true</allowBack>
+        <locationY>1106</locationY>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Screen_Task_List</targetReference>
+        </connector>
         <fields>
-            <name>Download_History</name>
-            <extensionName>uxgovuk:govHistoryManager</extensionName>
+            <name>CV_Download_Component</name>
+            <extensionName>c:dwpCVDownload</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>pageName</name>
+                <name>cvName</name>
                 <value>
-                    <stringValue>CVDownload</stringValue>
+                    <elementReference>Contact_Name_Input.value</elementReference>
                 </value>
             </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Download_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>backAction</name>
+                <name>cvEmail</name>
                 <value>
-                    <booleanValue>true</booleanValue>
+                    <elementReference>Contact_Email_Input.value</elementReference>
                 </value>
             </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Download_CV_Markup</name>
-            <extensionName>uxgovuk:govMarkupText</extensionName>
-            <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>markupText</name>
+                <name>cvPhone</name>
                 <value>
-                    <stringValue>&lt;h1 class=&apos;govuk-heading-l&apos;&gt;Your CV&lt;/h1&gt;&lt;div class=&apos;govuk-inset-text&apos;&gt;&lt;p class=&apos;govuk-body&apos;&gt;Use your browser&apos;s Print function (Ctrl+P or Cmd+P) and choose &lt;strong&gt;Save as PDF&lt;/strong&gt; to download your CV.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&apos;govuk-section-break govuk-section-break--l govuk-section-break--visible&apos;&gt;&lt;h2 class=&apos;govuk-heading-xl&apos;&gt;{!Contact_Name_Input.value}&lt;/h2&gt;&lt;p class=&apos;govuk-body&apos;&gt;{!Contact_Email_Input.value} &amp;nbsp;|&amp;nbsp; {!Contact_Phone_Input.value}&lt;/p&gt;&lt;hr class=&apos;govuk-section-break govuk-section-break--m govuk-section-break--visible&apos;&gt;&lt;h3 class=&apos;govuk-heading-m&apos;&gt;Personal profile&lt;/h3&gt;&lt;p class=&apos;govuk-body&apos;&gt;{!Profile_Text_Input.value}&lt;/p&gt;&lt;hr class=&apos;govuk-section-break govuk-section-break--m govuk-section-break--visible&apos;&gt;&lt;h3 class=&apos;govuk-heading-m&apos;&gt;Work history&lt;/h3&gt;&lt;p class=&apos;govuk-body&apos;&gt;&lt;strong&gt;{!Work_Job_Title_Input.value}&lt;/strong&gt;&lt;/p&gt;&lt;p class=&apos;govuk-body govuk-hint&apos;&gt;{!Work_Employer_Input.value}&lt;/p&gt;&lt;p class=&apos;govuk-body&apos;&gt;{!Work_Description_Input.value}&lt;/p&gt;&lt;hr class=&apos;govuk-section-break govuk-section-break--m govuk-section-break--visible&apos;&gt;&lt;h3 class=&apos;govuk-heading-m&apos;&gt;Education and training&lt;/h3&gt;&lt;p class=&apos;govuk-body&apos;&gt;&lt;strong&gt;{!Edu_Qualification_Input.value}&lt;/strong&gt;&lt;/p&gt;&lt;p class=&apos;govuk-body govuk-hint&apos;&gt;{!Edu_Institution_Input.value} {!Edu_Year_Input.value} {!Edu_Grade_Input.value}&lt;/p&gt;&lt;hr class=&apos;govuk-section-break govuk-section-break--m govuk-section-break--visible&apos;&gt;&lt;h3 class=&apos;govuk-heading-m&apos;&gt;{!Custom_Title_Input.value}&lt;/h3&gt;&lt;p class=&apos;govuk-body&apos;&gt;{!Custom_Content_Input.value}&lt;/p&gt;</stringValue>
+                    <elementReference>Contact_Phone_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvProfile</name>
+                <value>
+                    <elementReference>Profile_Text_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvJobTitle</name>
+                <value>
+                    <elementReference>Work_Job_Title_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvEmployer</name>
+                <value>
+                    <elementReference>Work_Employer_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvWorkDesc</name>
+                <value>
+                    <elementReference>Work_Description_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvEduQual</name>
+                <value>
+                    <elementReference>Edu_Qualification_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvEduInst</name>
+                <value>
+                    <elementReference>Edu_Institution_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvEduYear</name>
+                <value>
+                    <elementReference>Edu_Year_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvEduGrade</name>
+                <value>
+                    <elementReference>Edu_Grade_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvCustomTitle</name>
+                <value>
+                    <elementReference>Custom_Title_Input.value</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>cvCustomBody</name>
+                <value>
+                    <elementReference>Custom_Content_Input.value</elementReference>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>

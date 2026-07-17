@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="cvName"        type="String"  label="Full name"/>
+            <property name="cvEmail"       type="String"  label="Email"/>
+            <property name="cvPhone"       type="String"  label="Phone"/>
+            <property name="cvProfile"     type="String"  label="Personal profile"/>
+            <property name="cvJobTitle"    type="String"  label="Job title"/>
+            <property name="cvEmployer"    type="String"  label="Employer"/>
+            <property name="cvWorkDesc"    type="String"  label="Work description"/>
+            <property name="cvEduQual"     type="String"  label="Qualification"/>
+            <property name="cvEduInst"     type="String"  label="Institution"/>
+            <property name="cvEduYear"     type="String"  label="Year"/>
+            <property name="cvEduGrade"    type="String"  label="Grade"/>
+            <property name="cvCustomTitle" type="String"  label="Custom section title"/>
+            <property name="cvCustomBody"  type="String"  label="Custom section content"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -12,6 +12,8 @@
             <property name="profileDone"   type="Boolean" label="Profile completed?"   default="false"/>
             <property name="educationDone" type="Boolean" label="Education completed?" default="false"/>
             <property name="customDone"    type="Boolean" label="Custom completed?"    default="false"/>
+            <property name="checkDone"     type="Boolean" label="Check completed?"     default="false"/>
+            <property name="downloadDone"  type="Boolean" label="Download completed?"  default="false"/>
             <property name="selectedValue" type="String"  label="Selected section (output only)" role="outputOnly"/>
         </targetConfig>
     </targetConfigs>

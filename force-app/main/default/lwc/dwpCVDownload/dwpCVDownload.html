@@ -1,0 +1,48 @@
+<template>
+    <div class="govuk-width-container">
+        <h1 class="govuk-heading-l">Download your CV</h1>
+
+        <div class="cv-preview">
+            <header class="cv-header">
+                <h2 class="cv-name">{cvName}</h2>
+                <p class="cv-contact">{cvEmail}<template if:true={cvPhone}> &nbsp;|&nbsp; {cvPhone}</template></p>
+            </header>
+
+            <template if:true={cvProfile}>
+                <section class="cv-section">
+                    <h3 class="cv-section-title">Personal profile</h3>
+                    <p>{cvProfile}</p>
+                </section>
+            </template>
+
+            <template if:true={cvJobTitle}>
+                <section class="cv-section">
+                    <h3 class="cv-section-title">Work history</h3>
+                    <p class="cv-role">{cvJobTitle}</p>
+                    <p class="cv-hint">{cvEmployer}</p>
+                    <p>{cvWorkDesc}</p>
+                </section>
+            </template>
+
+            <template if:true={cvEduQual}>
+                <section class="cv-section">
+                    <h3 class="cv-section-title">Education and training</h3>
+                    <p class="cv-role">{cvEduQual}</p>
+                    <p class="cv-hint">{cvEduInst} {cvEduYear} {cvEduGrade}</p>
+                </section>
+            </template>
+
+            <template if:true={cvCustomTitle}>
+                <section class="cv-section">
+                    <h3 class="cv-section-title">{cvCustomTitle}</h3>
+                    <p>{cvCustomBody}</p>
+                </section>
+            </template>
+        </div>
+
+        <div class="govuk-button-group">
+            <button class="govuk-button" onclick={handleDownload}>Download CV as PDF</button>
+            <button class="govuk-button" onclick={handleDone}>Done</button>
+        </div>
+    </div>
+</template>
