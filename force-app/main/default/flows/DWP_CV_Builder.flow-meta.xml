@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>61.0</apiVersion>
-    <description>CV Builder flow - mirrors the GOV.UK jobs.service.gov.uk CV creation journey</description>
+    <description>CV Builder flow - mirrors the GOV.UK jobs.service.gov.uk CV creation journey. All section screens use allowBack=false/allowFinish=true with c:govNavigationButtonsIHT. Success screens route directly through After_Task_List_Nav via vNavSelection.</description>
     <environments>Default</environments>
     <interviewLabel>DWP CV Builder {!$Flow.CurrentDateTime}</interviewLabel>
     <label>DWP CV Builder</label>
@@ -121,6 +121,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
+    <variables>
+        <name>vNavSelection</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <formulas>
         <name>fContactStatus</name>
         <dataType>String</dataType>
@@ -196,7 +203,7 @@
             <name>TL_Go_Contact</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>TL_Nav.selectedValue</leftValueReference>
+                <leftValueReference>vNavSelection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>CONTACT</stringValue>
@@ -211,7 +218,7 @@
             <name>TL_Go_Work</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>TL_Nav.selectedValue</leftValueReference>
+                <leftValueReference>vNavSelection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>WORK</stringValue>
@@ -226,7 +233,7 @@
             <name>TL_Go_Profile</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>TL_Nav.selectedValue</leftValueReference>
+                <leftValueReference>vNavSelection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>PROFILE</stringValue>
@@ -241,7 +248,7 @@
             <name>TL_Go_Education</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>TL_Nav.selectedValue</leftValueReference>
+                <leftValueReference>vNavSelection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>EDUCATION</stringValue>
@@ -256,7 +263,7 @@
             <name>TL_Go_Custom</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>TL_Nav.selectedValue</leftValueReference>
+                <leftValueReference>vNavSelection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>CUSTOM</stringValue>
@@ -271,7 +278,7 @@
             <name>TL_Go_Check</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>TL_Nav.selectedValue</leftValueReference>
+                <leftValueReference>vNavSelection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>CHECK</stringValue>
@@ -947,6 +954,54 @@
             <targetReference>Screen_Task_List</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Set_TL_Nav_Selection</name>
+        <label>Set Nav Selection from Task List</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>vNavSelection</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TL_TaskList.selectedValue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>After_Task_List_Nav</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Contact_Success_Nav</name>
+        <label>Set Nav Selection from Contact Success</label>
+        <locationX>176</locationX>
+        <locationY>1814</locationY>
+        <assignmentItems>
+            <assignToReference>vNavSelection</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Contact_Success_TaskList.selectedValue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>After_Task_List_Nav</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Work_Success_Nav</name>
+        <label>Set Nav Selection from Work Success</label>
+        <locationX>176</locationX>
+        <locationY>2774</locationY>
+        <assignmentItems>
+            <assignToReference>vNavSelection</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Work_Success_TaskList.selectedValue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>After_Task_List_Nav</targetReference>
+        </connector>
+    </assignments>
     <screens>
         <name>Screen_Task_List</name>
         <label>Build a CV - Task List</label>
@@ -956,100 +1011,40 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>After_Task_List_Nav</targetReference>
+            <targetReference>Set_TL_Nav_Selection</targetReference>
         </connector>
         <fields>
-            <name>TL_History</name>
-            <extensionName>uxgovuk:govHistoryManager</extensionName>
+            <name>TL_TaskList</name>
+            <extensionName>c:dwpCVTaskList</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>pageName</name>
+                <name>contactDone</name>
                 <value>
-                    <stringValue>TaskList</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>TL_Markup</name>
-            <extensionName>uxgovuk:govMarkupText</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>markupText</name>
-                <value>
-                    <elementReference>fTaskListMarkup</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>TL_Nav</name>
-            <extensionName>uxgovuk:govRadios</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>uniqueFieldId</name>
-                <value>
-                    <stringValue>TL_Nav</stringValue>
+                    <elementReference>vContactDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>questionLabel</name>
+                <name>workDone</name>
                 <value>
-                    <stringValue>Which section would you like to complete?</stringValue>
+                    <elementReference>vWorkDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>questionFontSize</name>
+                <name>profileDone</name>
                 <value>
-                    <stringValue>medium</stringValue>
+                    <elementReference>vProfileDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>radioLabels</name>
+                <name>educationDone</name>
                 <value>
-                    <stringValue>Contact details,Work history,Personal profile,Education and training,Add a section,Check your answers</stringValue>
+                    <elementReference>vEducationDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>radioValues</name>
+                <name>customDone</name>
                 <value>
-                    <stringValue>CONTACT,WORK,PROFILE,EDUCATION,CUSTOM,CHECK</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>TL_Continue</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>buttonActionsString</name>
-                <value>
-                    <stringValue>next</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>buttonLabelsString</name>
-                <value>
-                    <stringValue>Continue</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>buttonAlignmentsString</name>
-                <value>
-                    <stringValue>left</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>buttonVariantsString</name>
-                <value>
-                    <stringValue>brand</stringValue>
+                    <elementReference>vCustomSectionDone</elementReference>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1386,7 +1381,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Screen_Task_List</targetReference>
+            <targetReference>Set_Contact_Success_Nav</targetReference>
         </connector>
         <fields>
             <name>Contact_Success_Markup</name>
@@ -1403,45 +1398,37 @@
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
         <fields>
-            <name>Contact_Success_TaskList_Markup</name>
-            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <name>Contact_Success_TaskList</name>
+            <extensionName>c:dwpCVTaskList</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>markupText</name>
+                <name>contactDone</name>
                 <value>
-                    <elementReference>fTaskListMarkup</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Contact_Success_Nav</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>buttonActionsString</name>
-                <value>
-                    <stringValue>CONTACT,WORK,PROFILE,EDUCATION,CUSTOM,CHECK</stringValue>
+                    <elementReference>vContactDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>buttonLabelsString</name>
+                <name>workDone</name>
                 <value>
-                    <stringValue>Contact details,Work history,Personal profile,Education and training,Add a section,Check your answers</stringValue>
+                    <elementReference>vWorkDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>buttonAlignmentsString</name>
+                <name>profileDone</name>
                 <value>
-                    <stringValue>left,left,left,left,left,right</stringValue>
+                    <elementReference>vProfileDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>buttonVariantsString</name>
+                <name>educationDone</name>
                 <value>
-                    <stringValue>brand,brand,neutral,neutral,neutral,brand</stringValue>
+                    <elementReference>vEducationDone</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>customDone</name>
+                <value>
+                    <elementReference>vCustomSectionDone</elementReference>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1712,7 +1699,7 @@
         </fields>
         <fields>
             <name>Work_Employer_Nav</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <extensionName>c:govNavigationButtonsIHT</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>buttonActionsString</name>
@@ -1754,7 +1741,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Screen_Task_List</targetReference>
+            <targetReference>Set_Work_Success_Nav</targetReference>
         </connector>
         <fields>
             <name>Work_Success_Markup</name>
@@ -1771,45 +1758,37 @@
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
         <fields>
-            <name>Work_Success_TaskList_Markup</name>
-            <extensionName>uxgovuk:govMarkupText</extensionName>
+            <name>Work_Success_TaskList</name>
+            <extensionName>c:dwpCVTaskList</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>markupText</name>
+                <name>contactDone</name>
                 <value>
-                    <elementReference>fTaskListMarkup</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Work_Success_Nav</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>buttonActionsString</name>
-                <value>
-                    <stringValue>CONTACT,WORK,PROFILE,EDUCATION,CUSTOM,CHECK</stringValue>
+                    <elementReference>vContactDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>buttonLabelsString</name>
+                <name>workDone</name>
                 <value>
-                    <stringValue>Contact details,Work history,Personal profile,Education and training,Add a section,Check your answers</stringValue>
+                    <elementReference>vWorkDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>buttonAlignmentsString</name>
+                <name>profileDone</name>
                 <value>
-                    <stringValue>left,left,left,left,left,right</stringValue>
+                    <elementReference>vProfileDone</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>buttonVariantsString</name>
+                <name>educationDone</name>
                 <value>
-                    <stringValue>brand,brand,neutral,neutral,neutral,brand</stringValue>
+                    <elementReference>vEducationDone</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>customDone</name>
+                <value>
+                    <elementReference>vCustomSectionDone</elementReference>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1824,8 +1803,8 @@
         <label>Personal Profile</label>
         <locationX>836</locationX>
         <locationY>890</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Save_Personal_Profile</targetReference>
@@ -1838,20 +1817,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>PersonalProfile</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Profile_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1914,7 +1879,7 @@
         </fields>
         <fields>
             <name>Profile_Nav</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <extensionName>c:govNavigationButtonsIHT</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>buttonActionsString</name>
@@ -1952,8 +1917,8 @@
         <label>Education and Training</label>
         <locationX>1056</locationX>
         <locationY>890</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Save_Education</targetReference>
@@ -1966,20 +1931,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>Education</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Edu_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -2144,7 +2095,7 @@
         </fields>
         <fields>
             <name>Edu_Nav</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <extensionName>c:govNavigationButtonsIHT</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>buttonActionsString</name>
@@ -2182,8 +2133,8 @@
         <label>Add a Section</label>
         <locationX>1276</locationX>
         <locationY>890</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Save_Custom_Section</targetReference>
@@ -2196,20 +2147,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>CustomSection</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Custom_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -2316,7 +2253,7 @@
         </fields>
         <fields>
             <name>Custom_Nav</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <extensionName>c:govNavigationButtonsIHT</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>buttonActionsString</name>
@@ -2354,8 +2291,8 @@
         <label>Check What You Entered</label>
         <locationX>1496</locationX>
         <locationY>890</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Screen_CV_Download</targetReference>
@@ -2368,20 +2305,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>CheckAnswers</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Check_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -2436,7 +2359,7 @@
         </fields>
         <fields>
             <name>Check_Nav</name>
-            <extensionName>uxgovuk:govNavigationButtons</extensionName>
+            <extensionName>c:govNavigationButtonsIHT</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>buttonActionsString</name>

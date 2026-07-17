@@ -7,16 +7,13 @@ import VALIDATE_MC from '@salesforce/messageChannel/uxgovuk__validateMessage__c'
 import VALIDATION_STATE_MC from '@salesforce/messageChannel/uxgovuk__validationStateMessage__c';
 
 export default class GovNavigationButtonsIHT extends LightningElement {
-    // flow actions
     @api availableActions = [];
 
-    // messaging attributes
     @wire(MessageContext) messageContext;
     registrationSubscription;
     unRegistrationSubscription;
     validationStateSubscription;
 
-    // flow inputs and outputs
     @api buttonLabelsString;
     @api buttonActionsString;
     @api buttonVariantsString;
@@ -26,26 +23,15 @@ export default class GovNavigationButtonsIHT extends LightningElement {
     @api useFlowStyling;
     @api fullWidth = false;
 
-    // tracked attributes
     @track leftButtons = [];
     @track centerButtons = [];
     @track rightButtons = [];
 
-    // other attributes
     components = [];
-
-    // Lifecycle listeners
+    _validationTimer = null;
 
     connectedCallback() {
-        // subscribe to registration events
         this.subscribeMCs();
-
-
-
-
-
-
-        
     }
 
     _rendering;
@@ -53,11 +39,8 @@ export default class GovNavigationButtonsIHT extends LightningElement {
         if(this._rendering) {
             return;
         }
-        this._rendering = true; // Ignore next renderedCallback
-        // subscribe to registration events
-        //this.subscribeMCs();
+        this._rendering = true;
 
-        // bug out if no configuration string
         if(!this.buttonActionsString ||
             !this.buttonLabelsString ||
             !this.buttonVariantsString ||
@@ -65,14 +48,11 @@ export default class GovNavigationButtonsIHT extends LightningElement {
             return;
         }
 
-        // create the object base on the csv
         const buttonAlignments = this.buttonAlignmentsString.split(',');
         const buttonLabels = this.buttonLabelsString.split(',');
-
         const buttonActions = this.buttonActionsString.split(',');
         const buttonVariant = this.buttonVariantsString.split(',');
 
-        // create the button definition
         this.leftButtons = [];
         this.centerButtons = [];
         this.rightButtons = [];
@@ -99,97 +79,101 @@ export default class GovNavigationButtonsIHT extends LightningElement {
                 this.leftButtons.push(button);
             } else if(buttonAlignments[i].toUpperCase() === 'CENTER') {
                 this.centerButtons.push(button);
-            } else if(buttonAlignments[i].toUpperCase() === 'RIGHT') {
-                this.rightButtons.push(button);
             } else {
                 this.rightButtons.push(button);
             }
         }
-        await Promise.resolve(); // wait for render to happen
-        this._rendering = false; // Next renderedCallback is legit
+        await Promise.resolve();
+        this._rendering = false;
     }
-
 
     disconnectedCallback() {
         this.unsubscribeMCs();
+        if (this._validationTimer) {
+            clearTimeout(this._validationTimer);
+        }
     }
 
-    // class related functions
     get containerWidthClass() {
         return (this.fullWidth) ? "" : "govuk-grid-column-two-thirds";
     }
 
-    // Event handlers functions
     handleClick(event) {
-
-        // get the action for the data-action attribute
         this.action = event.target.getAttribute('data-action').toUpperCase();
-        // check to see if next or finish was selected and we have components to validate
-        if( (this.action === 'NEXT' || this.action === 'FINISH') && this.components.length > 0 ) {
+
+        if ((this.action === 'NEXT' || this.action === 'FINISH') && this.components.length > 0) {
+            // Reset all components to invalid+unresponded before validating
             this.components.forEach(component => {
                 component.isValid = false;
-            })
+                component.responded = false;
+            });
             publish(this.messageContext, VALIDATE_MC, { componentId: this.fieldId });
-        } else if(this.action === 'NEXT' && this.availableActions.find(action => action === 'NEXT')) {
-            const event = new FlowNavigationNextEvent();
-            this.dispatchEvent(event);
-        } else if(this.action === 'FINISH' && this.availableActions.find(action => action === 'FINISH')) {
-            const event = new FlowNavigationFinishEvent();
-            this.dispatchEvent(event);
+
+            // Fallback: after 400ms navigate if no responded component is invalid
+            if (this._validationTimer) { clearTimeout(this._validationTimer); }
+            this._validationTimer = setTimeout(() => {
+                this._validationTimer = null;
+                const respondedInvalid = this.components.filter(c => c.responded && !c.isValid);
+                if (respondedInvalid.length === 0) {
+                    this._doNavigate();
+                }
+            }, 400);
+
+        } else if (this.action === 'NEXT' && this.availableActions.find(action => action === 'NEXT')) {
+            const navigateEvent = new FlowNavigationNextEvent();
+            this.dispatchEvent(navigateEvent);
+        } else if (this.action === 'FINISH' && this.availableActions.find(action => action === 'FINISH')) {
+            const navigateEvent = new FlowNavigationFinishEvent();
+            this.dispatchEvent(navigateEvent);
             this.clearSessionStorage();
-        } else if (this.action === 'CANCEL' &&
-            (this.availableActions.find(action => action === 'NEXT'))) {
-            const event = new FlowNavigationNextEvent();
-            this.dispatchEvent(event);
-        } else if (this.action === 'CANCEL' &&
-            (this.availableActions.find(action => action === 'FINISH'))) {
-            const event = new FlowNavigationFinishEvent();
+        } else if (this.action === 'CANCEL' && this.availableActions.find(action => action === 'NEXT')) {
+            const navigateEvent = new FlowNavigationNextEvent();
+            this.dispatchEvent(navigateEvent);
+        } else if (this.action === 'CANCEL' && this.availableActions.find(action => action === 'FINISH')) {
+            const navigateEvent = new FlowNavigationFinishEvent();
             this.clearSessionStorage();
-            this.dispatchEvent(event);
-        } else if (this.action === 'BACK' &&
-            this.availableActions.find(action => action === 'BACK')) {
-            const event = new FlowNavigationBackEvent();
-            this.dispatchEvent(event);
+            this.dispatchEvent(navigateEvent);
+        } else if (this.action === 'BACK' && this.availableActions.find(action => action === 'BACK')) {
+            const navigateEvent = new FlowNavigationBackEvent();
+            this.dispatchEvent(navigateEvent);
         } else {
-            if(this.components.length > 0){
+            if (this.components.length > 0) {
                 this.components.forEach(component => {
                     component.isValid = false;
-                })
+                    component.responded = false;
+                });
                 publish(this.messageContext, VALIDATE_MC, { componentId: this.fieldId });
             }
-            
         }
     }
 
+    _doNavigate() {
+        if (this.action === 'NEXT' && this.availableActions.find(action => action === 'NEXT')) {
+            this.dispatchEvent(new FlowNavigationNextEvent());
+        } else if (this.action === 'NEXT' && this.availableActions.find(action => action === 'FINISH')) {
+            this.dispatchEvent(new FlowNavigationFinishEvent());
+        } else if (this.action === 'FINISH' && this.availableActions.find(action => action === 'FINISH')) {
+            this.dispatchEvent(new FlowNavigationFinishEvent());
+        } else if (this.availableActions.find(action => action === 'NEXT')) {
+            this.dispatchEvent(new FlowNavigationNextEvent());
+        } else if (this.availableActions.find(action => action === 'FINISH')) {
+            this.dispatchEvent(new FlowNavigationFinishEvent());
+        }
+    }
 
-    // Messaging related functions
     subscribeMCs() {
-        if (this.registrationSubscription) {
-            return;
-        }
-        this.registrationSubscription = subscribe (
-            this.messageContext,
-            REGISTER_MC, (message) => {
-                this.handleRegistrationMessage(message);
+        if (this.registrationSubscription) { return; }
+        this.registrationSubscription = subscribe(this.messageContext, REGISTER_MC, (message) => {
+            this.handleRegistrationMessage(message);
         });
-
-        if (this.unRegistrationSubscription) {
-            return;
-        }
-
-        this.unRegistrationSubscription = subscribe (
-            this.messageContext,
-            UNREGISTER_MC, (message) => {
-                this.handleUnRegistrationMessage(message);
-            });
-        if (this.validationStateSubscription) {
-            return;
-        }
-        this.validationStateSubscription = subscribe (
-            this.messageContext,
-            VALIDATION_STATE_MC, (message) => {
-                this.handleValidationUpdate(message);
-            });
+        if (this.unRegistrationSubscription) { return; }
+        this.unRegistrationSubscription = subscribe(this.messageContext, UNREGISTER_MC, (message) => {
+            this.handleUnRegistrationMessage(message);
+        });
+        if (this.validationStateSubscription) { return; }
+        this.validationStateSubscription = subscribe(this.messageContext, VALIDATION_STATE_MC, (message) => {
+            this.handleValidationUpdate(message);
+        });
     }
 
     unsubscribeMCs() {
@@ -201,69 +185,42 @@ export default class GovNavigationButtonsIHT extends LightningElement {
         this.validationStateSubscription = null;
     }
 
-
     handleRegistrationMessage(message) {
-        const component = {};
-        component.id = message.componentId;
-        component.isValid = true;
-        component.error = "";
+        const component = { id: message.componentId, isValid: true, responded: false };
         this.components.push(component);
     }
 
     handleUnRegistrationMessage(message) {
-        //remove component from this.components array
-        for(let i=0; i<this.components.length; i++ ){
-            if(this.components[i].id == message.componentId){
-                console.log('found component to remove: ' + this.components[i].id);
-                this.components.splice(i,1);
+        for (let i = 0; i < this.components.length; i++) {
+            if (this.components[i].id === message.componentId) {
+                this.components.splice(i, 1);
+                break;
             }
         }
     }
 
     handleValidationUpdate(message) {
-        // update the component that sent the message
-        // filtering components to find the one that matches the id
-        const component = this.components.find(component => component.id === message.componentId);
-        
-        if(component) {
+        const component = this.components.find(c => c.id === message.componentId);
+        if (component) {
             component.isValid = message.isValid;
-        } 
-        for(let i=0; i<this.components.length; i++ ){
-            if(this.components[i].id == undefined){
-                // remove empty component form array
-                this.components.splice(i,1);
-            }
+            component.responded = true;
         }
-         
-        // check to see if we have all valid components
-        const invalidComponents = this.components.filter(component => component.isValid === false);
-    
 
-        if(invalidComponents.length === 0) {
-            if (this.action === 'NEXT' &&
-                this.availableActions.find(action => action === 'NEXT')) {
-                const event = new FlowNavigationNextEvent();
-                this.dispatchEvent(event);
-            } else if (this.action === 'NEXT' &&
-                this.availableActions.find(action => action === 'FINISH')) {
-                const event = new FlowNavigationFinishEvent();
-                this.dispatchEvent(event);
-            } else if (this.action === 'FINISH' &&
-                this.availableActions.find(action => action === 'FINISH')) {
-                const event = new FlowNavigationFinishEvent();
-                this.dispatchEvent(event);
-            } else if (this.availableActions.find(action => action === 'NEXT')) {
-                const event = new FlowNavigationNextEvent();
-                this.dispatchEvent(event);
-            } else if (this.availableActions.find(action => action === 'FINISH')) {
-                const event = new FlowNavigationFinishEvent();
-                this.dispatchEvent(event);
-            }
-        } else {
-            for(let i=0; i<invalidComponents.length; i++ ){
-                 let myComp = invalidComponents[i];
-            }
+        // Remove any ghost entries with no id
+        this.components = this.components.filter(c => c.id !== undefined);
+
+        const respondedInvalid = this.components.filter(c => c.responded && !c.isValid);
+        const unresponded = this.components.filter(c => !c.responded);
+
+        if (respondedInvalid.length > 0) {
+            // At least one component explicitly invalid — cancel timer, stay on screen
+            if (this._validationTimer) { clearTimeout(this._validationTimer); this._validationTimer = null; }
+        } else if (unresponded.length === 0) {
+            // All components responded and all valid — navigate immediately
+            if (this._validationTimer) { clearTimeout(this._validationTimer); this._validationTimer = null; }
+            this._doNavigate();
         }
+        // If there are unresponded but none invalid yet, let the timer handle it
     }
 
     clearSessionStorage() {

@@ -1,0 +1,86 @@
+<template>
+    <div class="govuk-width-container">
+    <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+    <div class="dwp-tasklist">
+        <h1 class="govuk-heading-l">Build a CV</h1>
+
+        <h2 class="govuk-heading-m">1. Add required sections</h2>
+        <p class="govuk-body">Your contact details and work history are the essential things an employer will want to know.</p>
+        <ul class="govuk-task-list">
+            <li class="govuk-task-list__item">
+                <div class="govuk-task-list__name-and-hint">
+                    <a href="#" class="govuk-link govuk-task-list__link" onclick={handleContactClick}>Contact details</a>
+                </div>
+                <div class="govuk-task-list__status">
+                    <strong class={contactTagClass}>{contactStatus}</strong>
+                </div>
+            </li>
+            <li class="govuk-task-list__item">
+                <div class="govuk-task-list__name-and-hint">
+                    <a href="#" class="govuk-link govuk-task-list__link" onclick={handleWorkClick}>Work history</a>
+                </div>
+                <div class="govuk-task-list__status">
+                    <strong class={workTagClass}>{workStatus}</strong>
+                </div>
+            </li>
+        </ul>
+
+        <h2 class="govuk-heading-m">2. Add optional sections</h2>
+        <p class="govuk-body">Add the sections which are relevant to you. You do not have to complete every section.</p>
+        <ul class="govuk-task-list">
+            <li class="govuk-task-list__item">
+                <div class="govuk-task-list__name-and-hint">
+                    <a href="#" class="govuk-link govuk-task-list__link" onclick={handleProfileClick}>Personal profile</a>
+                </div>
+                <div class="govuk-task-list__status">
+                    <strong class={profileTagClass}>{profileStatus}</strong>
+                </div>
+            </li>
+            <li class="govuk-task-list__item">
+                <div class="govuk-task-list__name-and-hint">
+                    <a href="#" class="govuk-link govuk-task-list__link" onclick={handleEduClick}>Education and training</a>
+                </div>
+                <div class="govuk-task-list__status">
+                    <strong class={educationTagClass}>{educationStatus}</strong>
+                </div>
+            </li>
+            <li class="govuk-task-list__item">
+                <div class="govuk-task-list__name-and-hint">
+                    <a href="#" class="govuk-link govuk-task-list__link" onclick={handleCustomClick}>Add a section</a>
+                </div>
+                <div class="govuk-task-list__status">
+                    <strong class={customTagClass}>{customStatus}</strong>
+                </div>
+            </li>
+        </ul>
+
+        <h2 class="govuk-heading-m">3. Create your CV</h2>
+        <ul class="govuk-task-list">
+            <li class="govuk-task-list__item">
+                <div class="govuk-task-list__name-and-hint">
+                    <template if:true={checkEnabled}>
+                        <a href="#" class="govuk-link govuk-task-list__link" onclick={handleCheckClick}>Check what you entered</a>
+                    </template>
+                    <template if:false={checkEnabled}>
+                        <span class="govuk-task-list__name-and-hint govuk-body">Check what you entered</span>
+                    </template>
+                </div>
+                <div class="govuk-task-list__status">
+                    <strong class={checkTagClass}>{checkStatus}</strong>
+                </div>
+            </li>
+            <li class="govuk-task-list__item">
+                <div class="govuk-task-list__name-and-hint">
+                    <span class="govuk-body">Download your CV</span>
+                </div>
+                <div class="govuk-task-list__status">
+                    <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+                </div>
+            </li>
+        </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+</template>

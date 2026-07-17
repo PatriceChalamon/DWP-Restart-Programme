@@ -1,0 +1,76 @@
+.dwp-tasklist {
+    width: 100%;
+}
+
+.govuk-heading-l {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #0b0c0c;
+}
+
+.govuk-heading-m {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    color: #0b0c0c;
+}
+
+.govuk-body {
+    font-size: 1rem;
+    color: #0b0c0c;
+    margin-bottom: 1rem;
+}
+
+.govuk-task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    border-top: 1px solid #b1b4b6;
+}
+
+.govuk-task-list__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #b1b4b6;
+}
+
+.govuk-task-list__name-and-hint {
+    flex: 1;
+}
+
+.govuk-task-list__link {
+    font-weight: 700;
+    color: #1d70b8;
+    text-decoration: underline;
+    font-size: 1rem;
+}
+
+.govuk-task-list__link:hover {
+    color: #003078;
+}
+
+.govuk-task-list__status {
+    margin-left: 1rem;
+    white-space: nowrap;
+}
+
+.govuk-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.govuk-tag--green { background-color: #cce2d8; color: #005a30; }
+.govuk-tag--grey  { background-color: #f3f2f1; color: #383f43; }
+
+.govuk-link {
+    color: #1d70b8;
+    text-decoration: underline;
+}
