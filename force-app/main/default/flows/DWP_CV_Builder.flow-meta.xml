@@ -1064,8 +1064,8 @@
         <label>Contact Details - Full Name</label>
         <locationX>396</locationX>
         <locationY>890</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Screen_Contact_Prefs</targetReference>
@@ -1078,20 +1078,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>ContactName</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Contact_Name_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1470,8 +1456,8 @@
         <label>Work History - Job Title</label>
         <locationX>616</locationX>
         <locationY>890</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Screen_Work_Employer</targetReference>
@@ -1484,20 +1470,6 @@
                 <name>pageName</name>
                 <value>
                     <stringValue>WorkTitle</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>Work_Title_Back</name>
-            <extensionName>uxgovuk:govBackLink</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>backAction</name>
-                <value>
-                    <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
