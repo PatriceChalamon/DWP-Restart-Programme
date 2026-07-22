@@ -15,8 +15,8 @@ export default class MessengerChatFull extends LightningElement {
     @api agentId = '';
     @api headerText = 'Agentforce';
     @api murfApiKey = '';
-    @api consumerKey = '';
-    @api consumerSecret = '';
+    @api consumerKey = ''; // deprecated — ignored; credentials are stored server-side in AgentforceConfig__mdt
+    @api consumerSecret = ''; // deprecated — ignored; credentials are stored server-side in AgentforceConfig__mdt
     @api searchMode = false;
     @api searchModeWelcomeText = 'Hey I am Hope, I am an AI agent, how can I help?';
     @api themeColor = '#1d70b8';
@@ -223,21 +223,6 @@ export default class MessengerChatFull extends LightningElement {
             return;
         }
         
-        if (!this.consumerKey || !this.consumerSecret) {
-            console.error('Missing authentication credentials: Please configure Consumer Key and Consumer Secret in the Experience Builder component properties');
-            if (!isSilentInit) {
-                this.isTyping = true;
-                this.messages = [...this.messages, {
-                    id: `msg_${Date.now()}`,
-                    text: 'Error: Authentication credentials not configured. Please ask your administrator to configure the Consumer Key and Consumer Secret in the component settings.',
-                    sender: 'agent',
-                    cssClass: 'message bot-message error-message',
-                    timestamp: this.getTimestamp()
-                }];
-            }
-            return;
-        }
-        
         if (!isSilentInit) {
             console.log('Initializing Agentforce session with agent ID:', this.agentId);
             this.isTyping = true;
@@ -265,10 +250,8 @@ export default class MessengerChatFull extends LightningElement {
             console.log('- Agent ID:', this.agentId);
             console.log('- URL:', window.location.href);
             
-            initializeAgentSession({ 
-                agentId: this.agentId,
-                consumerKey: this.consumerKey,
-                consumerSecret: this.consumerSecret
+            initializeAgentSession({
+                agentId: this.agentId
             })
                 .then(result => {
                     clearTimeout(initializationTimeout);
@@ -792,11 +775,9 @@ export default class MessengerChatFull extends LightningElement {
         const maxRetries = 1;
 
         const getResponse = () => {
-            getAgentRecommendation({ 
-                sessionId: this.sessionId, 
-                message, 
-                consumerKey: this.consumerKey, 
-                consumerSecret: this.consumerSecret
+            getAgentRecommendation({
+                sessionId: this.sessionId,
+                message
             })
                 .then(response => {
                     console.log('Agent response received, length:', response ? response.length : 0);

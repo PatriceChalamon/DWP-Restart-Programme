@@ -6,8 +6,7 @@ export default class EmployeeportalHero extends LightningElement {
     
     // Agentforce configuration
     @api agentId = '';
-    @api consumerKey = '';
-    @api consumerSecret = '';
+
     @api murfApiKey = '';
     @api allowVoiceMode = false;
     

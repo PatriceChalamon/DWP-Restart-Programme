@@ -33,8 +33,8 @@
             <property name="defaultDarkMode" type="Boolean" label="Default Dark Mode" description="Enable dark mode by default" />
             <property name="agentId" type="String" label="Agent ID" description="ID of the Agentforce agent" />
             <property name="murfApiKey" type="String" label="Murf API Key (unused)" description="Deprecated — no longer used" />
-            <property name="consumerKey" type="String" label="Consumer Key" default="" description="Consumer Key from your Connected App for Agentforce API authentication"/>
-            <property name="consumerSecret" type="String" label="Consumer Secret" default="" description="Consumer Secret from your Connected App for Agentforce API authentication"/>
+            <property name="consumerKey" type="String" label="[DEPRECATED] Consumer Key" default="" description="Deprecated — no longer used. Credentials are now stored server-side in Custom Metadata."/>
+            <property name="consumerSecret" type="String" label="[DEPRECATED] Consumer Secret" default="" description="Deprecated — no longer used. Credentials are now stored server-side in Custom Metadata."/>
             <property name="defaultVoiceMode" type="Boolean" label="Default Voice Mode" description="Automatically start in voice mode after the first message is sent" />
             <property name="searchMode" type="Boolean" label="Search Mode" description="Enable search-like interface" default="false" />
             <property name="searchModeWelcomeText" type="String" label="Search Mode Welcome Text" description="Welcome text shown above the search bar in search mode" default="Hey I'm Agent Penny, how can I help?" />

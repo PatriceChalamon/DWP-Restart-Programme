@@ -17,8 +17,6 @@ A floating chat bubble that expands into a full chat window. Supports text mode,
 | Property | Description |
 |---|---|
 | `agentId` | The ID of the Agentforce agent to connect to |
-| `consumerKey` | OAuth Consumer Key from the `DWPAgentforceAPI` External Client App |
-| `consumerSecret` | OAuth Consumer Secret from the `DWPAgentforceAPI` External Client App |
 | `agentName` | Display name shown in the chat header (default: `Agent Hope`) |
 | `themeColor` | Hex colour for the header and user message bubbles (default: `#1d70b8`) |
 | `allowVoiceMode` | Enable the voice input/output toggle |
@@ -34,8 +32,6 @@ A full-width portal-style interface designed for Experience Cloud pages. Present
 | Property | Description |
 |---|---|
 | `agentId` | The ID of the Agentforce agent |
-| `consumerKey` | OAuth Consumer Key from the `DWPAgentforceAPI` External Client App |
-| `consumerSecret` | OAuth Consumer Secret from the `DWPAgentforceAPI` External Client App |
 | `agentName` | Display name (default: `Agent Hope`) |
 | `themeColor` | Hex colour for the header |
 | `allowVoiceMode` | Enable voice mode (default: `true`) |
@@ -45,44 +41,46 @@ A full-width portal-style interface designed for Experience Cloud pages. Present
 
 ## External Client App Setup: `DWPAgentforceAPI`
 
-Both chat components authenticate against the Agentforce Agent API using the `DWPAgentforceAPI` External Client App. Follow these steps to retrieve the credentials and configure the components.
+Both chat components authenticate against the Agentforce Agent API using the `DWPAgentforceAPI` External Client App. Credentials are stored **server-side only** in the `AgentforceConfig__mdt` Custom Metadata Type — they are never sent to the browser.
 
-### 1. Retrieve the Consumer Key and Secret
+### 1. Configure OAuth Scopes on the External Client App
 
-1. In Salesforce Setup, go to **App Manager**.
-2. Find **DWPAgentforceAPI** and click **View**.
-3. Under **Consumer Details**, click **Manage Consumer Details** (you may need to verify your identity).
-4. Copy the **Consumer Key** and **Consumer Secret**.
-
-> The `DWPAgentforceAPI` app is source-controlled at [force-app/main/default/externalClientApps/DWPAgentforceAPI.eca-meta.xml](force-app/main/default/externalClientApps/DWPAgentforceAPI.eca-meta.xml). Note that the Consumer Key and Secret are **not** stored in source — they must be retrieved from the org directly and must never be committed to version control.
-
-### 2. Configure OAuth Scopes
-
-The External Client App must have the following OAuth scopes enabled to allow the Apex controller to call the Agentforce Agent API:
+The External Client App must have the following OAuth scopes enabled:
 
 - `Manage user data via APIs (api)`
 - `Perform requests at any time (refresh_token, offline_access)`
 - `Access the identity URL service (id, profile, email, address, phone)`
 
-To add or verify these scopes, open the app in App Manager, click **Edit**, and update the **Selected OAuth Scopes** list.
+To verify or add scopes: **Setup > App Manager > DWPAgentforceAPI > Edit > Selected OAuth Scopes**.
 
-### 3. Set Up Remote Site Settings
+### 2. Set Up Remote Site Settings
 
-The `MessengerChatController` Apex class calls the Agentforce API over HTTPS. Add the following Remote Site Settings if not already present (**Setup > Remote Site Settings**):
+Add the following if not already present (**Setup > Remote Site Settings**):
 
 | Name | URL |
 |---|---|
 | `SalesforceAPI` | `https://api.salesforce.com` |
 | `SalesforceLogin` | `https://login.salesforce.com` |
 
-### 4. Add the Credentials to the Component
+### 3. Store Credentials in Custom Metadata
 
-In **Experience Builder** (for Experience Cloud pages) or **Lightning App Builder** (for Lightning pages):
+Credentials are read by `MessengerChatController` from the `AgentforceConfig__mdt` record named `DWP_Restart_Programme`. To set them:
 
-1. Drop `messengerChat` or `messengerChatPortal` onto the page.
-2. In the component properties panel, paste the **Consumer Key** into `Consumer Key` and the **Consumer Secret** into `Consumer Secret`.
-3. Enter the **Agent ID** — this is the ID of the Agentforce agent found in **Setup > Agents**, in the agent's URL or detail page.
-4. Save and publish the page.
+1. Deploy the metadata in this repo (which creates the `AgentforceConfig__mdt` type and a placeholder record).
+2. In Salesforce Setup, go to **Custom Metadata Types > Agentforce Config > Manage Records**.
+3. Edit the **DWP Restart Programme** record and replace the placeholder values with the real **Consumer Key** and **Consumer Secret** from `DWPAgentforceAPI`.
+   - To find the credentials: **Setup > App Manager > DWPAgentforceAPI > View > Manage Consumer Details**.
+4. Save. The credentials now live entirely on the server — they are never exposed to the browser or stored in source control.
+
+> **Security note:** Custom Metadata `Text` fields are stored in plaintext and are retrievable by anyone with Metadata API access. A more secure future improvement would be to replace this with a [Named Credential](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_named_credentials.htm) backed by an External Credential using the `client_credentials` OAuth flow. That approach encrypts the secret at rest, makes it unreadable after saving, and eliminates the manual token-acquisition logic in `MessengerChatController` entirely.
+
+### 4. Add the Component to a Page
+
+In **Experience Builder** or **Lightning App Builder**:
+
+1. Drop `messengerChat`, `messengerChatFull`, or `messengerChatPortal` onto the page.
+2. Set the **Agent ID** — found in **Setup > Agents**, in the agent's URL or detail page.
+3. Save and publish. No credentials are needed in the component properties.
 
 ---
 

@@ -10,8 +10,8 @@ export default class MessengerChatPortal extends LightningElement {
     // ─── Public API props ─────────────────────────────────────────────────────
     @api agentName          = 'Agent Hope';
     @api agentId            = '';
-    @api consumerKey        = '';
-    @api consumerSecret     = '';
+    @api consumerKey        = ''; // deprecated — ignored; credentials are stored server-side in AgentforceConfig__mdt
+    @api consumerSecret     = ''; // deprecated — ignored; credentials are stored server-side in AgentforceConfig__mdt
     @api welcomeMessage     = 'Hello! How can I assist you today?';
     @api themeColor         = '#1d70b8';
     @api gradientStartColor = '';
@@ -133,9 +133,9 @@ export default class MessengerChatPortal extends LightningElement {
     initializeAgentforce(isSilentInit = false) {
         if (this.isInitialized) return;
 
-        if (!this.agentId || !this.consumerKey || !this.consumerSecret) {
+        if (!this.agentId) {
             if (!isSilentInit) {
-                this.addBotMessage('Error: Agent ID and authentication credentials are required.');
+                this.addBotMessage('Error: Agent ID is required.');
             }
             return;
         }
@@ -149,9 +149,7 @@ export default class MessengerChatPortal extends LightningElement {
 
         const attempt = () => {
             initializeAgentSession({
-                agentId:        this.agentId,
-                consumerKey:    this.consumerKey,
-                consumerSecret: this.consumerSecret
+                agentId: this.agentId
             })
                 .then(result => {
                     clearTimeout(initTimeout);
@@ -354,10 +352,8 @@ export default class MessengerChatPortal extends LightningElement {
 
         const request = () => {
             getAgentRecommendation({
-                sessionId:      this.sessionId,
-                message,
-                consumerKey:    this.consumerKey,
-                consumerSecret: this.consumerSecret
+                sessionId: this.sessionId,
+                message
             })
                 .then(response => {
                     // Remove the typing indicator by ID

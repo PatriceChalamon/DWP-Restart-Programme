@@ -13,8 +13,7 @@
     <targetConfigs>
         <targetConfig targets="lightningCommunity__Default">
             <property name="agentId" type="String" label="Agent ID" description="Salesforce Agentforce Agent ID" required="true"/>
-            <property name="consumerKey" type="String" label="Consumer Key" description="Connected App Consumer Key" required="true"/>
-            <property name="consumerSecret" type="String" label="Consumer Secret" description="Connected App Consumer Secret" required="true"/>
+
             <property name="murfApiKey" type="String" label="Murf API Key" description="Murf.ai API Key for text-to-speech (optional)"/>
             <property name="allowVoiceMode" type="Boolean" label="Allow Voice Mode" description="Enable voice mode in the chat" default="false"/>
         </targetConfig>

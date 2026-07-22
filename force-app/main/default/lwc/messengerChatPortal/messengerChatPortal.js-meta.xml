@@ -13,8 +13,8 @@
         <targetConfig targets="lightningCommunity__Default,lightning__AppPage,lightning__RecordPage,lightning__HomePage">
             <property name="agentName"           type="String"  default="Agent Hope"    label="Agent Name" />
             <property name="agentId"             type="String"  default=""              label="Agent ID" />
-            <property name="consumerKey"         type="String"  default=""              label="Consumer Key" />
-            <property name="consumerSecret"      type="String"  default=""              label="Consumer Secret" />
+            <property name="consumerKey"         type="String"  default=""              label="[DEPRECATED] Consumer Key" description="Deprecated — no longer used. Credentials are now stored server-side in Custom Metadata." />
+            <property name="consumerSecret"      type="String"  default=""              label="[DEPRECATED] Consumer Secret" description="Deprecated — no longer used. Credentials are now stored server-side in Custom Metadata." />
             <property name="themeColor"          type="String"  default="#1d70b8"       label="Theme Colour (hex)" />
             <property name="gradientStartColor"  type="String"  default=""              label="Header Gradient Start" />
             <property name="gradientEndColor"    type="String"  default=""              label="Header Gradient End" />

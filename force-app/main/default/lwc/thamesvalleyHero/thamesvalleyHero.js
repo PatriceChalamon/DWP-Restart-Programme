@@ -3,8 +3,7 @@ import { LightningElement, api } from 'lwc';
 export default class ThamesvalleyHero extends LightningElement {
     // Agentforce configuration
     @api agentId = '';
-    @api consumerKey = '';
-    @api consumerSecret = '';
+
     @api murfApiKey = '';
     @api allowVoiceMode = false;
 
